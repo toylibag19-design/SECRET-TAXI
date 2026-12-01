@@ -102,7 +102,7 @@
   .list-card{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin-bottom:10px}
   .avatar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:16px;overflow:hidden;}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-  .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0A;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:600;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+  .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0A;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:1400;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast.gold{background:#FFD700;color:#0A0A0A}
   .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fade .2s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;}
@@ -159,13 +159,6 @@
   .tariff-row .tr-name{font-size:15px;font-weight:600}
   .tariff-row .tr-price{font-size:20px;font-weight:800;letter-spacing:-.02em}
   .tariff-row.selected{background:#fff;color:#0A0A0A;border-color:#fff}
-  .tariff-info{display:flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#161616,#0F0F0F);margin-top:12px;animation:tariff-slide .35s cubic-bezier(.2,.9,.3,1);}
-  @keyframes tariff-slide{from{opacity:0;transform:translateY(-10px);max-height:0;padding-top:0;padding-bottom:0;margin-top:0}to{opacity:1;transform:translateY(0);max-height:140px;padding-top:14px;padding-bottom:14px;margin-top:12px}}
-  .tariff-info .ti-icon{width:64px;height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff}
-  .tariff-info .ti-icon svg{width:100%;height:100%;display:block}
-  .tariff-info .ti-text{flex:1;min-width:0}
-  .tariff-info .ti-name{font-size:15px;font-weight:700;margin-bottom:3px}
-  .tariff-info .ti-desc{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.45}
   .gold-plate{border:1px solid #FFD700;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,215,0,.03));margin-bottom:14px;box-shadow:0 0 0 1px rgba(255,215,0,.15), 0 0 24px rgba(255,215,0,.08);}
   .gold-plate .gp-route{font-size:13px;color:rgba(255,255,255,.85);line-height:1.45;word-break:break-word}
   .gold-plate .gp-route b{color:#FFD700}
@@ -201,11 +194,6 @@
   .summary-row:last-child{border-bottom:0;padding-bottom:0}
   .summary-row .sr-label{color:rgba(255,255,255,.6)}
   .summary-row .sr-value{font-weight:700;font-size:16px}
-  .accordion-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:transparent;border:0;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-  .accordion-btn .arr{transition:.3s;color:rgba(255,255,255,.5)}
-  .accordion-btn.open .arr{transform:rotate(180deg)}
-  .accordion-body{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0}
-  .accordion-body.open{max-height:3000px;overflow-y:auto;padding:8px 0 4px}
   .garage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
   .garage-slot{aspect-ratio:1 / 1;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;padding:12px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:inherit;color:#fff;text-align:left;transition:.2s;}
   .garage-slot.empty{border-style:dashed;align-items:center;justify-content:center;color:rgba(255,255,255,.45);gap:8px;}
@@ -219,7 +207,6 @@
   .garage-slot .gs-actions{position:absolute;top:6px;right:6px;display:flex;gap:3px}
   .garage-slot .gs-btn{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   .garage-slot .gs-active-badge{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:6px;background:#5fff95;color:#0A0A0A;font-size:9px;font-weight:800;letter-spacing:.03em;}
-  .accepted-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:700;display:flex;align-items:center;justify-content:center;animation:fade .3s ease;flex-direction:column;gap:20px;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
   .rating-display{display:inline-flex;gap:2px;align-items:center}
   .rating-display span{font-size:14px;color:rgba(255,255,255,.2);line-height:1}
   .rating-display span.on{color:#ffd700;text-shadow:0 0 6px rgba(255,215,0,.35)}
@@ -240,21 +227,8 @@
   .pay-toggle{display:flex;gap:8px;margin-top:6px}
   .pay-toggle button{flex:1;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.7);font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;}
   .pay-toggle button.on{background:#fff;color:#0A0A0A;border-color:#fff}
-  .check-overlay{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:800;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));}
   .incoming-modal{position:fixed;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);z-index:750;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .25s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
   .incoming-modal .ic-card{width:100%;max-width:440px;background:#121212;border:2px solid #FFD700;border-radius:20px;padding:20px;box-shadow:0 0 60px rgba(255,215,0,.25);animation:up .3s ease;margin:auto;flex-shrink:0;}
-  .wait-popup{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;animation:fade .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
-  .wait-popup .wp-title{font-size:26px;font-weight:800;color:#FFD700}
-  .wait-popup .wp-sub{font-size:15px;color:rgba(255,255,255,.8);max-width:320px}
-  .arrival-popup{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;animation:fade .3s ease;border:4px solid #FFD700;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
-  .arrival-popup .ap-emoji{font-size:72px;line-height:1;animation:bounce-emoji .8s ease-in-out infinite alternate;}
-  @keyframes bounce-emoji{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.05)}}
-  .arrival-popup .ap-title{font-size:34px;font-weight:800;color:#FFD700;line-height:1.1;text-shadow:0 0 20px rgba(255,215,0,.6);animation:glow 1s ease-in-out infinite alternate;}
-  @keyframes glow{from{text-shadow:0 0 15px rgba(255,215,0,.4)}to{text-shadow:0 0 35px rgba(255,215,0,.9)}}
-  .arrival-popup .ap-sub{font-size:16px;color:rgba(255,255,255,.9);max-width:340px;line-height:1.4}
-  .arrival-popup .ap-phone{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.4);color:#6dffb0;font-size:16px;font-weight:700;text-decoration:none;margin-top:6px;}
-  .arrival-popup .ap-out-btn{padding:18px 36px;border-radius:16px;background:#FFD700;color:#0A0A0A;border:0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(255,215,0,.4);}
-  .arrival-popup .ap-out-btn:active{transform:scale(.96)}
   .wait-badge-overlay{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#FFD700;color:#0A0A0A;padding:14px 20px;border-radius:14px;font-weight:800;font-size:15px;z-index:1300;box-shadow:0 6px 24px rgba(255,215,0,.45);text-align:center;max-width:92vw;animation:up .3s ease;}
   .hist-block{margin-bottom:22px}
   .hist-block-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px}
@@ -265,7 +239,7 @@
   @media (min-width:700px){ .summary-table-grid{grid-template-columns:repeat(2,1fr);column-gap:24px} }
   @media (min-width:1100px){ .summary-table-grid{grid-template-columns:repeat(3,1fr)} }
 
-  /* ===== Earnings card (shared class) ===== */
+  /* ===== Earnings card ===== */
   .earnings-card{background:linear-gradient(135deg,#141414,#0F0F0F);border-color:rgba(255,215,0,.35);box-shadow:0 0 30px rgba(255,215,0,.06);}
   .earnings-card .earn-value{font-size:clamp(24px,6vw,40px);margin-top:4px;color:#FFD700;letter-spacing:-.03em;font-weight:800;}
 
@@ -279,165 +253,79 @@
   .notify-sound-row .ns-btn{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit}
   .notify-sound-row .ns-btn:active{background:rgba(255,255,255,.12)}
 
-  /* ===== Stats reset ===== */
   .stat-reset-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   .stat-reset-btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,90,90,.35);background:rgba(255,90,90,.05);color:#ff8080;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;flex:1;min-width:140px}
   .stat-reset-btn:active{background:rgba(255,90,90,.15)}
 
-  /* ===== Tablet ===== */
-  @media (min-width:640px) and (min-height:520px) {
-    header{padding:calc(16px + env(safe-area-inset-top)) 0 14px}
-    header h1{font-size:22px}
-    .card{padding:18px;border-radius:20px}
-    .panel-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-    .order-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-    .garage-grid{grid-template-columns:repeat(4,1fr);gap:12px}
-    .panel-square{padding:18px}
-    .total-bar{margin-bottom:120px}
-  }
-  @media (min-width:1000px){
-    .panel-grid{grid-template-columns:repeat(4,1fr)}
-    .order-grid{grid-template-columns:repeat(4,1fr)}
-    header h1{font-size:24px}
-  }
+  /* ===== Arrival / Wait overlays ===== */
+  .fullscreen-overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;animation:fade .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+  .fullscreen-overlay .fo-emoji{font-size:72px;line-height:1;animation:bounce-emoji .8s ease-in-out infinite alternate;}
+  @keyframes bounce-emoji{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.05)}}
+  .fullscreen-overlay .fo-title{font-size:34px;font-weight:800;line-height:1.1;animation:glow 1s ease-in-out infinite alternate;}
+  @keyframes glow{from{text-shadow:0 0 15px rgba(255,215,0,.4)}to{text-shadow:0 0 35px rgba(255,215,0,.9)}}
+  .fullscreen-overlay .fo-sub{font-size:16px;color:rgba(255,255,255,.9);max-width:340px;line-height:1.4}
+  .fullscreen-overlay .fo-phone{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.4);color:#6dffb0;font-size:16px;font-weight:700;text-decoration:none;margin-top:6px;}
+  .fullscreen-overlay .fo-btn{padding:18px 36px;border-radius:16px;color:#0A0A0A;border:0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;}
+  .fullscreen-overlay .fo-btn:active{transform:scale(.96)}
 
-  /* ===== Landscape (phones) — компактный режим + гарантия скролла ===== */
+  .arrival-popup{background:rgba(0,0,0,.96);border:4px solid #FFD700;box-sizing:border-box;}
+  .arrival-popup .fo-title{color:#FFD700;}
+  .arrival-popup .fo-btn{background:#FFD700;box-shadow:0 6px 20px rgba(255,215,0,.4);}
+
+  .wait-payment-popup{background:rgba(0,0,0,.97);border:4px solid #FF6B00;box-sizing:border-box;}
+  .wait-payment-popup .fo-title{color:#FF6B00;}
+  .wait-payment-popup .fo-btn{background:#5fff95;box-shadow:0 6px 20px rgba(90,255,160,.4);}
+  .wait-payment-popup .fo-debt{background:transparent;border:2px solid rgba(255,90,90,.55);color:#ff8080;padding:16px 32px;border-radius:16px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px;}
+
+  .cash-confirm-popup{background:rgba(0,0,0,.97);border:4px solid #5fff95;box-sizing:border-box;}
+  .cash-confirm-popup .fo-title{color:#5fff95;}
+  .cash-confirm-popup .fo-btn{background:#5fff95;}
+
+  .wait-popup{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;animation:fade .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+
+  /* ===== Landscape ===== */
   @media (orientation: landscape) and (max-height: 540px) {
     header{padding:calc(6px + env(safe-area-inset-top)) 0 4px;gap:8px}
     header h1{font-size:15px;line-height:1.1}
     header .sub{font-size:9px;letter-spacing:.05em}
     .ghost{width:24px;height:24px;animation:none}
     .role-badge{padding:3px 8px;font-size:9.5px}
-    .line-dot{width:8px;height:8px}
-
     body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
-
     .card{padding:10px 12px;margin-bottom:8px;border-radius:12px}
-    .lbl{margin:6px 0 3px;font-size:10.5px}
-    .divider{margin:6px 0}
-    .kv{padding:5px 0}
-    .kv .k{font-size:11px}
-    .kv .v{font-size:12px}
-    .tiny{font-size:10.5px}
-    .muted.tiny{font-size:10px}
-
-    /* Earnings card — очень компактный */
     .earnings-card{padding:8px 12px !important}
     .earnings-card .earn-value{font-size:20px !important;margin-top:0 !important;line-height:1.1}
     .earnings-card .divider{margin:5px 0 !important}
     .earnings-card .kv{padding:3px 0 !important}
-    .earnings-card .kv .k{font-size:10.5px !important}
-    .earnings-card .kv .v{font-size:11.5px !important}
-    .earnings-card .lbl{margin:5px 0 3px !important;font-size:10px !important}
-
-    /* Fuel block — компактный */
     .fuel-row{margin-top:5px;gap:5px}
     .fuel-input{padding:7px 9px;font-size:12px;border-radius:8px}
     .fuel-type-wrap{width:34px;height:34px;flex:0 0 34px}
-    .fuel-type-btn{border-radius:8px}
     .fuel-type-btn svg{width:15px;height:15px}
-    .fuel-type-label{font-size:9.5px;margin-top:3px}
-    .fuel-calc{margin-top:5px;padding:6px 9px;border-radius:8px}
-    .fc-row{padding:2px 0;font-size:10.5px}
-    .fc-row b{font-size:11.5px}
-    .earnings-card #fuelSave{padding:7px 11px;font-size:11.5px;margin-top:6px;border-radius:8px}
-
-    /* Grids — 3 колонки в landscape телефона */
-    .panel-grid{grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+    .panel-grid{grid-template-columns:repeat(3,1fr);gap:7px}
     .panel-square{aspect-ratio:auto;min-height:70px;padding:7px;gap:4px;border-radius:10px}
     .panel-square .ps-icon{width:24px;height:24px}
     .panel-square .ps-label{font-size:10px;line-height:1.15}
-    .panel-square .ps-count{font-size:9px}
-
     .order-grid{grid-template-columns:repeat(3,1fr);gap:7px}
     .order-tile{min-height:76px;padding:8px;border-radius:10px;gap:3px}
-    .order-tile .ot-price{font-size:14px}
-    .order-tile .ot-route{font-size:9.5px;line-height:1.2}
-    .order-tile .ot-meta{font-size:8.5px}
-
-    .garage-grid{grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
-    .garage-slot{aspect-ratio:auto;min-height:68px;padding:7px;border-radius:10px}
-    .garage-slot .gs-brand{font-size:10.5px;padding-right:20px}
-    .garage-slot .gs-color,.garage-slot .gs-plate{font-size:9px;margin-top:2px}
-    .garage-slot.empty .gs-plus{font-size:20px}
-    .garage-slot.empty .gs-label{font-size:9px}
-    .garage-slot .gs-btn{width:18px;height:18px;font-size:8px}
-
     .btn{padding:9px 12px;font-size:12.5px;border-radius:10px}
-    .btn.sm{padding:6px 10px;font-size:11px}
     .btn-row{gap:5px}
-    .input,textarea.input,select.input{padding:9px 11px;font-size:12.5px;border-radius:10px}
-    .tariff-row{padding:8px 12px;margin-bottom:5px;border-radius:10px}
-    .tariff-row .tr-name{font-size:12.5px}
-    .tariff-row .tr-price{font-size:15px}
-    .gold-plate{padding:8px 10px;margin-bottom:8px;border-radius:10px}
-    .gold-plate .gp-route{font-size:11px}
-    .gold-plate .gp-price{font-size:15px;margin-top:3px}
-    .gold-plate .gp-hint{font-size:9.5px;margin-top:2px}
-    .summary-row{padding:6px 0;font-size:11.5px}
-    .summary-row .sr-label{font-size:11px}
-    .summary-row .sr-value{font-size:12.5px}
-    .period-tabs{margin-bottom:7px}
-    .period-tabs button{padding:5px 10px;font-size:11px}
-    .total-bar{margin-top:12px;margin-bottom:96px;padding:9px 12px;border-radius:12px}
-    .total-bar .tb-label{font-size:9.5px}
-    .total-bar .tb-sum{font-size:17px}
-    .total-bar .tb-btn{padding:9px 14px;font-size:12px}
-    .pay-toggle button{padding:9px;font-size:11.5px}
-    .chip{padding:5px 9px;font-size:10.5px}
-    .badge{font-size:9.5px;padding:3px 7px}
-    .list-card{padding:9px;border-radius:12px;margin-bottom:5px}
-    .avatar{width:34px;height:34px;font-size:13px}
-
     #nav{min-height:52px;padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
-    #nav button{font-size:9px;padding:3px 2px}
-    #nav button .ic{width:18px;height:18px}
-    #nav button .lbl{font-size:9px}
+    #nav button{font-size:9px}
     #nav button.center{width:46px;height:46px;min-width:46px;max-width:46px;transform:translateY(-8px)}
-    #nav button.center .ic{width:20px;height:20px}
-
-    .welcome-hero{margin-top:8vh}
-    .welcome-hero .ghost{width:60px;height:60px}
-    .welcome-hero h1{font-size:26px;letter-spacing:2px}
-    .welcome-hero.top{margin-top:14px}
-    .welcome-hero.top .ghost{width:44px;height:44px}
-    .welcome-hero.top h1{font-size:16px;letter-spacing:1px}
-    .welcome-content{margin-top:12px}
-    .welcome-desc{padding:10px 12px;font-size:12px}
-    .welcome-points li{padding:9px 11px}
-    .stats-grid{grid-template-columns:repeat(2,1fr)}
-    .notify-sound-row{padding:9px}
-    .notify-sound-row .ns-btn{width:28px;height:28px;font-size:11px}
-
-    .arrival-popup .ap-emoji{font-size:52px}
-    .arrival-popup .ap-title{font-size:26px}
-    .arrival-popup .ap-sub{font-size:14px}
-    .arrival-popup .ap-out-btn{padding:14px 28px;font-size:16px}
+    .fullscreen-overlay .fo-emoji{font-size:52px}
+    .fullscreen-overlay .fo-title{font-size:26px}
+    .fullscreen-overlay .fo-sub{font-size:14px}
+    .fullscreen-overlay .fo-btn{padding:14px 28px;font-size:16px}
   }
 
-  @media (orientation: landscape) and (min-height: 541px) and (min-width: 700px) {
+  @media (min-width:640px) and (min-height:520px) {
+    .panel-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+    .order-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+    .garage-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+    .total-bar{margin-bottom:120px}
+  }
+  @media (min-width:1000px){
     .panel-grid{grid-template-columns:repeat(4,1fr)}
     .order-grid{grid-template-columns:repeat(4,1fr)}
-    .garage-grid{grid-template-columns:repeat(4,1fr)}
-    .earnings-card .earn-value{font-size:clamp(24px,4vw,32px)}
-    header h1{font-size:20px}
-  }
-
-  @media (max-width:380px){
-    .fuel-input{padding:10px;font-size:13px}
-    .fuel-type-wrap{width:44px;height:44px;flex:0 0 44px}
-    .fuel-type-btn svg{width:20px;height:20px}
-    .pay-toggle button{padding:12px;font-size:13px}
-  }
-  @media (max-width:420px){
-    .welcome-hero h1{font-size:38px;letter-spacing:2px}
-    .welcome-hero.top h1{font-size:20px;letter-spacing:1px}
-    .welcome-hero .ghost{width:110px;height:110px}
-    .welcome-hero.top .ghost{width:64px;height:64px}
-    .welcome-desc{font-size:13px;padding:14px}
-    .welcome-points li{padding:12px 14px}
-    .panel-square .ps-icon{width:40px;height:40px}
-    .panel-square .ps-label{font-size:12px}
   }
 </style>
 </head>
@@ -511,11 +399,17 @@ let incomingOrderId = null;
 let activeOrderSub = null;
 let NOTIFY_SOUNDS = {};
 
-/* Passenger polling & arrival state */
+/* Wait price */
+let WAIT_PRICE_PER_5MIN = 2.00;
+
+/* Passenger polling */
 let passengerPollInterval = null;
 let passengerCheckBusy = false;
-let passengerLastState = { status: null, receipt_status: null, wait_minutes: null };
-let arrivalShownForOrder = null;
+let passengerLastState = { status: null, receipt_status: null, wait_minutes: null, wait_cost: 0, wait_payment_status: 'none', passenger_coming: false };
+
+/* Driver wait poll */
+let driverWaitPollInterval = null;
+let driverWaitPolledOrder = null;
 
 /* ============================================================
    МЕТАДАННЫЕ
@@ -537,6 +431,7 @@ const STATUS_LABEL = {
   accepted:   'Водитель назначен',
   on_way:     'Водитель в пути',
   arrived:    'Водитель на месте',
+  in_transit: 'В пути',
   in_progress:'В пути',
   done:       'Выполнен',
   cancelled:  'Отменён'
@@ -574,7 +469,6 @@ const SVG = {
   profile:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>',
   order:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>'
 };
-
 const PANEL_SVG = {
   welcome:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>',
   raffles:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
@@ -635,13 +529,11 @@ function updateHeaderRole() {
   roleBadge.textContent = ROLE_LABEL[me.role] || me.role;
   updateLineDot();
 }
-
 function updateLineDot() {
   if (!lineDot) return;
   if (me && me.is_online && (me.role === 'driver' || me.role === 'owner')) lineDot.classList.remove('hidden');
   else lineDot.classList.add('hidden');
 }
-
 function getPeriodStart(period) {
   const now = new Date();
   const d = new Date(now);
@@ -653,9 +545,8 @@ function getPeriodStart(period) {
     default: return null;
   }
 }
-
 function canSeePhone(order) {
-  return order && ['accepted','on_way','arrived','in_progress','done'].includes(order.status);
+  return order && ['accepted','on_way','arrived','in_transit','in_progress','done'].includes(order.status);
 }
 
 /* ============================================================
@@ -675,7 +566,6 @@ async function geocode(query) {
     }));
   } catch (e) { return []; }
 }
-
 async function osrmDistance(fromLat, fromLon, toLat, toLon) {
   if ([fromLat, fromLon, toLat, toLon].some(v => typeof v !== 'number' || isNaN(v))) return null;
   try {
@@ -690,7 +580,7 @@ async function osrmDistance(fromLat, fromLon, toLat, toLon) {
 }
 
 /* ============================================================
-   УВЕДОМЛЕНИЯ — ЗВУКИ И PUSH
+   УВЕДОМЛЕНИЯ — ЗВУКИ
    ============================================================ */
 async function loadNotifySounds() {
   try {
@@ -701,35 +591,25 @@ async function loadNotifySounds() {
 async function saveNotifySounds() {
   await sb.from('settings').upsert({ key: 'notification_sounds', value: NOTIFY_SOUNDS }, { onConflict: 'key' });
 }
-
 function playSound(key) {
   const url = NOTIFY_SOUNDS[key];
   if (url) {
-    try {
-      const audio = new Audio(url);
-      audio.volume = 0.85;
-      audio.play().catch(() => {});
-      return;
-    } catch(e) {}
+    try { const a = new Audio(url); a.volume = 0.85; a.play().catch(()=>{}); return; } catch(e) {}
   }
   switch (key) {
-    case 'new_order':         beepTick(); break;
-    case 'order_accepted':    playAcceptSound(); break;
-    case 'receipt_confirmed': playAcceptSound(); break;
-    case 'receipt_rejected':  playErrorSound(); break;
-    case 'arrived':           playOnMyWaySound(); break;
-    case 'driver_notify':     beepTick(); break;
-    default:                  beepTick();
+    case 'new_order': case 'driver_notify': beepTick(); break;
+    case 'order_accepted': case 'receipt_confirmed': playAcceptSound(); break;
+    case 'receipt_rejected': playErrorSound(); break;
+    case 'arrived': playOnMyWaySound(); break;
+    default: beepTick();
   }
 }
-
 function maybeShowNotification(title, body, tag) {
   if (!('Notification' in window)) return;
   if (Notification.permission !== 'granted') return;
   if (!document.hidden) return;
   try { new Notification(title, { body, tag: tag || 'secret-taxi' }); } catch(e) {}
 }
-
 async function requestPushPermission() {
   if (!('Notification' in window)) { toast('Браузер не поддерживает уведомления'); return; }
   if (Notification.permission === 'granted') { toast('Уведомления уже разрешены'); return; }
@@ -755,7 +635,6 @@ function getActiveCar() {
   if (me.active_car?.id) return cars.find(c => c.id === me.active_car.id) || null;
   return null;
 }
-
 function openCarForm(existingCar) {
   const isEdit = !!existingCar;
   const car = existingCar || { brand: '', color: '', plate: '' };
@@ -793,7 +672,6 @@ function openCarForm(existingCar) {
     renderProfileTab();
   };
 }
-
 async function activateCar(carId) {
   const car = getCars().find(c => c.id === carId);
   if (!car) return;
@@ -802,7 +680,6 @@ async function activateCar(carId) {
   toast('Авто «' + car.brand + '» активно');
   renderProfileTab();
 }
-
 async function deleteCar(carId) {
   if (!confirm('Удалить авто?')) return;
   const cars = getCars().filter(c => c.id !== carId);
@@ -827,7 +704,6 @@ async function getFuelTotals({ since = null, userId = null } = {}) {
     return { liters, byn: total };
   } catch (e) { return { liters: 0, byn: 0 }; }
 }
-
 function updateFuelCalc() {
   const litersEl = document.getElementById('fuelLiters');
   const priceEl  = document.getElementById('fuelPrice');
@@ -843,7 +719,6 @@ function updateFuelCalc() {
     if (fcTotal)  fcTotal.textContent  = (Math.round(l * p * 100) / 100).toFixed(2) + ' BYN';
   } else calcEl.style.display = 'none';
 }
-
 function fuelBlockHTML() {
   return `
     <div class="lbl">Добавить топливо</div>
@@ -867,7 +742,6 @@ function fuelBlockHTML() {
     <button class="btn primary" id="fuelSave" style="margin-top:12px">Заправить</button>
   `;
 }
-
 function bindFuelBlock() {
   const litersEl = document.getElementById('fuelLiters');
   const priceEl  = document.getElementById('fuelPrice');
@@ -877,20 +751,14 @@ function bindFuelBlock() {
   if (typeLabel) typeLabel.textContent = currentFuelType;
   if (litersEl) litersEl.oninput = updateFuelCalc;
   if (priceEl)  priceEl.oninput  = updateFuelCalc;
-  if (typeSel) typeSel.onchange = () => {
-    currentFuelType = typeSel.value;
-    if (typeLabel) typeLabel.textContent = currentFuelType;
-    updateFuelCalc();
-  };
+  if (typeSel) typeSel.onchange = () => { currentFuelType = typeSel.value; if (typeLabel) typeLabel.textContent = currentFuelType; updateFuelCalc(); };
   if (saveBtn) saveBtn.onclick = async () => {
     const l = parseFloat(litersEl?.value) || 0;
     const p = parseFloat(priceEl?.value) || 0;
     if (l <= 0 || p <= 0) { toast('Введите литры и цену'); return; }
     const total = Math.round(l * p * 100) / 100;
     saveBtn.disabled = true; saveBtn.textContent = 'Сохранение…';
-    const { error } = await sb.from('fuel_logs').insert({
-      user_id: me.id, liters: l, price_per_liter: p, total_byn: total, fuel_type: currentFuelType
-    });
+    const { error } = await sb.from('fuel_logs').insert({ user_id: me.id, liters: l, price_per_liter: p, total_byn: total, fuel_type: currentFuelType });
     if (error) { toast('Ошибка: ' + error.message); saveBtn.disabled = false; saveBtn.textContent = 'Заправить'; return; }
     litersEl.value = ''; priceEl.value = '';
     updateFuelCalc();
@@ -930,7 +798,7 @@ function bindFuelBlock() {
 })();
 
 /* ============================================================
-   ЗВУКИ (Web Audio fallback)
+   ЗВУКИ
    ============================================================ */
 let audioCtx = null, alertTimer = null;
 function ensureAudio() {
@@ -1018,10 +886,7 @@ async function ensureOwnerAccount() {
     const { error: siErr } = await sb.auth.signInWithPassword({ email: OWNER_EMAIL, password: OWNER_PASSWORD });
     if (!siErr) autoSignedIn = true;
     else {
-      const { data: su, error: suErr } = await sb.auth.signUp({
-        email: OWNER_EMAIL, password: OWNER_PASSWORD,
-        options: { data: { name: 'Владелец Secret Taxi', phone: '' } }
-      });
+      const { data: su, error: suErr } = await sb.auth.signUp({ email: OWNER_EMAIL, password: OWNER_PASSWORD, options: { data: { name: 'Владелец Secret Taxi', phone: '' } } });
       if (suErr && !/already/i.test(suErr.message)) return;
       if (su?.session) autoSignedIn = true;
     }
@@ -1041,24 +906,19 @@ async function ensureOwnerAccount() {
    BOOT
    ============================================================ */
 async function boot() {
-  if (!sb) { view.innerHTML = `<div class="auth-wrap"><div class="card"><h3>Не настроено</h3><p class="muted tiny" style="margin-top:8px">Вставьте SUPABASE_URL и SUPABASE_ANON_KEY.</p></div></div>`; return; }
+  if (!sb) { view.innerHTML = `<div class="auth-wrap"><div class="card"><h3>Не настроено</h3></div></div>`; return; }
   await ensureOwnerAccount();
   const { data } = await sb.auth.getSession();
   session = data.session;
   if (!session) { renderAuth('login'); return; }
-  try {
-    await loadProfile();
-    await enterApplication();
-    checkRejectionNotify();
-  } catch (e) { console.error('boot:', e); renderAuth('login'); }
+  try { await loadProfile(); await enterApplication(); checkRejectionNotify(); }
+  catch (e) { console.error('boot:', e); renderAuth('login'); }
 }
-
 function getRoleLandingTab(role) {
   if (role === 'owner') return 'panel';
   if (role === 'driver') return 'panel';
   return 'order';
 }
-
 async function enterApplication() {
   if (!me) { renderAuth('login'); return; }
   updateHeaderRole();
@@ -1070,36 +930,27 @@ async function enterApplication() {
   await switchTab(landing);
   subscribeAll();
 }
-
 async function loadPricing() {
-  const { data } = await sb.from('settings').select('key,value').in('key', ['tariffs','options']);
+  const { data } = await sb.from('settings').select('key,value').in('key', ['tariffs','options','wait_price']);
   (data || []).forEach(s => {
     if (s.key === 'tariffs') TARIFF_PRICES = Object.assign(TARIFF_PRICES, s.value || {});
     if (s.key === 'options') OPTION_PRICES = Object.assign(OPTION_PRICES, s.value || {});
+    if (s.key === 'wait_price') WAIT_PRICE_PER_5MIN = Number(s.value?.price ?? 2.00);
   });
 }
-
 async function loadRoutes() {
   const { data } = await sb.from('routes').select('*').eq('active', true).order('created_at');
   ROUTES = data || [];
 }
-
 async function loadProfile() {
   const u = session.user;
   const isOwnerEmail = (u.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase();
   const { data } = await sb.from('profiles').select('*').eq('id', u.id).maybeSingle();
   if (data) {
-    if (isOwnerEmail && data.role !== 'owner') {
-      await sb.from('profiles').update({ role: 'owner' }).eq('id', u.id);
-      data.role = 'owner';
-    }
+    if (isOwnerEmail && data.role !== 'owner') { await sb.from('profiles').update({ role: 'owner' }).eq('id', u.id); data.role = 'owner'; }
     me = data;
   } else {
-    const payload = {
-      id: u.id, name: u.user_metadata?.name || 'Пользователь',
-      phone: u.user_metadata?.phone || '', email: u.email,
-      role: isOwnerEmail ? 'owner' : 'passenger'
-    };
+    const payload = { id: u.id, name: u.user_metadata?.name || 'Пользователь', phone: u.user_metadata?.phone || '', email: u.email, role: isOwnerEmail ? 'owner' : 'passenger' };
     await sb.from('profiles').upsert(payload, { onConflict: 'id', ignoreDuplicates: true });
     const { data: created } = await sb.from('profiles').select('*').eq('id', u.id).maybeSingle();
     me = created || payload;
@@ -1110,13 +961,11 @@ async function loadProfile() {
     me.active_car = c || null;
   }
 }
-
 async function refreshProfile() {
   const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
   if (data) { me = data; if (!Array.isArray(me.cars)) me.cars = []; }
   return me;
 }
-
 async function getWelcomeConfig() {
   try {
     const { data } = await sb.from('settings').select('value').eq('key', 'welcome').maybeSingle();
@@ -1125,7 +974,6 @@ async function getWelcomeConfig() {
     return cfg;
   } catch { return DEFAULT_WELCOME; }
 }
-
 async function checkRejectionNotify() {
   if (!me || me.driver_request !== 'rejected' || me.rejection_seen) return;
   const m = showModal(`
@@ -1134,53 +982,7 @@ async function checkRejectionNotify() {
     ${me.rejection_phone ? `<p class="muted tiny" style="margin-top:8px">Свяжитесь с нами: <b style="color:#fff">${esc(me.rejection_phone)}</b></p>` : ''}
     <button class="btn primary" style="margin-top:16px" id="rejOk">Понятно</button>
   `);
-  m.querySelector('#rejOk').onclick = async () => {
-    await sb.from('profiles').update({ rejection_seen: true }).eq('id', me.id);
-    me.rejection_seen = true; m.remove();
-  };
-}
-
-/* ============================================================
-   WELCOME
-   ============================================================ */
-async function showWelcomeScreen(userId, onReady) {
-  try {
-    const cfg = await getWelcomeConfig();
-    const ws = document.createElement('div');
-    ws.className = 'welcome-screen';
-    ws.innerHTML = `
-      <div class="welcome-hero">
-        <svg class="ghost" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z"/>
-          <circle cx="25" cy="28" r="2.6" fill="#fff" stroke="none"/>
-          <circle cx="39" cy="28" r="2.6" fill="#fff" stroke="none"/>
-          <path d="M27.5 36.5c1.6 1.8 7.4 1.8 9 0"/>
-        </svg>
-        <h1>Secret Taxi</h1>
-      </div>
-      <div class="welcome-content">
-        <div class="welcome-desc">${esc(cfg.description || '')}</div>
-        <ul class="welcome-points">
-          ${(cfg.points || []).map(p => `<li><b>${esc(p.title || '')}</b><span>${esc(p.text || '')}</span></li>`).join('')}
-        </ul>
-        <button class="btn primary welcome-continue" type="button">Продолжить</button>
-      </div>`;
-    document.body.appendChild(ws);
-    setTimeout(() => ws.querySelector('.welcome-hero').classList.add('top'), 500);
-    setTimeout(() => ws.querySelector('.welcome-content').classList.add('show'), 1500);
-    setTimeout(() => ws.querySelector('.welcome-continue').classList.add('show'), 2500);
-    ws.querySelector('.welcome-continue').addEventListener('click', async () => {
-      try { localStorage.setItem('welcome_seen_' + userId, '1'); } catch (e) {}
-      const btn = ws.querySelector('.welcome-continue');
-      btn.disabled = true; btn.textContent = 'Загрузка…';
-      try { if (typeof onReady === 'function') await onReady(); } catch (e) { console.error(e); }
-      ws.style.transition = 'opacity .4s ease'; ws.style.opacity = '0';
-      setTimeout(() => ws.remove(), 400);
-    });
-  } catch (e) {
-    console.error('showWelcomeScreen:', e);
-    if (typeof onReady === 'function') await onReady();
-  }
+  m.querySelector('#rejOk').onclick = async () => { await sb.from('profiles').update({ rejection_seen: true }).eq('id', me.id); me.rejection_seen = true; m.remove(); };
 }
 
 /* ============================================================
@@ -1191,7 +993,6 @@ function renderAuth(mode = 'login') {
   bannerBar.classList.add('hidden');
   if (roleBadge) roleBadge.classList.add('hidden');
   if (lineDot) lineDot.classList.add('hidden');
-
   view.innerHTML = `
   <div class="auth-wrap">
     <div class="brand">
@@ -1230,7 +1031,6 @@ function renderAuth(mode = 'login') {
   </div>`;
 
   $$('#authSeg button').forEach(b => b.onclick = () => renderAuth(b.dataset.mode));
-
   $('#authForm').addEventListener('submit', async e => {
     e.preventDefault();
     const err = $('#authErr');
@@ -1278,6 +1078,41 @@ function renderAuth(mode = 'login') {
   });
 }
 
+async function showWelcomeScreen(userId, onReady) {
+  try {
+    const cfg = await getWelcomeConfig();
+    const ws = document.createElement('div');
+    ws.className = 'welcome-screen';
+    ws.innerHTML = `
+      <div class="welcome-hero">
+        <svg class="ghost" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z"/>
+          <circle cx="25" cy="28" r="2.6" fill="#fff" stroke="none"/>
+          <circle cx="39" cy="28" r="2.6" fill="#fff" stroke="none"/>
+          <path d="M27.5 36.5c1.6 1.8 7.4 1.8 9 0"/>
+        </svg>
+        <h1>Secret Taxi</h1>
+      </div>
+      <div class="welcome-content">
+        <div class="welcome-desc">${esc(cfg.description || '')}</div>
+        <ul class="welcome-points">${(cfg.points || []).map(p => `<li><b>${esc(p.title || '')}</b><span>${esc(p.text || '')}</span></li>`).join('')}</ul>
+        <button class="btn primary welcome-continue" type="button">Продолжить</button>
+      </div>`;
+    document.body.appendChild(ws);
+    setTimeout(() => ws.querySelector('.welcome-hero').classList.add('top'), 500);
+    setTimeout(() => ws.querySelector('.welcome-content').classList.add('show'), 1500);
+    setTimeout(() => ws.querySelector('.welcome-continue').classList.add('show'), 2500);
+    ws.querySelector('.welcome-continue').addEventListener('click', async () => {
+      try { localStorage.setItem('welcome_seen_' + userId, '1'); } catch (e) {}
+      const btn = ws.querySelector('.welcome-continue');
+      btn.disabled = true; btn.textContent = 'Загрузка…';
+      try { if (typeof onReady === 'function') await onReady(); } catch (e) { console.error(e); }
+      ws.style.transition = 'opacity .4s ease'; ws.style.opacity = '0';
+      setTimeout(() => ws.remove(), 400);
+    });
+  } catch (e) { if (typeof onReady === 'function') await onReady(); }
+}
+
 /* ============================================================
    NAV
    ============================================================ */
@@ -1297,7 +1132,6 @@ function navItems() {
     { id: 'profile', ic: 'profile', label: 'Профиль' }
   ];
 }
-
 function renderShell() {
   nav.innerHTML = navItems().map(it => {
     const isActive = currentTab === it.id;
@@ -1315,7 +1149,6 @@ function renderShell() {
     else b.onclick = () => switchTab(tab);
   });
 }
-
 async function handleCenterClick() {
   if (currentTab !== 'work') {
     if (!me.is_online && me.role !== 'passenger') {
@@ -1337,9 +1170,9 @@ async function handleCenterClick() {
   }
   renderShell();
 }
-
 async function switchTab(tab) {
   if (tab !== 'panel') ownerSubPanel = null;
+  if (tab !== 'work') stopDriverWaitPoll();
   currentTab = tab;
   stopAlert();
   renderShell();
@@ -1351,10 +1184,7 @@ async function switchTab(tab) {
     if (tab === 'order')   await renderOrderTab();
     if (tab === 'history') await renderHistoryTab();
     if (tab === 'profile') await renderProfileTab();
-  } catch (e) {
-    console.error(e);
-    view.innerHTML = `<div class="card"><div class="err">Ошибка: ${esc(e.message)}</div></div>`;
-  }
+  } catch (e) { view.innerHTML = `<div class="card"><div class="err">Ошибка: ${esc(e.message)}</div></div>`; }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1365,12 +1195,7 @@ async function renderBanner() {
   const { data } = await sb.from('raffles').select('*').eq('status', 'active').order('created_at', { ascending: false }).limit(1).maybeSingle();
   if (!data) { bannerBar.classList.add('hidden'); bannerBar.innerHTML = ''; return; }
   const bg = data.banner ? `background-image:url('${esc(data.banner)}')` : 'background:#171717';
-  bannerBar.innerHTML = `
-    <div class="bn" style="${bg}">
-      <div class="badge">Розыгрыш</div>
-      <div class="t">${esc(data.title || 'Акция')}</div>
-      <div class="p">${esc(data.prize ? 'Приз: ' + data.prize : (data.terms || ''))}</div>
-    </div>`;
+  bannerBar.innerHTML = `<div class="bn" style="${bg}"><div class="badge">Розыгрыш</div><div class="t">${esc(data.title || 'Акция')}</div><div class="p">${esc(data.prize ? 'Приз: ' + data.prize : (data.terms || ''))}</div></div>`;
   bannerBar.classList.remove('hidden');
 }
 
@@ -1396,26 +1221,18 @@ async function getStats() {
 }
 
 /* ============================================================
-   PANEL
+   PANEL (owner)
    ============================================================ */
 async function renderPanelTab() {
-  if (me.role === 'owner') {
-    if (ownerSubPanel) return renderOwnerSubPanel(ownerSubPanel);
-    return renderOwnerHome();
-  }
+  if (me.role === 'owner') { if (ownerSubPanel) return renderOwnerSubPanel(ownerSubPanel); return renderOwnerHome(); }
   return renderDriverPanel();
 }
-
 async function renderOwnerHome() {
   const stats = await getStats();
   const todayStart = new Date(); todayStart.setHours(0,0,0,0);
   const totalFuel = await getFuelTotals();
   const todayFuel = await getFuelTotals({ since: todayStart });
-
-  const { data: activeOrders } = await sb.from('orders').select('*')
-    .in('status', ['searching','accepted','on_way','arrived','in_progress'])
-    .order('created_at', { ascending: false }).limit(20);
-
+  const { data: activeOrders } = await sb.from('orders').select('*').in('status', ['searching','accepted','on_way','arrived','in_transit','in_progress']).order('created_at', { ascending: false }).limit(20);
   const { count: requestsCount } = await sb.from('profiles').select('id', { count: 'exact', head: true }).eq('driver_request', 'pending');
   const { count: driversCount } = await sb.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'driver');
   const { count: activeRafflesCount } = await sb.from('raffles').select('id', { count: 'exact', head: true }).eq('status', 'active');
@@ -1431,7 +1248,6 @@ async function renderOwnerHome() {
       <div class="kv"><span class="k">Топливо сегодня</span><span class="v">${todayFuel.liters.toFixed(2)} л · ${byn(todayFuel.byn)}</span></div>
       ${fuelBlockHTML()}
     </div>
-
     <div class="panel-grid">
       <button class="panel-square" data-sub="welcome"><span class="ps-icon">${PANEL_SVG.welcome}</span><span class="ps-label">Текст приветствия</span></button>
       <button class="panel-square" data-sub="raffles"><span class="ps-icon">${PANEL_SVG.raffles}</span><span class="ps-label">Розыгрыши и акции</span><span class="ps-count">${activeRafflesCount || 0} активных</span></button>
@@ -1442,37 +1258,24 @@ async function renderOwnerHome() {
       <button class="panel-square" data-sub="cardreq"><span class="ps-icon">${PANEL_SVG.card}</span><span class="ps-label">Реквизиты карты</span></button>
       <button class="panel-square" data-sub="notify" style="border-style:dashed;border-color:rgba(90,255,160,.4)"><span class="ps-icon">${PANEL_SVG.notify}</span><span class="ps-label">Настройки уведомлений</span></button>
     </div>
-
     ${(activeOrders && activeOrders.length) ? `
       <div class="lbl">Активные заказы (${activeOrders.length})</div>
-      <div class="order-grid">
-        ${activeOrders.map(o => `
-          <button class="order-tile" data-open-order="${o.id}">
-            <div class="ot-price">${byn(o.price)}</div>
-            <div class="ot-route">${esc(o.from_addr)}<br>→ ${esc(o.to_addr)}</div>
-            <div class="ot-meta">${esc(o.tariff)} · ${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>
-          </button>
-        `).join('')}
-      </div>
+      <div class="order-grid">${activeOrders.map(o => `
+        <button class="order-tile" data-open-order="${o.id}">
+          <div class="ot-price">${byn(o.price)}</div>
+          <div class="ot-route">${esc(o.from_addr)}<br>→ ${esc(o.to_addr)}</div>
+          <div class="ot-meta">${esc(o.tariff)} · ${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>
+        </button>`).join('')}</div>
     ` : ''}
   `;
-
   bindFuelBlock();
   $$('[data-sub]').forEach(b => b.onclick = () => { ownerSubPanel = b.dataset.sub; renderOwnerSubPanel(ownerSubPanel); });
-  $$('[data-open-order]').forEach(b => b.onclick = () => {
-    const o = (activeOrders || []).find(x => x.id === b.dataset.openOrder);
-    if (o) showReceipt(o);
-  });
+  $$('[data-open-order]').forEach(b => b.onclick = () => { const o = (activeOrders || []).find(x => x.id === b.dataset.openOrder); if (o) showReceipt(o); });
 }
 
 async function renderOwnerSubPanel(panel) {
   const titles = { welcome: 'Текст приветствия', raffles: 'Розыгрыши и акции', drivers: 'Водители', requests: 'Заявки в водители', routes: 'Цены за маршруты', tariffs: 'Тарифы и опции', cardreq: 'Реквизиты карты', notify: 'Настройки уведомлений' };
-  view.innerHTML = `
-    <div class="sub-panel-head">
-      <button class="btn sm ghost" id="subBack">← Назад</button>
-      <div class="sub-panel-title">${titles[panel] || panel}</div>
-    </div>
-    <div id="subBody"><div class="center-pad"><div class="spinner"></div></div></div>`;
+  view.innerHTML = `<div class="sub-panel-head"><button class="btn sm ghost" id="subBack">← Назад</button><div class="sub-panel-title">${titles[panel] || panel}</div></div><div id="subBody"><div class="center-pad"><div class="spinner"></div></div></div>`;
   $('#subBack').onclick = () => { ownerSubPanel = null; renderPanelTab(); };
   const body = $('#subBody');
   try {
@@ -1484,9 +1287,7 @@ async function renderOwnerSubPanel(panel) {
     if (panel === 'tariffs')  await subTariffs(body);
     if (panel === 'cardreq')  await subCardReq(body);
     if (panel === 'notify')   await subNotifySettings(body);
-  } catch (e) {
-    body.innerHTML = `<div class="card"><div class="err">Ошибка: ${esc(e.message)}</div></div>`;
-  }
+  } catch (e) { body.innerHTML = `<div class="card"><div class="err">Ошибка: ${esc(e.message)}</div></div>`; }
 }
 
 async function subNotifySettings(body) {
@@ -1494,59 +1295,40 @@ async function subNotifySettings(body) {
   body.innerHTML = `
     <div class="card">
       <div style="font-size:16px;font-weight:700;margin-bottom:6px">Звуки уведомлений</div>
-      <div class="tiny muted" style="margin-bottom:14px">Загрузите свои аудиофайлы (mp3, wav, ogg) для событий.</div>
+      <div class="tiny muted" style="margin-bottom:14px">Загрузите свои аудиофайлы для событий.</div>
       ${NOTIFY_EVENTS.map(ev => `
         <div class="notify-sound-row ${NOTIFY_SOUNDS[ev.key] ? 'has-sound' : ''}">
-          <div class="ns-info">
-            <div class="ns-name">${esc(ev.label)}</div>
-            <div class="ns-hint">${esc(ev.hint)}</div>
-          </div>
+          <div class="ns-info"><div class="ns-name">${esc(ev.label)}</div><div class="ns-hint">${esc(ev.hint)}</div></div>
           <div class="ns-actions">
             <button class="ns-btn" data-preview="${ev.key}" title="Прослушать">▶</button>
             <label class="ns-btn" title="Загрузить" style="cursor:pointer">📁<input type="file" accept="audio/*" data-upload="${ev.key}" hidden></label>
             ${NOTIFY_SOUNDS[ev.key] ? `<button class="ns-btn" data-remove="${ev.key}" title="Удалить" style="color:#ff8080">✕</button>` : ''}
           </div>
-        </div>
-      `).join('')}
-      <div class="tiny muted" style="margin-top:10px">💡 Bucket <b style="color:#fff">sounds</b> должен быть публичным в Supabase Storage.</div>
+        </div>`).join('')}
     </div>
     <div class="card">
       <div style="font-size:16px;font-weight:700;margin-bottom:8px">Push-уведомления</div>
-      <div class="tiny muted" style="margin-bottom:12px">Разрешите браузеру показывать уведомления — они появятся даже если приложение свёрнуто.</div>
-      <div class="kv"><span class="k">Статус разрешения</span><span class="v">${Notification.permission === 'granted' ? '✓ Разрешено' : (Notification.permission === 'denied' ? '✕ Запрещено' : '○ Не запрошено')}</span></div>
+      <div class="kv"><span class="k">Статус</span><span class="v">${Notification.permission === 'granted' ? '✓ Разрешено' : (Notification.permission === 'denied' ? '✕ Запрещено' : '○ Не запрошено')}</span></div>
       <button class="btn primary" style="margin-top:12px" id="pushPermBtn">${Notification.permission === 'granted' ? 'Уведомления включены' : 'Разрешить уведомления'}</button>
-    </div>
-    <div class="card">
-      <div style="font-size:14px;font-weight:700;margin-bottom:8px;color:#6dffb0">🧪 Тест звуков</div>
-      <div class="btn-row" style="flex-wrap:wrap;gap:8px">
-        ${NOTIFY_EVENTS.map(ev => `<button class="btn sm" data-test="${ev.key}" style="flex:1;min-width:130px;font-size:12px">${esc(ev.label)}</button>`).join('')}
-      </div>
     </div>
   `;
   $('#pushPermBtn').onclick = () => requestPushPermission();
-  $$('[data-preview]').forEach(b => b.onclick = () => { playSound(b.dataset.preview); });
-  $$('[data-test]').forEach(b => b.onclick = () => { playSound(b.dataset.test); toast('Проигрываем: ' + b.textContent); });
+  $$('[data-preview]').forEach(b => b.onclick = () => playSound(b.dataset.preview));
   $$('[data-upload]').forEach(inp => inp.onchange = async (e) => {
     const key = inp.dataset.upload;
-    const f = inp.files[0];
-    if (!f) return;
+    const f = inp.files[0]; if (!f) return;
     if (f.size > 5 * 1024 * 1024) { toast('Файл больше 5 МБ'); return; }
     toast('Загрузка…');
     const fileName = `${key}-${Date.now()}-${f.name.replace(/[^a-zA-Z0-9.\-_]/g,'_')}`;
     const { error: upErr } = await sb.storage.from('sounds').upload(fileName, f, { upsert: true, contentType: f.type });
-    if (upErr) { toast('Создайте bucket "sounds" в Supabase Storage (публичный).'); return; }
+    if (upErr) { toast('Создайте bucket "sounds" в Supabase Storage'); return; }
     const { data: pub } = sb.storage.from('sounds').getPublicUrl(fileName);
     NOTIFY_SOUNDS[key] = pub?.publicUrl || '';
     await saveNotifySounds();
     toast('Звук сохранён');
     subNotifySettings(body);
   });
-  $$('[data-remove]').forEach(b => b.onclick = async () => {
-    delete NOTIFY_SOUNDS[b.dataset.remove];
-    await saveNotifySounds();
-    toast('Звук удалён');
-    subNotifySettings(body);
-  });
+  $$('[data-remove]').forEach(b => b.onclick = async () => { delete NOTIFY_SOUNDS[b.dataset.remove]; await saveNotifySounds(); toast('Удалён'); subNotifySettings(body); });
 }
 
 async function subCardReq(body) {
@@ -1556,15 +1338,13 @@ async function subCardReq(body) {
       <label class="lbl" style="margin-top:0">Номер карты</label>
       <input class="input" id="crNum" placeholder="0000 0000 0000 0000" value="${esc(me.card_number || '')}">
       <label class="lbl">Название банка</label>
-      <input class="input" id="crBank" placeholder="Приорбанк / Беларусбанк" value="${esc(me.bank_name || '')}">
+      <input class="input" id="crBank" placeholder="Приорбанк" value="${esc(me.bank_name || '')}">
       <button class="btn primary" style="margin-top:14px" id="crSave">Сохранить</button>
     </div>`;
   $('#crSave').onclick = async () => {
-    const card_number = $('#crNum').value.trim();
-    const bank_name   = $('#crBank').value.trim();
-    await sb.from('profiles').update({ card_number, bank_name }).eq('id', me.id);
-    me.card_number = card_number; me.bank_name = bank_name;
-    toast('Реквизиты сохранены');
+    await sb.from('profiles').update({ card_number: $('#crNum').value.trim(), bank_name: $('#crBank').value.trim() }).eq('id', me.id);
+    me.card_number = $('#crNum').value.trim(); me.bank_name = $('#crBank').value.trim();
+    toast('Сохранено');
   };
 }
 
@@ -1577,8 +1357,8 @@ async function subWelcome(body) {
       <div class="lbl" style="margin-top:14px">4 пункта</div>
       ${[0,1,2,3].map(i => `
         <div style="margin-bottom:10px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:12px">
-          <input class="input" id="wTitle${i}" placeholder="Заголовок ${i+1}" value="${esc(cfg.points[i]?.title || '')}" style="margin-bottom:6px">
-          <input class="input" id="wText${i}" placeholder="Описание ${i+1}" value="${esc(cfg.points[i]?.text || '')}">
+          <input class="input" id="wTitle${i}" value="${esc(cfg.points[i]?.title || '')}" style="margin-bottom:6px">
+          <input class="input" id="wText${i}" value="${esc(cfg.points[i]?.text || '')}">
         </div>`).join('')}
       <button class="btn primary" style="margin-top:8px" id="wSave">Сохранить</button>
     </div>`;
@@ -1597,63 +1377,53 @@ async function subRaffles(body) {
     <div class="card">
       <div style="font-size:16px;font-weight:700;margin-bottom:8px">Новая акция</div>
       <label class="lbl" style="margin-top:0">Название</label>
-      <input class="input" id="rTitle" placeholder="Розыгрыш поездки">
+      <input class="input" id="rTitle" placeholder="Розыгрыш">
       <label class="lbl">Условия</label>
-      <textarea class="input" id="rTerms" placeholder="Что нужно сделать"></textarea>
+      <textarea class="input" id="rTerms"></textarea>
       <label class="lbl">Приз</label>
-      <input class="input" id="rPrize" placeholder="Бесплатная поездка">
-      <label class="lbl">Фон баннера</label>
-      <div class="row">
-        <input class="input" id="rBanner" placeholder="Ссылка" style="flex:1">
-        <label class="icon-btn" title="Загрузить">🖼<input type="file" accept="image/*" id="rFile" hidden></label>
-      </div>
+      <input class="input" id="rPrize">
+      <label class="lbl">Баннер</label>
+      <div class="row"><input class="input" id="rBanner" style="flex:1"><label class="icon-btn">🖼<input type="file" accept="image/*" id="rFile" hidden></label></div>
       <div class="tiny muted" id="rFileInfo" style="margin-top:6px"></div>
       <button class="btn primary" style="margin-top:14px" id="rCreate">Создать</button>
     </div>
-    <div class="lbl">Все акции (${(raffles||[]).length})</div>
+    <div class="lbl">Акции (${(raffles||[]).length})</div>
     ${(raffles || []).map(r => `
       <div class="card">
-        <div class="row between">
-          <div style="font-weight:700;font-size:15px">${esc(r.title || 'Акция')}</div>
-          <div class="badge ${r.status === 'active' ? 'ok' : (r.status === 'finished' ? '' : 'warn')}">${r.status === 'active' ? 'активна' : (r.status === 'finished' ? 'завершена' : 'черновик')}</div>
-        </div>
+        <div class="row between"><div style="font-weight:700">${esc(r.title || 'Акция')}</div>
+        <div class="badge ${r.status === 'active' ? 'ok' : (r.status === 'finished' ? '' : 'warn')}">${r.status === 'active' ? 'активна' : (r.status === 'finished' ? 'завершена' : 'черновик')}</div></div>
         ${r.prize ? `<div class="tiny muted" style="margin-top:6px">Приз: ${esc(r.prize)}</div>` : ''}
         ${r.status === 'active' ? `<button class="btn primary" style="margin-top:10px" data-finish="${r.id}">Завершить</button>` : ''}
         ${r.status === 'draft'  ? `<button class="btn primary" style="margin-top:10px" data-start="${r.id}">Запустить</button>` : ''}
-      </div>`).join('') || `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Пока нет акций</div></div>`}`;
+      </div>`).join('') || `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Нет акций</div></div>`}`;
   $('#rFile').onchange = () => {
     const f = $('#rFile').files[0]; if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => { pendingBanner = reader.result; $('#rFileInfo').textContent = 'Файл: ' + f.name; };
-    reader.readAsDataURL(f);
+    const rd = new FileReader();
+    rd.onload = () => { pendingBanner = rd.result; $('#rFileInfo').textContent = 'Файл: ' + f.name; };
+    rd.readAsDataURL(f);
   };
   $('#rCreate').onclick = async () => {
-    const title  = $('#rTitle').value.trim();
-    const terms  = $('#rTerms').value.trim();
-    const prize  = $('#rPrize').value.trim();
-    const banner = pendingBanner || $('#rBanner').value.trim();
+    const title = $('#rTitle').value.trim();
     if (!title) { toast('Введите название'); return; }
-    const { error } = await sb.from('raffles').insert({ title, terms, prize, banner, status: 'draft' });
+    const { error } = await sb.from('raffles').insert({ title, terms: $('#rTerms').value.trim(), prize: $('#rPrize').value.trim(), banner: pendingBanner || $('#rBanner').value.trim(), status: 'draft' });
     if (error) { toast('Ошибка: ' + error.message); return; }
-    pendingBanner = ''; toast('Акция создана');
-    await renderBanner(); subRaffles(body);
+    pendingBanner = ''; toast('Создана'); await renderBanner(); subRaffles(body);
   };
   $$('[data-start]').forEach(b => b.onclick = async () => {
     await sb.from('raffles').update({ status: 'draft' }).eq('status', 'active');
     await sb.from('raffles').update({ status: 'active' }).eq('id', b.dataset.start);
-    toast('Розыгрыш запущен'); await renderBanner(); subRaffles(body);
+    toast('Запущен'); await renderBanner(); subRaffles(body);
   });
   $$('[data-finish]').forEach(b => b.onclick = async () => {
     const id = b.dataset.finish;
-    if (!confirm('Завершить и выбрать победителя?')) return;
+    if (!confirm('Завершить?')) return;
     const { data: parts } = await sb.from('profiles').select('id,name').neq('role', 'owner');
     if (!parts || !parts.length) { toast('Нет участников'); return; }
     const winner = parts[Math.floor(Math.random() * parts.length)];
     const { data: raffle } = await sb.from('raffles').select('*').eq('id', id).maybeSingle();
-    const code = 'SECRET-' + uid();
-    await sb.from('promocodes').insert({ user_id: winner.id, code, title: raffle?.title || 'Розыгрыш', discount: raffle?.prize || 'Приз', raffle_id: id });
+    await sb.from('promocodes').insert({ user_id: winner.id, code: 'SECRET-' + uid(), title: raffle?.title || 'Розыгрыш', discount: raffle?.prize || 'Приз', raffle_id: id });
     await sb.from('raffles').update({ status: 'finished', winner_id: winner.id, finished_at: new Date().toISOString() }).eq('id', id);
-    toast('Победитель: ' + (winner.name || 'участник'));
+    toast('Победитель: ' + (winner.name || '—'));
     await renderBanner(); subRaffles(body);
   });
 }
@@ -1661,14 +1431,11 @@ async function subRaffles(body) {
 async function subDrivers(body) {
   const { data: drivers } = await sb.from('profiles').select('*').eq('role', 'driver').order('created_at', { ascending: false });
   body.innerHTML = `
-    <div class="lbl" style="margin-top:0">Всего водителей: ${(drivers||[]).length}</div>
+    <div class="lbl" style="margin-top:0">Водителей: ${(drivers||[]).length}</div>
     ${(drivers||[]).map(d => `
       <div class="list-card" data-driver="${d.id}" style="cursor:pointer">
         ${avatarHTML(d.avatar_url, d.name)}
-        <div class="grow">
-          <div style="font-size:15px;font-weight:600">${esc(d.name || 'Водитель')}</div>
-          <div class="tiny muted" style="margin-top:2px">${esc(d.active_car?.brand || d.car || 'Авто не указано')}</div>
-        </div>
+        <div class="grow"><div style="font-size:15px;font-weight:600">${esc(d.name || 'Водитель')}</div><div class="tiny muted">${esc(d.active_car?.brand || d.car || '—')}</div></div>
         <div class="badge ${d.is_online ? 'ok' : ''}">${d.is_online ? '● На линии' : '○ Оффлайн'}</div>
       </div>`).join('') || `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Нет водителей</div></div>`}`;
   $$('[data-driver]').forEach(el => el.onclick = async () => {
@@ -1678,54 +1445,41 @@ async function subDrivers(body) {
     const cash = (orders || []).filter(o => o.payment_method === 'cash').reduce((s,o) => s + Number(o.price||0), 0);
     const card = (orders || []).filter(o => o.payment_method === 'card').reduce((s,o) => s + Number(o.price||0), 0);
     showModal(`
-      <div class="row" style="margin-bottom:12px">
-        ${avatarHTML(d.avatar_url, d.name, 56)}
-        <div class="grow">
-          <div style="font-size:17px;font-weight:700">${esc(d.name || 'Водитель')}</div>
-          <div class="tiny muted">${esc(d.active_car?.brand || d.car || '—')}</div>
-        </div>
-      </div>
+      <div class="row" style="margin-bottom:12px">${avatarHTML(d.avatar_url, d.name, 56)}
+      <div class="grow"><div style="font-size:17px;font-weight:700">${esc(d.name || 'Водитель')}</div><div class="tiny muted">${esc(d.active_car?.brand || '—')}</div></div></div>
       <div class="divider"></div>
       <div class="kv"><span class="k">Телефон</span><span class="v">${esc(d.phone || '—')}</span></div>
       <div class="kv"><span class="k">Заказов</span><span class="v">${(orders||[]).length}</span></div>
       <div class="kv"><span class="k">Наличными</span><span class="v">${byn(cash)}</span></div>
       <div class="kv"><span class="k">На карту</span><span class="v">${byn(card)}</span></div>
-      <button class="btn" style="margin-top:16px" onclick="this.closest('.modal-back').remove()">Закрыть</button>
-    `);
+      <button class="btn" style="margin-top:16px" onclick="this.closest('.modal-back').remove()">Закрыть</button>`);
   });
 }
 
 async function subRequests(body) {
   const { data: requests } = await sb.from('profiles').select('*').eq('driver_request', 'pending').order('created_at', { ascending: true });
   body.innerHTML = `
-    <div class="lbl" style="margin-top:0">Новых заявок: ${(requests||[]).length}</div>
+    <div class="lbl" style="margin-top:0">Заявок: ${(requests||[]).length}</div>
     ${(requests||[]).map(r => `
-      <div class="card" data-req="${r.id}">
-        <div class="row">
-          <div class="avatar">${esc((r.name||'U').charAt(0).toUpperCase())}</div>
-          <div class="grow">
-            <div style="font-weight:600;font-size:15px">${esc(r.name || 'Без имени')}</div>
-            <div class="tiny muted">${esc(r.phone || '—')}</div>
-          </div>
-        </div>
+      <div class="card">
+        <div class="row"><div class="avatar">${esc((r.name||'U').charAt(0).toUpperCase())}</div>
+        <div class="grow"><div style="font-weight:600">${esc(r.name || '—')}</div><div class="tiny muted">${esc(r.phone || '—')}</div></div></div>
         <div class="divider"></div>
-        ${r.about ? `<div class="lbl" style="margin-top:0">О себе</div><div class="tiny" style="white-space:pre-wrap;line-height:1.5">${esc(r.about)}</div>` : `<div class="tiny muted">Анкета не заполнена</div>`}
+        ${r.about ? `<div class="tiny" style="white-space:pre-wrap">${esc(r.about)}</div>` : `<div class="tiny muted">Анкета пуста</div>`}
         <div class="divider"></div>
         <div class="kv"><span class="k">Авто</span><span class="v">${esc(r.active_car?.brand || r.car || '—')}</span></div>
-        <div class="kv"><span class="k">Телефон водителя</span><span class="v">${esc(r.driver_phone || '—')}</span></div>
         <div class="btn-row" style="margin-top:12px">
           <button class="btn primary" data-approve="${r.id}">Принять</button>
           <button class="btn danger" data-reject="${r.id}">Отклонить</button>
         </div>
-      </div>`).join('') || `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Нет новых заявок</div></div>`}`;
+      </div>`).join('') || `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Нет заявок</div></div>`}`;
   $$('[data-approve]').forEach(b => b.onclick = async () => {
     await sb.from('profiles').update({ role: 'driver', driver_request: 'approved', rejection_phone: null, rejection_seen: true }).eq('id', b.dataset.approve);
-    toast('Водитель принят'); subRequests(body);
+    toast('Принят'); subRequests(body);
   });
   $$('[data-reject]').forEach(b => b.onclick = async () => {
-    const phone = me.phone || '';
-    await sb.from('profiles').update({ driver_request: 'rejected', rejection_phone: phone, rejection_seen: false }).eq('id', b.dataset.reject);
-    toast('Заявка отклонена'); subRequests(body);
+    await sb.from('profiles').update({ driver_request: 'rejected', rejection_phone: me.phone || '', rejection_seen: false }).eq('id', b.dataset.reject);
+    toast('Отклонён'); subRequests(body);
   });
 }
 
@@ -1741,8 +1495,8 @@ async function subRoutes(body) {
       <input class="input" id="newFrom" placeholder="Шклов">
       <label class="lbl">Куда</label>
       <input class="input" id="newTo" placeholder="Черноручье">
-      <label class="lbl">Цена, BYN</label>
-      <input class="input" id="newPrice" type="number" step="0.01" placeholder="7.00">
+      <label class="lbl">Цена</label>
+      <input class="input" id="newPrice" type="number" step="0.01">
       <button class="btn primary" style="margin-top:14px" id="newRouteAdd">Добавить</button>
     </div>
     <div class="lbl">По городу (${city.length})</div>
@@ -1753,49 +1507,21 @@ async function subRoutes(body) {
   $$('#newRouteKind button').forEach(b => b.onclick = () => { newKind = b.dataset.k; $$('#newRouteKind button').forEach(x => x.classList.toggle('on', x === b)); });
   $('#newRouteAdd').onclick = async () => {
     const from = $('#newFrom').value.trim();
-    const to   = $('#newTo').value.trim();
     const price = parseFloat($('#newPrice').value) || 0;
     if (!from || !price) { toast('Заполните откуда и цену'); return; }
-    await sb.from('routes').insert({ kind: newKind, from_addr: from, to_addr: to || '', price, active: true });
-    toast('Маршрут добавлен'); await loadRoutes(); subRoutes(body);
+    await sb.from('routes').insert({ kind: newKind, from_addr: from, to_addr: $('#newTo').value.trim(), price, active: true });
+    toast('Добавлен'); await loadRoutes(); subRoutes(body);
   };
   $$('[data-delroute]').forEach(b => b.onclick = async () => {
     if (!confirm('Удалить?')) return;
     await sb.from('routes').update({ active: false }).eq('id', b.dataset.delroute);
     await loadRoutes(); subRoutes(body);
   });
-  $$('[data-editroute]').forEach(b => b.onclick = async () => {
-    const r = (routes||[]).find(x => x.id === b.dataset.editroute);
-    if (!r) return;
-    const m = showModal(`
-      <h3 style="font-size:17px">Изменить маршрут</h3>
-      <div class="divider"></div>
-      <label class="lbl">Откуда</label>
-      <input class="input" id="editFrom" value="${esc(r.from_addr)}">
-      <label class="lbl">Куда</label>
-      <input class="input" id="editTo" value="${esc(r.to_addr)}">
-      <label class="lbl">Цена</label>
-      <input class="input" id="editPrice" type="number" step="0.01" value="${Number(r.price).toFixed(2)}">
-      <button class="btn primary" style="margin-top:14px" id="editSave">Сохранить</button>`);
-    m.querySelector('#editSave').onclick = async () => {
-      await sb.from('routes').update({
-        from_addr: m.querySelector('#editFrom').value.trim(),
-        to_addr: m.querySelector('#editTo').value.trim(),
-        price: parseFloat(m.querySelector('#editPrice').value) || 0
-      }).eq('id', r.id);
-      toast('Сохранено'); m.remove(); await loadRoutes(); subRoutes(body);
-    };
-  });
 }
-
 function routeRow(r) {
   const label = r.kind === 'city' ? (r.from_addr || 'По городу') : `${r.from_addr} → ${r.to_addr}`;
   return `<div class="list-card">
-    <div class="grow">
-      <div style="font-size:14px;font-weight:600">${esc(label)}</div>
-      <div class="tiny muted" style="margin-top:2px">${byn(r.price)}</div>
-    </div>
-    <button class="icon-btn" data-editroute="${r.id}">✎</button>
+    <div class="grow"><div style="font-size:14px;font-weight:600">${esc(label)}</div><div class="tiny muted">${byn(r.price)}</div></div>
     <button class="icon-btn" data-delroute="${r.id}" style="color:#ff8080">✕</button>
   </div>`;
 }
@@ -1807,7 +1533,7 @@ async function subTariffs(body) {
       <div style="font-size:15px;font-weight:700;margin-bottom:12px">Тарифы (BYN)</div>
       ${Object.entries(TARIFF_META).map(([k, v]) => `
         <div class="row between" style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)">
-          <div><div style="font-size:14px;font-weight:600">${esc(v.name)}</div><div class="tiny muted" style="margin-top:2px">${esc(v.desc)}</div></div>
+          <div><div style="font-size:14px;font-weight:600">${esc(v.name)}</div><div class="tiny muted">${esc(v.desc)}</div></div>
           <input class="input" data-tariff="${k}" type="number" step="0.01" value="${(TARIFF_PRICES[k]||0).toFixed(2)}" style="width:110px;text-align:right">
         </div>`).join('')}
     </div>
@@ -1819,18 +1545,36 @@ async function subTariffs(body) {
           <input class="input" data-option="${k}" type="number" step="0.01" value="${(OPTION_PRICES[k]||0).toFixed(2)}" style="width:110px;text-align:right">
         </div>`).join('')}
     </div>
-    <button class="btn primary" id="saveTariffs">Сохранить</button>`;
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px">Платное ожидание</div>
+      <div class="row between" style="padding:10px 0">
+        <div>
+          <div style="font-size:14px;font-weight:600">Стоимость за 5 минут</div>
+          <div class="tiny muted">Начисляется авто после 5 мин или вручную</div>
+        </div>
+        <div class="row" style="gap:4px;align-items:center;flex:0 0 auto">
+          <input class="input" id="waitPriceInput" type="number" step="0.01" value="${WAIT_PRICE_PER_5MIN.toFixed(2)}" style="width:90px;text-align:right">
+          <span class="tiny muted">BYN</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn primary" id="saveTariffs">Сохранить всё</button>`;
   $('#saveTariffs').onclick = async () => {
     const newTariffs = {}, newOptions = {};
     $$('[data-tariff]').forEach(inp => { newTariffs[inp.dataset.tariff] = parseFloat(inp.value) || 0; });
     $$('[data-option]').forEach(inp => { newOptions[inp.dataset.option] = parseFloat(inp.value) || 0; });
+    const wp = parseFloat($('#waitPriceInput').value) || 0;
     await sb.from('settings').upsert({ key: 'tariffs', value: newTariffs }, { onConflict: 'key' });
     await sb.from('settings').upsert({ key: 'options', value: newOptions }, { onConflict: 'key' });
-    TARIFF_PRICES = newTariffs; OPTION_PRICES = newOptions;
+    await sb.from('settings').upsert({ key: 'wait_price', value: { price: wp } }, { onConflict: 'key' });
+    TARIFF_PRICES = newTariffs; OPTION_PRICES = newOptions; WAIT_PRICE_PER_5MIN = wp;
     toast('Сохранено');
   };
 }
 
+/* ============================================================
+   DRIVER PANEL
+   ============================================================ */
 async function renderDriverPanel() {
   await refreshProfile();
   updateHeaderRole();
@@ -1849,31 +1593,20 @@ async function renderDriverPanel() {
       <div class="tiny muted">Заработок сегодня</div>
       <div class="big-num">${byn(todayEarn)}</div>
       <div class="tiny muted" style="margin-top:4px">${todayOrders?.length || 0} заказов · ${me.is_online ? '● на линии' : '○ не на линии'}</div>
-      ${activeCar ? `<div class="tiny" style="color:#6dffb0;margin-top:6px">Активное авто: ${esc(activeCar.brand)} ${esc(activeCar.plate)}</div>` : `<div class="tiny" style="color:#ff8080;margin-top:6px">Не выбрано активное авто</div>`}
       <div class="divider"></div>
-      <div class="kv"><span class="k">Всего заработано</span><span class="v">${byn(totalEarn)}</span></div>
-      <div class="kv"><span class="k">Топливо за всё время</span><span class="v">${totalFuel.liters.toFixed(2)} л · ${byn(totalFuel.byn)}</span></div>
-      <div class="kv"><span class="k">Топливо сегодня</span><span class="v">${todayFuel.liters.toFixed(2)} л · ${byn(todayFuel.byn)}</span></div>
+      <div class="kv"><span class="k">Всего</span><span class="v">${byn(totalEarn)}</span></div>
+      <div class="kv"><span class="k">Топливо</span><span class="v">${totalFuel.liters.toFixed(2)} л · ${byn(totalFuel.byn)}</span></div>
       ${fuelBlockHTML()}
     </div>
-    ${needInfo ? `<div class="card" style="border-color:rgba(255,190,80,.45)">
-      <div style="font-weight:700;color:#ffc85c;margin-bottom:6px">⚠ Заполните профиль</div>
-      <div class="tiny muted">Укажите телефон и добавьте авто в гараже.</div>
-      <button class="btn primary" style="margin-top:12px" onclick="switchTab('profile')">В профиль</button>
-    </div>` : ''}
     <div class="card">
-      <div class="row between" style="margin-bottom:10px"><span>На линии</span>
-        <label class="switch"><input type="checkbox" id="onlineToggle" ${me.is_online?'checked':''}><span class="sl"></span></label>
-      </div>
-      <div class="tiny muted">После включения вы будете получать заказы.</div>
+      <div class="row between"><span>На линии</span><label class="switch"><input type="checkbox" id="onlineToggle" ${me.is_online?'checked':''}><span class="sl"></span></label></div>
     </div>`;
   bindFuelBlock();
   const tt = document.getElementById('onlineToggle');
   if (tt) tt.onchange = async () => {
     if (tt.checked && needInfo) { tt.checked = false; toast('Заполните телефон и авто'); return; }
     await sb.from('profiles').update({ is_online: tt.checked }).eq('id', me.id);
-    me.is_online = tt.checked;
-    updateLineDot(); renderShell();
+    me.is_online = tt.checked; updateLineDot(); renderShell();
     if (!tt.checked) stopAlert();
   };
 }
@@ -1894,7 +1627,6 @@ async function renderStatsTab() {
   const card = (orders||[]).filter(o => o.payment_method === 'card').reduce((s,o) => s + Number(o.price||0), 0);
   const dist = (orders||[]).reduce((s,o) => s + Number(o.distance_km||0), 0);
   const avgCheck = ordersCount ? earn / ordersCount : 0;
-
   let fuelQ = sb.from('fuel_logs').select('liters,total_byn').eq('hidden_from_stats', false);
   if (me.role === 'driver') fuelQ = fuelQ.eq('user_id', me.id);
   if (since) fuelQ = fuelQ.gte('created_at', since.toISOString());
@@ -1902,7 +1634,6 @@ async function renderStatsTab() {
   const fuelLiters = (fuelData||[]).reduce((s,r) => s + Number(r.liters||0), 0);
   const fuelByn = (fuelData||[]).reduce((s,r) => s + Number(r.total_byn||0), 0);
   const balance = earn - fuelByn;
-
   const periods = [['today','Сегодня'],['7d','7 дней'],['1m','Месяц'],['1y','Год'],['all','Всё время']];
 
   view.innerHTML = `
@@ -1911,20 +1642,16 @@ async function renderStatsTab() {
         <div>
           <div class="tiny muted">Общий заработок</div>
           <div class="earn-value">${byn(totalStats.earnings)}</div>
-          <div class="tiny muted" style="margin-top:4px">${totalStats.orders || 0} заказов за всё время</div>
+          <div class="tiny muted" style="margin-top:4px">${totalStats.orders || 0} заказов</div>
         </div>
         <div style="text-align:right">
           <div class="tiny muted">Сегодня</div>
           <div style="font-size:18px;font-weight:800;margin-top:4px">${byn(totalStats.today_earnings)}</div>
-          <div class="tiny muted" style="margin-top:2px">${totalStats.today_orders || 0} зак.</div>
+          <div class="tiny muted">${totalStats.today_orders || 0} зак.</div>
         </div>
       </div>
     </div>
-
-    <div class="period-tabs">
-      ${periods.map(([k,l]) => `<button data-period="${k}" class="${statsPeriod===k?'active':''}">${l}</button>`).join('')}
-    </div>
-
+    <div class="period-tabs">${periods.map(([k,l]) => `<button data-period="${k}" class="${statsPeriod===k?'active':''}">${l}</button>`).join('')}</div>
     <div class="card">
       <div class="tiny muted">Заработок за период</div>
       <div class="big-num" style="font-size:32px;margin-top:4px">${byn(earn)}</div>
@@ -1938,48 +1665,15 @@ async function renderStatsTab() {
       </div>
       <div class="divider"></div>
       <div class="row between">
-        <div>
-          <div class="tiny muted">Итоговый баланс</div>
-          <div class="tiny muted" style="margin-top:2px;font-size:10.5px">Заработок − Топливо</div>
-        </div>
+        <div><div class="tiny muted">Итоговый баланс</div></div>
         <div class="big-num" style="font-size:22px;color:${balance >= 0 ? '#6dffb0' : '#ff8080'}">${byn(balance)}</div>
       </div>
-      <div class="stat-reset-row">
-        <button class="stat-reset-btn" data-reset="orders">Сбросить заказы</button>
-        <button class="stat-reset-btn" data-reset="fuel">Сбросить топливо</button>
-      </div>
     </div>`;
-
   $$('[data-period]').forEach(b => b.onclick = () => { statsPeriod = b.dataset.period; renderStatsTab(); });
-  $$('[data-reset]').forEach(b => b.onclick = () => resetStats(statsPeriod, b.dataset.reset));
-}
-
-async function resetStats(period, type) {
-  const periodLabel = { today:'сегодня', '7d':'за 7 дней', '1m':'за месяц', '1y':'за год', 'all':'за всё время' }[period] || '';
-  const what = type === 'orders' ? 'заказы' : 'заправки';
-  if (!confirm(`Скрыть из статистики ${what} ${periodLabel}? Данные останутся в базе.`)) return;
-  const since = getPeriodStart(period);
-  try {
-    if (type === 'orders') {
-      let q = sb.from('orders').update({ hidden_from_stats: true }).eq('hidden_from_stats', false);
-      if (since) q = q.gte('completed_at', since.toISOString());
-      if (me.role === 'driver') q = q.eq('driver_id', me.id);
-      const { error } = await q;
-      if (error) throw error;
-    } else {
-      let q = sb.from('fuel_logs').update({ hidden_from_stats: true }).eq('hidden_from_stats', false);
-      if (since) q = q.gte('created_at', since.toISOString());
-      if (me.role === 'driver') q = q.eq('user_id', me.id);
-      const { error } = await q;
-      if (error) throw error;
-    }
-    toast('Статистика сброшена');
-    renderStatsTab();
-  } catch (e) { toast('Ошибка: ' + (e.message || 'не удалось')); }
 }
 
 /* ============================================================
-   WORK TAB
+   WORK TAB (driver)
    ============================================================ */
 async function renderWorkTab() {
   await refreshProfile();
@@ -1988,20 +1682,19 @@ async function renderWorkTab() {
   const hasPhone  = !!(me.driver_phone || me.phone);
 
   if (!me.is_online) {
+    stopDriverWaitPoll();
     view.innerHTML = `
       <div class="card" style="text-align:center;padding:30px 16px">
         <div style="font-size:44px;margin-bottom:8px">💼</div>
         <div style="font-size:18px;font-weight:700;margin-bottom:6px">Вы не на линии</div>
-        <div class="muted tiny" style="margin-bottom:16px">Включите «На линии», чтобы начать принимать заказы.</div>
+        <div class="muted tiny" style="margin-bottom:16px">Включите «На линии» для приёма заказов.</div>
         ${(!activeCar || !hasPhone) ? `<div class="card" style="border-color:rgba(255,190,80,.45);text-align:left;margin-bottom:14px">
-          <div style="font-weight:700;color:#ffc85c;margin-bottom:4px">⚠ Заполните профиль</div>
-          <div class="tiny muted">${!hasPhone ? '• Укажите телефон водителя<br>' : ''}${!activeCar ? '• Добавьте и выберите авто в гараже' : ''}</div>
-        </div>` : ''}
+          <div style="color:#ffc85c;font-weight:700">⚠ Заполните профиль</div></div>` : ''}
         <button class="btn primary" id="goOnline">Выйти на линию</button>
       </div>`;
     const btn = document.getElementById('goOnline');
     if (btn) btn.onclick = async () => {
-      if (!activeCar || !hasPhone) { toast('Заполните телефон и авто'); switchTab('profile'); return; }
+      if (!activeCar || !hasPhone) { toast('Заполните профиль'); switchTab('profile'); return; }
       await sb.from('profiles').update({ is_online: true }).eq('id', me.id);
       me.is_online = true; updateLineDot(); renderShell(); renderWorkTab();
       toast('Вы на линии');
@@ -2009,16 +1702,14 @@ async function renderWorkTab() {
     return;
   }
 
-  const { data: myActive } = await sb.from('orders').select('*').eq('driver_id', me.id).in('status', ['accepted','on_way','arrived','in_progress']).order('created_at', { ascending: false }).limit(1).maybeSingle();
+  const { data: myActive } = await sb.from('orders').select('*').eq('driver_id', me.id).in('status', ['accepted','on_way','arrived','in_transit','in_progress']).order('created_at', { ascending: false }).limit(1).maybeSingle();
   const { data: pending } = await sb.from('orders').select('*').eq('status', 'searching').order('created_at', { ascending: true }).limit(10);
 
   view.innerHTML = `
     <div class="card" style="border-color:rgba(90,255,160,.4);background:rgba(90,255,160,.04)">
       <div class="row between">
-        <div>
-          <div style="font-weight:700;color:#6dffb0">● На линии</div>
-          <div class="tiny muted" style="margin-top:3px">${activeCar ? esc(activeCar.brand)+' · '+esc(activeCar.plate) : 'Авто не выбрано'}</div>
-        </div>
+        <div><div style="font-weight:700;color:#6dffb0">● На линии</div>
+        <div class="tiny muted">${activeCar ? esc(activeCar.brand)+' · '+esc(activeCar.plate) : 'Авто не выбрано'}</div></div>
         <button class="btn sm" id="goOffline">Завершить смену</button>
       </div>
     </div>
@@ -2030,33 +1721,28 @@ async function renderWorkTab() {
           <div class="badge ok">${esc(o.tariff)}</div>
           <div class="big-num" style="font-size:22px">${byn(o.price)}</div>
         </div>
-        <div class="tiny" style="line-height:1.5">
+        <div class="tiny">
           <div><span style="color:#5fff95">●</span> ${esc(o.from_addr)}</div>
           <div style="margin-top:4px"><span style="color:#FFD700">●</span> ${esc(o.to_addr)}</div>
         </div>
-        ${o.distance_km ? `<div class="tiny muted" style="margin-top:6px">${Number(o.distance_km).toFixed(1)} км · ${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>` : `<div class="tiny muted" style="margin-top:6px">${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>`}
+        <div class="tiny muted" style="margin-top:6px">${o.distance_km ? Number(o.distance_km).toFixed(1)+' км · ' : ''}${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>
         <div class="btn-row" style="margin-top:12px">
           <button class="btn primary" data-accept="${o.id}">Принять</button>
           <button class="btn" data-skip="${o.id}">Пропустить</button>
         </div>
-      </div>`).join('') : `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Пока нет новых заказов</div></div>`}`;
+      </div>`).join('') : `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Нет новых заказов</div></div>`}`;
 
-  const goOff = document.getElementById('goOffline');
-  if (goOff) goOff.onclick = async () => {
+  document.getElementById('goOffline').onclick = async () => {
     await sb.from('profiles').update({ is_online: false }).eq('id', me.id);
-    me.is_online = false; updateLineDot(); stopAlert(); renderShell(); renderWorkTab();
+    me.is_online = false; updateLineDot(); stopAlert(); stopDriverWaitPoll(); renderShell(); renderWorkTab();
   };
   $$('[data-accept]').forEach(b => b.onclick = async () => {
-    const id = b.dataset.accept;
     b.disabled = true; b.textContent = 'Принимаем…';
-    const { error } = await sb.from('orders').update({ driver_id: me.id, status: 'accepted', receipt_status: 'na' }).eq('id', id).eq('status', 'searching');
+    const { error } = await sb.from('orders').update({ driver_id: me.id, status: 'accepted', receipt_status: 'na' }).eq('id', b.dataset.accept).eq('status', 'searching');
     if (error) { toast('Ошибка: ' + error.message); return; }
-    playSound('order_accepted');
-    toast('Заказ принят'); renderWorkTab();
+    playSound('order_accepted'); toast('Принят'); renderWorkTab();
   });
-  $$('[data-skip]').forEach(b => b.onclick = () => {
-    b.closest('.card').style.opacity = '.35'; b.closest('.card').style.pointerEvents = 'none';
-  });
+  $$('[data-skip]').forEach(b => b.onclick = () => { b.closest('.card').style.opacity = '.35'; b.closest('.card').style.pointerEvents = 'none'; });
   if (myActive) renderMyActiveOrder(myActive);
 }
 
@@ -2066,13 +1752,79 @@ function renderMyActiveOrder(o) {
   const showReceiptMgr = o.payment_method === 'card' && o.receipt_status === 'uploaded';
   const phone = me.driver_phone || me.phone || '';
   const isArrived = o.status === 'arrived';
-  const isInProgress = o.status === 'in_progress';
-  const statusLabel = isArrived ? 'На месте (ожидание)' : (STATUS_LABEL[o.status] || o.status);
-  const badgeCls = isArrived ? 'ok' : 'ok';
+  const isInProgress = o.status === 'in_progress' || o.status === 'in_transit';
+
+  /* Начинаем polling авто-начисления ожидания */
+  if (isArrived && o.arrived_at) startDriverWaitPoll(o.id, o.arrived_at);
+  else stopDriverWaitPoll();
+
+  /* Блок "Пассажир выходит" */
+  let comingHTML = '';
+  if (isArrived && o.passenger_coming) {
+    const elapsed = o.passenger_coming_at ? Math.floor((Date.now() - new Date(o.passenger_coming_at).getTime())/1000) : 0;
+    const freeLeft = Math.max(0, 300 - elapsed);
+    const mm = Math.floor(freeLeft/60);
+    const ss = freeLeft % 60;
+    comingHTML = `<div class="card" style="border-color:rgba(90,255,160,.55);background:rgba(90,255,160,.08);margin-bottom:10px;padding:10px 12px">
+      <div class="row between">
+        <div style="color:#6dffb0;font-weight:700;font-size:13.5px">● Пассажир выходит</div>
+        <div style="color:#6dffb0;font-weight:700;font-size:16px">${mm}:${String(ss).padStart(2,'0')}</div>
+      </div>
+      <div class="tiny muted" style="margin-top:2px">Бесплатное ожидание — 5 минут</div>
+    </div>`;
+  }
+
+  /* Блок платного ожидания */
+  let waitHTML = '';
+  if (isArrived && Number(o.wait_cost) > 0) {
+    const st = o.wait_payment_status;
+    const stLabel = st === 'pending' ? '⏳ Ожидает оплаты' :
+      st === 'paid_cash' ? '✓ Оплачено наличными' :
+      st === 'paid_card' ? '✓ Чек на проверке' :
+      st === 'debt' ? '✓ Оформлено в долг' : '—';
+    const stCls = st === 'pending' ? 'warn' : 'ok';
+    waitHTML = `<div class="card" style="border-color:rgba(255,107,0,.5);background:rgba(255,107,0,.06);margin-bottom:10px;padding:12px">
+      <div class="row between">
+        <div style="color:#FF6B00;font-weight:700;font-size:13.5px">⏱ Ожидание ${o.wait_minutes||0} мин</div>
+        <div style="font-weight:800;color:#FF6B00;font-size:16px">${byn(o.wait_cost)}</div>
+      </div>
+      <div class="badge ${stCls}" style="margin-top:6px">${stLabel}</div>
+      ${st === 'paid_card' && o.wait_receipt_url ? `<img class="receipt-preview" src="${esc(o.wait_receipt_url)}" alt="" style="max-height:180px">` : ''}
+      ${o.wait_confirmed_by_driver ? `<div class="tiny" style="color:#6dffb0;margin-top:6px">✓ Подтверждено вами</div>` : ''}
+    </div>`;
+  }
+
+  /* Кнопки действий при 'arrived' */
+  let arrivedActions = '';
+  if (isArrived) {
+    if (Number(o.wait_cost) > 0 && !o.wait_confirmed_by_driver) {
+      if (['paid_cash','paid_card','debt'].includes(o.wait_payment_status)) {
+        arrivedActions = `<button class="btn primary" data-action="confirm-wait" data-id="${o.id}" style="margin-bottom:8px">✓ Подтвердить оплату ожидания</button>`;
+        if (o.wait_payment_status === 'paid_card') {
+          arrivedActions += `<button class="btn danger" style="margin-bottom:8px" data-action="reject-wait-receipt" data-id="${o.id}">✕ Отклонить чек ожидания</button>`;
+        }
+      } else {
+        arrivedActions = `<div class="tiny" style="text-align:center;padding:12px;background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.3);border-radius:10px;color:#FF6B00;margin-bottom:8px">⏳ Ожидаем оплату от пассажира…</div>`;
+      }
+    } else {
+      arrivedActions = `<button class="btn primary" data-action="start" data-id="${o.id}" style="margin-bottom:8px">Начать поездку (В путь)</button>
+        <button class="btn danger" style="margin-bottom:8px" data-action="cancel" data-id="${o.id}">Отменить заказ</button>`;
+    }
+  }
+
+  /* Ручные кнопки ожидания (только если not arrived confirmed) */
+  const waitButtons = isArrived && !o.wait_confirmed_by_driver ? `
+    <div class="tiny muted" style="margin-top:10px;text-align:center">Добавить платное ожидание</div>
+    <div class="btn-row" style="margin-top:6px">
+      <button class="btn" data-action="wait5" data-id="${o.id}">+5 мин</button>
+      <button class="btn" data-action="wait10" data-id="${o.id}">+10 мин</button>
+      <button class="btn" data-action="wait15" data-id="${o.id}">+15 мин</button>
+    </div>
+  ` : '';
 
   card.innerHTML = `
     <div class="row between" style="margin-bottom:10px">
-      <div class="badge ${badgeCls}">${esc(statusLabel)}</div>
+      <div class="badge ok">${esc(isArrived && o.passenger_coming ? 'Пассажир выходит' : (STATUS_LABEL[o.status] || o.status))}</div>
       <div class="big-num" style="font-size:22px">${byn(o.price)}</div>
     </div>
     <div class="tiny" style="line-height:1.55">
@@ -2080,54 +1832,22 @@ function renderMyActiveOrder(o) {
       <div style="margin-top:4px"><span style="color:#FFD700">●</span> ${esc(o.to_addr)}</div>
       ${o.distance_km ? `<div class="muted" style="margin-top:4px">${Number(o.distance_km).toFixed(1)} км</div>` : ''}
       <div class="muted" style="margin-top:4px">${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>
-      ${o.wait_minutes ? `<div class="muted" style="margin-top:4px;color:#FFD700">⏱ Ожидание ${o.wait_minutes} мин</div>` : ''}
     </div>
     <div class="divider"></div>
+    ${comingHTML}
+    ${waitHTML}
     ${showReceiptMgr ? `<div style="font-weight:700;margin-bottom:8px">Чек на модерации</div>
       ${o.receipt_url ? `<img class="receipt-preview" src="${esc(o.receipt_url)}" alt="">` : ''}
       <div class="btn-row" style="margin-top:10px">
         <button class="btn primary" data-confirm-receipt="${o.id}">✓ Чек подтверждён</button>
         <button class="btn danger" data-reject-receipt="${o.id}">✕ Отклонить чек</button>
       </div>` : ''}
-
-    ${o.status === 'accepted' && (o.payment_method === 'cash' || o.receipt_status === 'confirmed') ? `<div class="btn-row">
-      <button class="btn primary" data-action="on_way" data-id="${o.id}">Выехал к клиенту</button>
-    </div>` : ''}
-
-    ${o.status === 'on_way' ? `
-      <div class="btn-row">
-        <button class="btn primary" data-action="arrived" data-id="${o.id}">Я на месте</button>
-      </div>
-      <div class="tiny muted" style="margin-top:10px;text-align:center">Ожидание</div>
-      <div class="btn-row" style="margin-top:6px">
-        <button class="btn" data-action="wait5" data-id="${o.id}">5 мин</button>
-        <button class="btn" data-action="wait10" data-id="${o.id}">10 мин</button>
-        <button class="btn" data-action="wait15" data-id="${o.id}">15 мин</button>
-      </div>` : ''}
-
-    ${isArrived ? `
-      <div class="btn-row">
-        <button class="btn primary" data-action="done" data-id="${o.id}">✓ Завершить (Оплачено)</button>
-      </div>
-      <button class="btn danger" style="margin-top:8px" data-action="insufficient" data-id="${o.id}">⚠ Недостаточно средств (в долг)</button>
-      <div class="btn-row" style="margin-top:8px">
-        <button class="btn" data-action="wait5" data-id="${o.id}">Ожидание 5 мин</button>
-        <button class="btn" data-action="wait10" data-id="${o.id}">10 мин</button>
-        <button class="btn" data-action="wait15" data-id="${o.id}">15 мин</button>
-      </div>
-      <div class="btn-row" style="margin-top:8px">
-        <button class="btn" data-action="start" data-id="${o.id}">Начать поездку (в пути)</button>
-      </div>` : ''}
-
-    ${isInProgress ? `
-      <div class="btn-row">
-        <button class="btn primary" data-action="done" data-id="${o.id}">Завершить поездку</button>
-      </div>
+    ${o.status === 'accepted' && (o.payment_method === 'cash' || o.receipt_status === 'confirmed') ? `<button class="btn primary" data-action="on_way" data-id="${o.id}">Выехал к клиенту</button>` : ''}
+    ${o.status === 'on_way' ? `<button class="btn primary" data-action="arrived" data-id="${o.id}">Я на месте</button>` : ''}
+    ${arrivedActions}
+    ${waitButtons}
+    ${isInProgress ? `<button class="btn primary" data-action="done" data-id="${o.id}">Завершить заказ</button>
       <button class="btn danger" style="margin-top:8px" data-action="insufficient" data-id="${o.id}">Недостаточно средств</button>` : ''}
-
-    <div class="btn-row" style="margin-top:8px">
-      <button class="btn" data-action="cancel" data-id="${o.id}">Отменить заказ</button>
-    </div>
     ${phone ? `<div class="tiny muted" style="margin-top:10px">Мой телефон: <b style="color:#fff">${esc(phone)}</b></div>` : ''}
   `;
 
@@ -2144,6 +1864,44 @@ function renderMyActiveOrder(o) {
   });
 }
 
+/* ============================================================
+   DRIVER WAIT POLL
+   ============================================================ */
+function startDriverWaitPoll(orderId, arrivedAt) {
+  if (driverWaitPolledOrder === orderId) return;
+  stopDriverWaitPoll();
+  driverWaitPolledOrder = orderId;
+
+  const check = async () => {
+    try {
+      const { data } = await sb.from('orders').select('*').eq('id', orderId).maybeSingle();
+      if (!data) { stopDriverWaitPoll(); return; }
+      if (data.status !== 'arrived') { stopDriverWaitPoll(); return; }
+      if (Number(data.wait_cost) > 0) { stopDriverWaitPoll(); return; }
+      if (!data.arrived_at) return;
+      const elapsed = Date.now() - new Date(data.arrived_at).getTime();
+      if (elapsed > 5 * 60 * 1000) {
+        await sb.from('orders').update({
+          wait_minutes: 5,
+          wait_cost: WAIT_PRICE_PER_5MIN,
+          wait_payment_status: 'pending',
+          wait_confirmed_by_driver: false
+        }).eq('id', data.id);
+        stopDriverWaitPoll();
+        toast('5 минут ожидания — начислено ' + byn(WAIT_PRICE_PER_5MIN), 3500, 'gold');
+        if (currentTab === 'work') renderWorkTab();
+      }
+    } catch(e) {}
+  };
+
+  check();
+  driverWaitPollInterval = setInterval(check, 15000);
+}
+function stopDriverWaitPoll() {
+  if (driverWaitPollInterval) { clearInterval(driverWaitPollInterval); driverWaitPollInterval = null; }
+  driverWaitPolledOrder = null;
+}
+
 async function handleOrderAction(action, id) {
   if (action === 'on_way') {
     const { error } = await sb.from('orders').update({ status: 'on_way' }).eq('id', id);
@@ -2151,25 +1909,49 @@ async function handleOrderAction(action, id) {
     playSound('arrived'); toast('Статус обновлён'); renderWorkTab();
   }
   if (action === 'arrived') {
-    const { error } = await sb.from('orders').update({ status: 'arrived', arrival_notified: true }).eq('id', id);
+    const { error } = await sb.from('orders').update({ status: 'arrived', arrival_notified: true, arrived_at: new Date().toISOString() }).eq('id', id);
     if (error) { toast('Ошибка: ' + error.message); return; }
-    playSound('arrived'); toast('Пассажир уведомлён — водитель на месте');
+    playSound('arrived'); toast('Пассажир уведомлён — вы на месте', 3000, 'gold');
     renderWorkTab();
   }
-  if (action === 'wait5' || action === 'wait10' || action === 'wait15') {
-    const m = parseInt(action.replace('wait',''));
-    const { error } = await sb.from('orders').update({ wait_minutes: m }).eq('id', id);
+  if (action === 'confirm-wait') {
+    const { error } = await sb.from('orders').update({ wait_confirmed_by_driver: true }).eq('id', id);
     if (error) { toast('Ошибка: ' + error.message); return; }
-    toast('Ожидание ' + m + ' мин — пассажир уведомлён'); renderWorkTab();
+    toast('Оплата ожидания подтверждена');
+    renderWorkTab();
+  }
+  if (action === 'reject-wait-receipt') {
+    if (!confirm('Отклонить чек оплаты ожидания? Пассажиру придётся оплатить снова.')) return;
+    const { error } = await sb.from('orders').update({ wait_payment_status: 'pending', wait_receipt_url: null, wait_confirmed_by_driver: false }).eq('id', id);
+    if (error) { toast('Ошибка: ' + error.message); return; }
+    toast('Чек отклонён'); renderWorkTab();
   }
   if (action === 'start') {
     const { error } = await sb.from('orders').update({ status: 'in_progress' }).eq('id', id);
     if (error) { toast('Ошибка: ' + error.message); return; }
-    toast('Поездка начата'); renderWorkTab();
+    stopDriverWaitPoll();
+    toast('Поездка начата (В путь)'); renderWorkTab();
+  }
+  if (action === 'wait5' || action === 'wait10' || action === 'wait15') {
+    const mins = parseInt(action.replace('wait',''));
+    const units = Math.floor(mins / 5);
+    const addCost = WAIT_PRICE_PER_5MIN * units;
+    const { data: cur } = await sb.from('orders').select('wait_minutes, wait_cost').eq('id', id).maybeSingle();
+    const newMin = Number(cur?.wait_minutes || 0) + mins;
+    const newCost = Number(cur?.wait_cost || 0) + addCost;
+    const { error } = await sb.from('orders').update({
+      wait_minutes: newMin,
+      wait_cost: newCost,
+      wait_payment_status: 'pending',
+      wait_confirmed_by_driver: false
+    }).eq('id', id);
+    if (error) { toast('Ошибка: ' + error.message); return; }
+    toast(`Начислено ожидание +${mins} мин (${byn(addCost)})`, 3000, 'gold');
+    renderWorkTab();
   }
   if (action === 'done') {
-    const { data: o, error: fetchErr } = await sb.from('orders').select('*').eq('id', id).maybeSingle();
-    if (fetchErr || !o) { toast('Заказ не найден'); return; }
+    const { data: o } = await sb.from('orders').select('*').eq('id', id).maybeSingle();
+    if (!o) return;
     if (o.debt_applied && Number(o.debt_applied) > 0) {
       const { data: p } = await sb.from('profiles').select('debt_amount').eq('id', o.passenger_id).maybeSingle();
       const newDebt = Math.max(0, Number(p?.debt_amount || 0) - Number(o.debt_applied));
@@ -2177,12 +1959,13 @@ async function handleOrderAction(action, id) {
     }
     const { error } = await sb.from('orders').update({ status: 'done', completed_at: new Date().toISOString() }).eq('id', id);
     if (error) { toast('Ошибка: ' + error.message); return; }
-    toast('Поездка завершена'); renderWorkTab();
+    stopDriverWaitPoll();
+    toast('Заказ завершён'); renderWorkTab();
   }
   if (action === 'insufficient') {
     const { data: o } = await sb.from('orders').select('*').eq('id', id).maybeSingle();
     if (!o) return;
-    const amount = prompt('Сумма, которую не смог оплатить пассажир (BYN):', '0');
+    const amount = prompt('Сумма долга (BYN):', '0');
     const val = parseFloat(amount) || 0;
     if (val <= 0) return;
     const { data: prof } = await sb.from('profiles').select('debt_amount').eq('id', o.passenger_id).maybeSingle();
@@ -2190,18 +1973,20 @@ async function handleOrderAction(action, id) {
     await sb.from('profiles').update({ debt_amount: newDebt }).eq('id', o.passenger_id);
     const { error } = await sb.from('orders').update({ status: 'done', completed_at: new Date().toISOString() }).eq('id', id);
     if (error) { toast('Ошибка: ' + error.message); return; }
+    stopDriverWaitPoll();
     toast('Долг ' + val.toFixed(2) + ' BYN записан'); renderWorkTab();
   }
   if (action === 'cancel') {
     if (!confirm('Отменить заказ?')) return;
     const { error } = await sb.from('orders').update({ status: 'cancelled', cancelled_by: me.role }).eq('id', id);
     if (error) { toast('Ошибка: ' + error.message); return; }
+    stopDriverWaitPoll();
     toast('Заказ отменён'); renderWorkTab();
   }
 }
 
 /* ============================================================
-   ORDER TAB
+   ORDER TAB (passenger)
    ============================================================ */
 function calcPrice() {
   let base = TARIFF_PRICES[newOrder.tariff] || 0;
@@ -2217,17 +2002,16 @@ function renderOrderSummary() {
   const gp = document.getElementById('goldPlate');
   if (gp) {
     if (newOrder.from && newOrder.to) {
-      gp.innerHTML = `
-        <div class="gold-plate">
-          <div class="gp-route"><b>А:</b> ${esc(newOrder.from)}<br><b>Б:</b> ${esc(newOrder.to)}</div>
-          <div class="gp-price">${newOrder.distance > 0 ? newOrder.distance.toFixed(1) + ' км' : '…'} · от ${byn(price.base)}</div>
-          <div class="gp-hint">Базовая стоимость (${TARIFF_META[newOrder.tariff]?.name || newOrder.tariff})</div>
-        </div>`;
+      gp.innerHTML = `<div class="gold-plate">
+        <div class="gp-route"><b>А:</b> ${esc(newOrder.from)}<br><b>Б:</b> ${esc(newOrder.to)}</div>
+        <div class="gp-price">${newOrder.distance > 0 ? newOrder.distance.toFixed(1) + ' км' : '…'} · от ${byn(price.base)}</div>
+        <div class="gp-hint">Базовая стоимость (${TARIFF_META[newOrder.tariff]?.name || newOrder.tariff})</div>
+      </div>`;
     } else gp.innerHTML = '';
   }
   const dLine = document.getElementById('debtLine');
   if (dLine) {
-    if (price.debt > 0) dLine.innerHTML = `<div class="card" style="border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.06)"><div class="row between"><span class="tiny">Неоплаченный долг:</span><b style="color:#ff8080">+${byn(price.debt)}</b></div></div>`;
+    if (price.debt > 0) dLine.innerHTML = `<div class="card" style="border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.06)"><div class="row between"><span class="tiny">Долг:</span><b style="color:#ff8080">+${byn(price.debt)}</b></div></div>`;
     else dLine.innerHTML = '';
   }
   const totalSum = document.getElementById('totalSum');
@@ -2236,51 +2020,36 @@ function renderOrderSummary() {
 
 async function renderOrderTab() {
   await refreshProfile();
-  const { data: activeOrders } = await sb.from('orders').select('*').eq('passenger_id', me.id).in('status', ['searching','accepted','on_way','arrived','in_progress']).order('created_at', { ascending: false }).limit(1);
+  const { data: activeOrders } = await sb.from('orders').select('*').eq('passenger_id', me.id).in('status', ['searching','accepted','on_way','arrived','in_transit','in_progress']).order('created_at', { ascending: false }).limit(1);
   if (activeOrders && activeOrders.length) return renderActivePassengerOrder(activeOrders[0]);
 
-  /* Нет активных — сбрасываем флаги для следующего заказа */
-  arrivalShownForOrder = null;
   stopPassengerPoll();
-
   newOrder = { tariff: 'economy', options: {}, payment: null, from: '', to: '', fromLat: null, fromLon: null, toLat: null, toLon: null, distance: 0 };
   const price = calcPrice();
 
   view.innerHTML = `
     <div class="card">
       <label class="lbl" style="margin-top:0">Откуда (Пункт А)</label>
-      <div class="ac-wrap">
-        <input class="input" id="addrFrom" placeholder="Начните вводить адрес..." autocomplete="off" value="">
-        <div class="ac-list hidden" id="acFrom"></div>
-      </div>
+      <div class="ac-wrap"><input class="input" id="addrFrom" placeholder="Начните вводить адрес..." autocomplete="off" value=""><div class="ac-list hidden" id="acFrom"></div></div>
       <div class="chip-row">${POPULAR_PLACES.slice(0, 6).map(p => `<button class="chip" data-from="${esc(p)}">${esc(p)}</button>`).join('')}</div>
       <label class="lbl">Куда (Пункт Б)</label>
-      <div class="ac-wrap">
-        <input class="input" id="addrTo" placeholder="Начните вводить адрес..." autocomplete="off" value="">
-        <div class="ac-list hidden" id="acTo"></div>
-      </div>
+      <div class="ac-wrap"><input class="input" id="addrTo" placeholder="Начните вводить адрес..." autocomplete="off" value=""><div class="ac-list hidden" id="acTo"></div></div>
       <div class="chip-row">${POPULAR_PLACES.slice(0, 6).map(p => `<button class="chip" data-to="${esc(p)}">${esc(p)}</button>`).join('')}</div>
-      <div class="tiny muted" style="margin-top:8px">Популярные улицы:</div>
-      <div class="chip-row">${POPULAR_STREETS.map(p => `<button class="chip" data-to="${esc(p)}">${esc(p)}</button>`).join('')}</div>
     </div>
-
     <div id="goldPlate"></div>
-
     <div class="lbl">Тариф</div>
     <div id="tariffList"></div>
-
     <div class="card" style="margin-top:12px">
-      <div style="font-weight:700;margin-bottom:10px">Дополнительные опции</div>
+      <div style="font-weight:700;margin-bottom:10px">Опции</div>
       ${Object.entries(OPTION_META).map(([k,v]) => `
         <label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer">
           <span style="font-size:14px">${esc(v.name)}</span>
           <div style="display:flex;align-items:center;gap:10px">
-            <span style="color:#FFD700;font-weight:700;font-size:13px">+${OPTION_PRICES[k].toFixed(2)} BYN</span>
+            <span style="color:#FFD700;font-weight:700;font-size:13px">+${OPTION_PRICES[k].toFixed(2)}</span>
             <input type="checkbox" data-opt="${k}" style="width:22px;height:22px;accent-color:#fff">
           </div>
         </label>`).join('')}
     </div>
-
     <div class="card">
       <div style="font-weight:700;margin-bottom:10px">Способ оплаты <span style="color:#ff8080">*</span></div>
       <div class="pay-toggle">
@@ -2288,28 +2057,19 @@ async function renderOrderTab() {
         <button data-pay="card" type="button">💳 На карту</button>
       </div>
     </div>
-
     <div id="debtLine"></div>
-
     <div class="total-bar">
-      <div>
-        <div class="tb-label">Итого</div>
-        <div class="tb-sum" id="totalSum">${byn(price.total)}</div>
-      </div>
+      <div><div class="tb-label">Итого</div><div class="tb-sum" id="totalSum">${byn(price.total)}</div></div>
       <button class="btn primary tb-btn" id="orderBtn">Заказать</button>
     </div>
   `;
-
-  renderTariffs();
-  renderOrderSummary();
+  renderTariffs(); renderOrderSummary();
   bindAddressInput('addrFrom', 'acFrom', 'from');
   bindAddressInput('addrTo', 'acTo', 'to');
-
   $$('[data-from]').forEach(b => b.onclick = () => { document.getElementById('addrFrom').value = b.dataset.from; newOrder.from = b.dataset.from; newOrder.fromLat = null; newOrder.fromLon = null; checkDistance(); });
   $$('[data-to]').forEach(b => b.onclick = () => { document.getElementById('addrTo').value = b.dataset.to; newOrder.to = b.dataset.to; newOrder.toLat = null; newOrder.toLon = null; checkDistance(); });
   $$('[data-pay]').forEach(b => b.onclick = () => { newOrder.payment = b.dataset.pay; $$('[data-pay]').forEach(x => x.classList.toggle('on', x === b)); });
   $$('[data-opt]').forEach(inp => inp.onchange = () => { newOrder.options[inp.dataset.opt] = inp.checked; renderOrderSummary(); });
-
   document.getElementById('orderBtn').onclick = () => submitOrder();
 }
 
@@ -2318,8 +2078,7 @@ function renderTariffs() {
   if (!tl) return;
   tl.innerHTML = Object.entries(TARIFF_META).map(([k,v]) => `
     <button class="tariff-row ${newOrder.tariff===k?'selected':''}" data-tariff="${k}" type="button">
-      <span class="tr-name">${esc(v.name)}</span>
-      <span class="tr-price">${byn(TARIFF_PRICES[k]||0)}</span>
+      <span class="tr-name">${esc(v.name)}</span><span class="tr-price">${byn(TARIFF_PRICES[k]||0)}</span>
     </button>`).join('');
   $$('[data-tariff]').forEach(b => b.onclick = () => { newOrder.tariff = b.dataset.tariff; renderTariffs(); renderOrderSummary(); });
 }
@@ -2372,21 +2131,18 @@ async function checkDistance() {
 }
 
 async function submitOrder() {
-  if (!newOrder.from || !newOrder.to) { toast('Укажите адреса А и Б'); return; }
+  if (!newOrder.from || !newOrder.to) { toast('Укажите адреса'); return; }
   if (!newOrder.payment) { toast('Выберите способ оплаты'); return; }
   const price = calcPrice();
   const payload = {
     passenger_id: me.id,
-    from_addr: newOrder.from,
-    to_addr: newOrder.to,
+    from_addr: newOrder.from, to_addr: newOrder.to,
     from_lat: newOrder.fromLat, from_lon: newOrder.fromLon,
     to_lat: newOrder.toLat, to_lon: newOrder.toLon,
     distance_km: newOrder.distance || 0,
-    tariff: newOrder.tariff,
-    options: newOrder.options,
+    tariff: newOrder.tariff, options: newOrder.options,
     payment_method: newOrder.payment,
-    price: price.total,
-    debt_applied: price.debt,
+    price: price.total, debt_applied: price.debt,
     status: 'searching',
     receipt_status: newOrder.payment === 'card' ? 'pending' : 'na'
   };
@@ -2394,22 +2150,20 @@ async function submitOrder() {
   btn.disabled = true; btn.textContent = 'Отправка…';
   const { error } = await sb.from('orders').insert(payload);
   if (error) { toast('Ошибка: ' + error.message); btn.disabled = false; btn.textContent = 'Заказать'; return; }
-  arrivalShownForOrder = null;
-  toast('Заказ создан, ищем водителя…');
-  await renderOrderTab();
+  toast('Заказ создан'); await renderOrderTab();
 }
 
 async function renderActivePassengerOrder(o) {
   if (activeOrderSub) { try { sb.removeChannel(activeOrderSub); } catch(e){} activeOrderSub = null; }
   activeOrderSub = sb.channel('order-watch-' + o.id)
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: `id=eq.${o.id}` }, async payload => {
-      await checkPassengerOrder(o.id);
-    }).subscribe();
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: `id=eq.${o.id}` }, async () => { await checkPassengerOrder(o.id); }).subscribe();
 
   passengerLastState = {
-    status: o.status,
-    receipt_status: o.receipt_status,
-    wait_minutes: o.wait_minutes || null
+    status: o.status, receipt_status: o.receipt_status,
+    wait_minutes: o.wait_minutes || null,
+    wait_cost: Number(o.wait_cost || 0),
+    wait_payment_status: o.wait_payment_status || 'none',
+    passenger_coming: !!o.passenger_coming
   };
   startPassengerPoll(o.id);
 
@@ -2431,20 +2185,17 @@ async function renderActivePassengerOrder(o) {
       <div id="driverBlock"></div>
     </div>
     <div id="receiptArea"></div>
+    <div id="waitInfoArea"></div>
     <div class="btn-row" style="margin-top:12px">
       <button class="btn danger" id="cancelOrder">Отменить заказ</button>
     </div>
   `;
-
-  const cancelBtn = document.getElementById('cancelOrder');
-  if (cancelBtn) cancelBtn.onclick = async () => {
-    if (!confirm('Отменить заказ?')) return;
+  document.getElementById('cancelOrder').onclick = async () => {
+    if (!confirm('Отменить?')) return;
     await sb.from('orders').update({ status: 'cancelled', cancelled_by: 'passenger' }).eq('id', o.id);
-    if (activeOrderSub) { try { sb.removeChannel(activeOrderSub); } catch(e){} activeOrderSub = null; }
-    stopPassengerPoll();
-    toast('Заказ отменён'); renderOrderTab();
+    if (activeOrderSub) { try { sb.removeChannel(activeOrderSub); } catch(e){} }
+    stopPassengerPoll(); toast('Отменён'); renderOrderTab();
   };
-
   refreshPassengerOrderView(o.id);
 }
 
@@ -2452,32 +2203,35 @@ function startPassengerPoll(orderId) {
   stopPassengerPoll();
   passengerPollInterval = setInterval(() => checkPassengerOrder(orderId), 2500);
 }
-
 function stopPassengerPoll() {
   if (passengerPollInterval) { clearInterval(passengerPollInterval); passengerPollInterval = null; }
 }
-
 async function checkPassengerOrder(orderId) {
   if (passengerCheckBusy) return;
   passengerCheckBusy = true;
   try {
     const { data: fresh } = await sb.from('orders').select('*').eq('id', orderId).maybeSingle();
     if (!fresh) return;
-    const changed = fresh.status !== passengerLastState.status
-      || fresh.receipt_status !== passengerLastState.receipt_status
-      || (fresh.wait_minutes || 0) !== (passengerLastState.wait_minutes || 0);
+    const old = passengerLastState;
+    const changed =
+      fresh.status !== old.status ||
+      fresh.receipt_status !== old.receipt_status ||
+      (fresh.wait_minutes || 0) !== (old.wait_minutes || 0) ||
+      Number(fresh.wait_cost || 0) !== Number(old.wait_cost || 0) ||
+      (fresh.wait_payment_status || 'none') !== (old.wait_payment_status || 'none') ||
+      !!fresh.passenger_coming !== !!old.passenger_coming;
     if (!changed) return;
-    const oldState = { ...passengerLastState };
     passengerLastState = {
       status: fresh.status,
       receipt_status: fresh.receipt_status,
-      wait_minutes: fresh.wait_minutes || null
+      wait_minutes: fresh.wait_minutes || null,
+      wait_cost: Number(fresh.wait_cost || 0),
+      wait_payment_status: fresh.wait_payment_status || 'none',
+      passenger_coming: !!fresh.passenger_coming
     };
-    await handlePassengerOrderUpdate(orderId, fresh, oldState);
-    if (fresh.status === 'done' || fresh.status === 'cancelled') {
-      stopPassengerPoll();
-    }
-  } catch(e) { /* ignore */ }
+    await handlePassengerOrderUpdate(orderId, fresh, old);
+    if (fresh.status === 'done' || fresh.status === 'cancelled') stopPassengerPoll();
+  } catch(e) {}
   finally { passengerCheckBusy = false; }
 }
 
@@ -2486,15 +2240,14 @@ async function refreshPassengerOrderView(orderId) {
   if (!o) return;
   if (['done','cancelled'].includes(o.status)) {
     if (activeOrderSub) { try { sb.removeChannel(activeOrderSub); } catch(e){} activeOrderSub = null; }
+    stopPassengerPoll();
     if (currentTab === 'order') renderOrderTab();
     return;
   }
-  const statusBadge = document.getElementById('passStatusBadge');
-  if (statusBadge) {
-    statusBadge.textContent = STATUS_LABEL[o.status] || o.status;
-    statusBadge.className = 'badge ok';
-  }
+  const sb_ = document.getElementById('passStatusBadge');
+  if (sb_) sb_.textContent = STATUS_LABEL[o.status] || o.status;
 
+  /* Driver info */
   const db = document.getElementById('driverBlock');
   if (db && o.driver_id) {
     const { data: drv } = await sb.from('profiles').select('name,phone,driver_phone,avatar_url,active_car').eq('id', o.driver_id).maybeSingle();
@@ -2511,8 +2264,9 @@ async function refreshPassengerOrderView(orderId) {
     }
   } else if (db) db.innerHTML = `<div class="tiny muted">Ищем водителя…</div>`;
 
+  /* Receipt area for card (main payment) */
   const ra = document.getElementById('receiptArea');
-  if (ra && o.payment_method === 'card') {
+  if (ra && o.payment_method === 'card' && !['arrived','in_transit','in_progress'].includes(o.status)) {
     if (o.receipt_status === 'pending' || o.receipt_status === 'rejected') {
       const { data: ownerData } = await sb.from('profiles').select('card_number,bank_name').or('role.eq.owner,id.eq.'+o.driver_id).limit(5);
       const card = (ownerData||[]).find(x => x.card_number) || {};
@@ -2527,45 +2281,70 @@ async function refreshPassengerOrderView(orderId) {
       </div>`;
       let uploadedUrl = null;
       document.getElementById('receiptFile').onchange = async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
+        const f = e.target.files[0]; if (!f) return;
         const wrap = document.getElementById('receiptPreviewWrap');
         wrap.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
-        const reader = new FileReader();
-        reader.onload = () => { wrap.innerHTML = `<img class="receipt-preview" src="${reader.result}" alt="">`; };
-        reader.readAsDataURL(f);
+        const rd = new FileReader();
+        rd.onload = () => { wrap.innerHTML = `<img class="receipt-preview" src="${rd.result}" alt="">`; };
+        rd.readAsDataURL(f);
         const fileName = `receipts/${o.id}-${Date.now()}-${f.name}`;
         const { error: upErr } = await sb.storage.from('receipts').upload(fileName, f, { upsert: true });
-        if (upErr) { uploadedUrl = reader.result; }
-        else { const { data: pub } = sb.storage.from('receipts').getPublicUrl(fileName); uploadedUrl = pub?.publicUrl || reader.result; }
+        if (upErr) uploadedUrl = rd.result;
+        else { const { data: pub } = sb.storage.from('receipts').getPublicUrl(fileName); uploadedUrl = pub?.publicUrl || rd.result; }
         document.getElementById('paidBtn').disabled = false;
       };
       document.getElementById('paidBtn').onclick = async () => {
         if (!uploadedUrl) { toast('Прикрепите чек'); return; }
         await sb.from('orders').update({ receipt_url: uploadedUrl, receipt_status: 'uploaded' }).eq('id', o.id);
-        toast('Чек отправлен на модерацию');
-        refreshPassengerOrderView(o.id);
+        toast('Чек отправлен'); refreshPassengerOrderView(o.id);
       };
     } else if (o.receipt_status === 'uploaded') {
-      ra.innerHTML = `<div class="card" style="text-align:center"><div class="muted tiny">Чек на модерации у водителя…</div></div>`;
+      ra.innerHTML = `<div class="card" style="text-align:center"><div class="muted tiny">Чек на модерации…</div></div>`;
     } else if (o.receipt_status === 'confirmed') {
       ra.innerHTML = `<div class="card" style="border-color:rgba(90,255,160,.45);background:rgba(90,255,160,.05)"><div style="color:#6dffb0;font-weight:700">✓ Оплата подтверждена</div></div>`;
     }
   } else if (ra) ra.innerHTML = '';
 
-  if (o.status === 'arrived' && o.arrival_notified) showArrivalPopup(o);
+  /* Wait info area (persistent) */
+  const waitArea = document.getElementById('waitInfoArea');
+  if (waitArea && Number(o.wait_cost) > 0) {
+    const st = o.wait_payment_status;
+    const stLabel = st === 'pending' ? '⏳ Ожидает оплаты' : st === 'paid_cash' ? '✓ Оплачено наличными' : st === 'paid_card' ? '✓ Чек отправлен' : st === 'debt' ? '✓ В долг' : '';
+    waitArea.innerHTML = `<div class="card" style="border-color:rgba(255,107,0,.5);background:rgba(255,107,0,.06)">
+      <div class="row between">
+        <div style="color:#FF6B00;font-weight:700">⏱ Ожидание ${o.wait_minutes||0} мин</div>
+        <div style="font-weight:800;color:#FF6B00">${byn(o.wait_cost)}</div>
+      </div>
+      <div class="tiny" style="color:#FF6B00;margin-top:6px">${stLabel}</div>
+      ${st === 'pending' ? `<button class="btn primary" style="margin-top:10px" id="openWaitPayBtn">Оплатить / В долг</button>` : ''}
+    </div>`;
+    const openBtn = document.getElementById('openWaitPayBtn');
+    if (openBtn) openBtn.onclick = () => showWaitPaymentPopup(o);
+  } else if (waitArea) waitArea.innerHTML = '';
+
+  /* Arrival popup — show if arrived & not yet coming */
+  if (o.status === 'arrived' && o.arrival_notified && !o.passenger_coming) {
+    showArrivalPopup(o);
+  }
+
+  /* Wait payment popup — show if pending */
+  if (o.status === 'arrived' && Number(o.wait_cost) > 0 && o.wait_payment_status === 'pending') {
+    setTimeout(() => showWaitPaymentPopup(o), 300);
+  }
 }
 
+/* ============================================================
+   PASSENGER ARRIVAL & WAIT POPUPS
+   ============================================================ */
 async function showArrivalPopup(o) {
-  const orderId = o?.id;
-  if (!orderId) return;
-  if (arrivalShownForOrder === orderId) return;
-  arrivalShownForOrder = orderId;
+  if (!o?.id) return;
+  if (o.passenger_coming) return;
+  if (document.getElementById('arrivalPopup')) return;
 
   playSound('arrived');
+  maybeShowNotification('Водитель на месте!', 'Поспешите, вас ждут', 'order-arrived');
 
-  let phone = '';
-  let driverName = '';
+  let phone = '', driverName = '';
   if (o.driver_id) {
     try {
       const { data: drv } = await sb.from('profiles').select('driver_phone,phone,name').eq('id', o.driver_id).maybeSingle();
@@ -2574,29 +2353,150 @@ async function showArrivalPopup(o) {
   }
 
   const p = document.createElement('div');
-  p.className = 'arrival-popup';
+  p.id = 'arrivalPopup';
+  p.className = 'fullscreen-overlay arrival-popup';
   p.innerHTML = `
-    <div class="ap-emoji">🚗</div>
-    <div class="ap-title">Водитель на месте!</div>
-    <div class="ap-sub">Поспешите выйти — водитель ждёт вас</div>
+    <div class="fo-emoji">🚗</div>
+    <div class="fo-title">Водитель на месте!</div>
+    <div class="fo-sub">Поспешите выйти — водитель ждёт вас</div>
     ${driverName ? `<div class="tiny muted">${esc(driverName)}</div>` : ''}
-    ${phone ? `<a href="tel:${esc(phone)}" class="ap-phone">📞 ${esc(phone)}</a>` : ''}
-    <button class="ap-out-btn" id="apOutBtn">Выхожу</button>
+    ${phone ? `<a href="tel:${esc(phone)}" class="fo-phone">📞 ${esc(phone)}</a>` : ''}
+    <button class="fo-btn" id="apOutBtn">Выхожу</button>
   `;
   document.body.appendChild(p);
 
-  const closePopup = () => { if (p.parentNode) p.remove(); };
-  p.querySelector('#apOutBtn').onclick = closePopup;
-  setTimeout(closePopup, 5000);
+  p.querySelector('#apOutBtn').onclick = async () => {
+    const btn = p.querySelector('#apOutBtn');
+    btn.disabled = true; btn.textContent = 'Отправка…';
+    try {
+      await sb.from('orders').update({
+        passenger_coming: true,
+        passenger_coming_at: new Date().toISOString()
+      }).eq('id', o.id);
+      passengerLastState.passenger_coming = true;
+    } catch(e) {}
+    p.remove();
+    toast('Водитель знает, что вы выходите');
+    setTimeout(() => refreshPassengerOrderView(o.id), 500);
+  };
 }
 
-function showWaitBadge(min) {
-  document.querySelectorAll('.wait-badge-overlay').forEach(el => el.remove());
+async function showWaitPaymentPopup(o) {
+  if (!o?.id) return;
+  if (Number(o.wait_cost) <= 0) return;
+  if (o.wait_payment_status !== 'pending') return;
+  if (document.getElementById('waitPayPopup')) return;
+  /* Не показываем поверх arrival popup — ждём пока пользователь нажмёт "Выхожу" */
+  if (document.getElementById('arrivalPopup')) return;
+
+  playSound('arrived');
+
   const p = document.createElement('div');
-  p.className = 'wait-badge-overlay';
-  p.innerHTML = `⏱ Водитель ждёт вас ${min} мин`;
+  p.id = 'waitPayPopup';
+  p.className = 'fullscreen-overlay wait-payment-popup';
+  p.innerHTML = `
+    <div class="fo-emoji">⏱</div>
+    <div class="fo-title">Платное ожидание</div>
+    <div class="fo-sub">Водитель ожидает вас ${o.wait_minutes || 0} мин</div>
+    <div style="font-size:38px;font-weight:800;color:#FF6B00;margin:6px 0">${byn(o.wait_cost)}</div>
+    <div class="tiny muted">Доплата за ожидание</div>
+    <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px;margin-top:18px">
+      <button class="fo-btn" id="waitPayBtn" style="width:100%">${o.payment_method === 'card' ? '💳 Оплатить на карту' : '💵 Оплатить наличными'}</button>
+      <button class="fo-debt" id="waitDebtBtn" style="width:100%">В долг</button>
+    </div>
+    <div class="tiny muted" style="margin-top:14px;max-width:340px;line-height:1.4">«В долг» — сумма добавится к следующему заказу.</div>
+  `;
   document.body.appendChild(p);
-  setTimeout(() => p.remove(), 5000);
+
+  p.querySelector('#waitPayBtn').onclick = async () => {
+    if (o.payment_method === 'card') {
+      showWaitReceiptUpload(o, p);
+    } else {
+      try {
+        await sb.from('orders').update({ wait_payment_status: 'paid_cash' }).eq('id', o.id);
+      } catch(e) {}
+      p.remove();
+      showCashConfirmScreen(o);
+      refreshPassengerOrderView(o.id);
+    }
+  };
+  p.querySelector('#waitDebtBtn').onclick = async () => {
+    if (!confirm('Оформить сумму ожидания в долг?')) return;
+    try {
+      const { data: prof } = await sb.from('profiles').select('debt_amount').eq('id', me.id).maybeSingle();
+      const newDebt = Number(prof?.debt_amount || 0) + Number(o.wait_cost);
+      await sb.from('profiles').update({ debt_amount: newDebt }).eq('id', me.id);
+      await sb.from('orders').update({ wait_payment_status: 'debt' }).eq('id', o.id);
+      me.debt_amount = newDebt;
+      p.remove();
+      toast('Ожидание оформлено в долг');
+      refreshPassengerOrderView(o.id);
+    } catch(e) { toast('Ошибка: ' + (e.message || 'не удалось')); }
+  };
+}
+
+async function showWaitReceiptUpload(o, parentPopup) {
+  /* Получаем реквизиты */
+  let card = {};
+  try {
+    const { data } = await sb.from('profiles').select('card_number,bank_name').or('role.eq.owner,id.eq.' + o.driver_id).limit(5);
+    card = (data || []).find(x => x.card_number) || {};
+  } catch(e) {}
+
+  parentPopup.innerHTML = `
+    <div class="fo-title" style="color:#FFD700;font-size:26px">Оплата на карту</div>
+    <div class="fo-sub">Переведите <b style="color:#FFD700">${byn(o.wait_cost)}</b> на карту водителя</div>
+    <div class="pay-card" style="width:100%;max-width:400px;margin-top:12px">
+      <div class="pc-num">${esc(card.card_number || '— уточните у водителя —')}</div>
+      <div class="pc-bank">${esc(card.bank_name || '')}</div>
+    </div>
+    <div class="card" style="width:100%;max-width:400px;background:rgba(255,255,255,.03)">
+      <label class="file-btn">📷 Загрузить чек <input type="file" accept="image/*" capture="environment" id="waitReceiptFile"></label>
+      <div id="waitReceiptPreview"></div>
+      <button class="btn primary" style="margin-top:10px" id="waitPaidBtn" disabled>Оплачено</button>
+    </div>
+  `;
+  let url = null;
+  document.getElementById('waitReceiptFile').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const wrap = document.getElementById('waitReceiptPreview');
+    wrap.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
+    const rd = new FileReader();
+    rd.onload = () => { wrap.innerHTML = `<img class="receipt-preview" src="${rd.result}" alt="">`; };
+    rd.readAsDataURL(f);
+    const fileName = `wait-receipts/${o.id}-${Date.now()}-${f.name}`;
+    const { error: upErr } = await sb.storage.from('receipts').upload(fileName, f, { upsert: true });
+    if (upErr) url = rd.result;
+    else { const { data: pub } = sb.storage.from('receipts').getPublicUrl(fileName); url = pub?.publicUrl || rd.result; }
+    document.getElementById('waitPaidBtn').disabled = false;
+  };
+  document.getElementById('waitPaidBtn').onclick = async () => {
+    if (!url) { toast('Прикрепите чек'); return; }
+    try {
+      await sb.from('orders').update({ wait_receipt_url: url, wait_payment_status: 'paid_card' }).eq('id', o.id);
+      parentPopup.remove();
+      toast('Чек отправлен водителю');
+      refreshPassengerOrderView(o.id);
+    } catch(e) { toast('Ошибка: ' + (e.message || '')); }
+  };
+}
+
+function showCashConfirmScreen(o) {
+  const old = document.getElementById('cashConfirmScreen');
+  if (old) old.remove();
+  const p = document.createElement('div');
+  p.id = 'cashConfirmScreen';
+  p.className = 'fullscreen-overlay cash-confirm-popup';
+  p.innerHTML = `
+    <div class="fo-emoji">💵</div>
+    <div class="fo-title" style="font-size:28px">Оплачено наличными</div>
+    <div class="fo-sub">Покажите этот экран водителю</div>
+    <div style="font-size:44px;font-weight:800;color:#5fff95;margin:10px 0">${byn(o.wait_cost)}</div>
+    <div class="tiny muted">Ожидание ${o.wait_minutes || 0} мин</div>
+    <button class="fo-btn" style="background:#5fff95;margin-top:12px" id="cashOkBtn">Готово</button>
+  `;
+  document.body.appendChild(p);
+  p.querySelector('#cashOkBtn').onclick = () => p.remove();
 }
 
 async function handlePassengerOrderUpdate(orderId, upd, oldO) {
@@ -2618,15 +2518,23 @@ async function handlePassengerOrderUpdate(orderId, upd, oldO) {
   }
   if (upd.receipt_status === 'confirmed' && oldO.receipt_status !== 'confirmed') {
     playSound('receipt_confirmed'); toast('Оплата подтверждена!', 3000, 'gold');
-    maybeShowNotification('Оплата подтверждена', 'Водитель подтвердил чек', 'receipt-ok');
   }
   if (upd.receipt_status === 'rejected' && oldO.receipt_status !== 'rejected') {
-    playSound('receipt_rejected'); toast('Чек не принят — загрузите правильный чек', 3500, 'gold');
-    maybeShowNotification('Чек отклонён', 'Загрузите правильный чек повторно', 'receipt-bad');
+    playSound('receipt_rejected'); toast('Чек не принят', 3500, 'gold');
   }
-  if (upd.wait_minutes && upd.wait_minutes !== (oldO.wait_minutes || 0) && upd.wait_minutes > 0) {
-    showWaitBadge(upd.wait_minutes);
-    maybeShowNotification('Водитель ожидает', `Водитель ждёт вас уже ${upd.wait_minutes} мин`, 'wait-badge');
+  /* Wait payment changes */
+  if (Number(upd.wait_cost) > 0 && upd.wait_payment_status === 'pending' && Number(oldO.wait_cost || 0) === 0) {
+    playSound('arrived'); toast('Платное ожидание — оплатите доплату', 3500, 'gold');
+    maybeShowNotification('Платное ожидание', `Водитель ждёт вас. Доплата ${byn(upd.wait_cost)}`, 'wait-pending');
+  }
+  if (upd.wait_payment_status === 'pending' && oldO.wait_payment_status !== 'pending' && Number(upd.wait_cost) > Number(oldO.wait_cost || 0)) {
+    toast('Начислено доп. ожидание', 2500, 'gold');
+  }
+  if (upd.wait_payment_status === 'debt' && oldO.wait_payment_status !== 'debt') {
+    toast('Оплата ожидания оформлена в долг', 2600);
+  }
+  if (upd.passenger_coming && !oldO.passenger_coming) {
+    toast('Водитель знает, что вы выходите', 2600);
   }
   refreshPassengerOrderView(orderId);
 }
@@ -2642,8 +2550,7 @@ async function renderHistoryTab() {
   const { data: orders } = await q;
   view.innerHTML = `
     <div class="lbl" style="margin-top:0">История (${(orders||[]).length})</div>
-    ${(orders||[]).length ? (orders||[]).map(o => orderCardHTML(o)).join('') : `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Пока нет заказов</div></div>`}
-  `;
+    ${(orders||[]).length ? (orders||[]).map(o => orderCardHTML(o)).join('') : `<div class="card" style="text-align:center;padding:26px"><div class="muted tiny">Нет заказов</div></div>`}`;
   bindOrderCardClicks(orders || []);
 }
 
@@ -2652,21 +2559,20 @@ async function renderOwnerHistory() {
     sb.from('orders').select('*').eq('driver_id', me.id).order('created_at', { ascending: false }).limit(100),
     sb.from('orders').select('*').order('created_at', { ascending: false }).limit(200),
     sb.from('profiles').select('*').in('role', ['driver','owner']).eq('is_online', true),
-    sb.from('orders').select('driver_id').in('status', ['accepted','on_way','arrived','in_progress'])
+    sb.from('orders').select('driver_id').in('status', ['accepted','on_way','arrived','in_transit','in_progress'])
   ]);
   const myOrders = myRes.data || [];
   const allOrders = allRes.data || [];
   const drivers = driversRes.data || [];
   const occupiedIds = new Set((occupiedRes.data||[]).map(o => o.driver_id).filter(Boolean));
-
   view.innerHTML = `
     <div class="hist-block">
       <div class="hist-block-title">Мои заказы (${myOrders.length})</div>
-      ${myOrders.length ? myOrders.map(o => orderCardHTML(o)).join('') : `<div class="card" style="text-align:center;padding:20px"><div class="muted tiny">Вы ещё не выполняли заказов</div></div>`}
+      ${myOrders.length ? myOrders.map(o => orderCardHTML(o)).join('') : `<div class="card" style="text-align:center;padding:20px"><div class="muted tiny">Пусто</div></div>`}
     </div>
     <div class="hist-block">
-      <div class="hist-block-title">Все заказы сервиса (${allOrders.length})</div>
-      ${allOrders.length ? allOrders.map(o => orderCardHTML(o)).join('') : `<div class="card" style="text-align:center;padding:20px"><div class="muted tiny">Пока нет заказов</div></div>`}
+      <div class="hist-block-title">Все заказы (${allOrders.length})</div>
+      ${allOrders.length ? allOrders.map(o => orderCardHTML(o)).join('') : `<div class="card" style="text-align:center;padding:20px"><div class="muted tiny">Пусто</div></div>`}
     </div>
     <div class="hist-block">
       <div class="hist-block-title">Водители на смене</div>
@@ -2674,45 +2580,33 @@ async function renderOwnerHistory() {
         const busy = occupiedIds.has(d.id);
         return `<div class="list-card">
           ${avatarHTML(d.avatar_url, d.name)}
-          <div class="grow">
-            <div style="font-weight:600">${esc(d.name || 'Водитель')}</div>
-            <div class="tiny muted">${esc(d.active_car?.brand || '—')} ${esc(d.active_car?.plate || '')}</div>
-          </div>
+          <div class="grow"><div style="font-weight:600">${esc(d.name || 'Водитель')}</div><div class="tiny muted">${esc(d.active_car?.brand || '—')}</div></div>
           ${busy ? `<div class="badge warn">Занят</div>` : `<div class="badge ok">Свободен</div>`}
           ${!busy ? `<button class="btn sm primary" data-notify-driver="${d.id}">Уведомить</button>` : ''}
         </div>`;
       }).join('') : `<div class="card" style="text-align:center;padding:20px"><div class="muted tiny">Никто не на линии</div></div>`}
-    </div>
-  `;
+    </div>`;
   bindOrderCardClicks(allOrders);
   $$('[data-notify-driver]').forEach(b => b.onclick = async () => {
-    await sb.from('driver_notifications').insert({
-      driver_id: b.dataset.notifyDriver,
-      message: 'Есть свободный заказ! Если есть возможность — примите',
-      kind: 'free_order'
-    });
-    toast('Водитель уведомлён');
+    await sb.from('driver_notifications').insert({ driver_id: b.dataset.notifyDriver, message: 'Есть свободный заказ! Если есть возможность — примите', kind: 'free_order' });
+    toast('Уведомлён');
   });
 }
 
 function orderCardHTML(o) {
-  const statusCls = o.status === 'done' ? 'ok' : (o.status === 'cancelled' ? 'err' : 'warn');
+  const cls = o.status === 'done' ? 'ok' : (o.status === 'cancelled' ? 'err' : 'warn');
   return `<div class="card" data-order-card="${o.id}" style="cursor:pointer">
     <div class="row between" style="margin-bottom:8px">
-      <div class="badge ${statusCls}">${STATUS_LABEL[o.status] || o.status}</div>
+      <div class="badge ${cls}">${STATUS_LABEL[o.status] || o.status}</div>
       <div style="font-weight:800;font-size:16px">${byn(o.price)}</div>
     </div>
     <div class="tiny" style="line-height:1.5">
       <div><span style="color:#5fff95">●</span> ${esc(o.from_addr)}</div>
       <div style="margin-top:3px"><span style="color:#FFD700">●</span> ${esc(o.to_addr)}</div>
     </div>
-    <div class="tiny muted" style="margin-top:6px">
-      ${new Date(o.created_at).toLocaleString('ru-RU')} · ${esc(o.tariff)} · ${PAYMENT_LABEL[o.payment_method]||o.payment_method}
-      ${o.distance_km ? ' · '+Number(o.distance_km).toFixed(1)+' км' : ''}
-    </div>
+    <div class="tiny muted" style="margin-top:6px">${new Date(o.created_at).toLocaleString('ru-RU')} · ${esc(o.tariff)} · ${PAYMENT_LABEL[o.payment_method]||o.payment_method}${o.wait_cost ? ' · ожидание ' + byn(o.wait_cost) : ''}</div>
   </div>`;
 }
-
 function bindOrderCardClicks(orders) {
   $$('[data-order-card]').forEach(el => el.onclick = () => {
     const o = orders.find(x => x.id === el.dataset.orderCard);
@@ -2736,14 +2630,14 @@ async function showReceipt(o) {
     ${o.distance_km ? `<div class="kv"><span class="k">Расстояние</span><span class="v">${Number(o.distance_km).toFixed(1)} км</span></div>` : ''}
     <div class="kv"><span class="k">Тариф</span><span class="v">${esc(o.tariff)}</span></div>
     <div class="kv"><span class="k">Оплата</span><span class="v">${PAYMENT_LABEL[o.payment_method]||o.payment_method}</span></div>
-    ${o.debt_applied ? `<div class="kv"><span class="k">Долг</span><span class="v" style="color:#ff8080">+${byn(o.debt_applied)}</span></div>` : ''}
-    ${o.wait_minutes ? `<div class="kv"><span class="k">Ожидание</span><span class="v">${o.wait_minutes} мин</span></div>` : ''}
+    ${o.debt_applied ? `<div class="kv"><span class="k">Долг с прошлой</span><span class="v" style="color:#ff8080">+${byn(o.debt_applied)}</span></div>` : ''}
+    ${o.wait_cost ? `<div class="kv"><span class="k">Ожидание (${o.wait_minutes||0} мин)</span><span class="v" style="color:#FF6B00">${byn(o.wait_cost)}</span></div>` : ''}
     ${pax ? `<div class="kv"><span class="k">Пассажир</span><span class="v">${esc(pax.name||'—')}<br><span class="tiny muted">${esc(pax.phone||'')}</span></span></div>` : ''}
     ${drv ? `<div class="kv"><span class="k">Водитель</span><span class="v">${esc(drv.name||'—')}<br><span class="tiny muted">${esc(drv.driver_phone||drv.phone||'')}</span></span></div>` : ''}
     ${o.receipt_url ? `<div class="lbl">Фото чека</div><img class="receipt-preview" src="${esc(o.receipt_url)}" alt="">` : ''}
+    ${o.wait_receipt_url ? `<div class="lbl">Чек ожидания</div><img class="receipt-preview" src="${esc(o.wait_receipt_url)}" alt="">` : ''}
     <div class="kv"><span class="k">Создан</span><span class="v">${new Date(o.created_at).toLocaleString('ru-RU')}</span></div>
-    <button class="btn" style="margin-top:16px" id="closeRcpt">Закрыть</button>
-  `;
+    <button class="btn" style="margin-top:16px" id="closeRcpt">Закрыть</button>`;
   wrapper.querySelector('#closeRcpt').onclick = () => m.remove();
 }
 
@@ -2753,70 +2647,55 @@ async function showReceipt(o) {
 async function renderProfileTab() {
   await refreshProfile();
   const cars = getCars();
-  const slots = 4;
-  const carSlotsHTML = Array.from({length: slots}).map((_, i) => {
+  const carSlotsHTML = Array.from({length: 4}).map((_, i) => {
     const car = cars[i];
     if (!car) return `<div class="garage-slot empty" data-add-slot><div class="gs-plus">+</div><div class="gs-label">Добавить авто</div></div>`;
     const active = me.active_car?.id === car.id;
     return `<div class="garage-slot ${active ? 'active' : ''}" data-car-id="${car.id}">
       ${active ? `<div class="gs-active-badge">АКТИВНО</div>` : ''}
-      <div class="gs-actions">
-        <button class="gs-btn" data-edit-car="${car.id}">✎</button>
-        <button class="gs-btn" data-del-car="${car.id}" style="color:#ff8080">✕</button>
-      </div>
+      <div class="gs-actions"><button class="gs-btn" data-edit-car="${car.id}">✎</button><button class="gs-btn" data-del-car="${car.id}" style="color:#ff8080">✕</button></div>
       <div class="gs-brand">${esc(car.brand)}</div>
       ${car.color ? `<div class="gs-color">${esc(car.color)}</div>` : ''}
       <div class="gs-plate">${esc(car.plate)}</div>
     </div>`;
   }).join('');
 
-  const isPassenger = me.role === 'passenger';
   const requestStatus = me.driver_request;
-  const becomeDriverBlock = isPassenger ? `
+  const becomeDriverBlock = me.role === 'passenger' ? `
     <div class="card">
       <div style="font-weight:700;font-size:16px;margin-bottom:6px">Стать водителем</div>
-      ${requestStatus === 'pending' ? `<div class="tiny" style="color:#ffc85c">⏳ Заявка на рассмотрении.</div>` :
-        requestStatus === 'rejected' ? `<div class="tiny" style="color:#ff8080">✕ Заявка отклонена.${me.rejection_phone ? ' Связь: '+esc(me.rejection_phone) : ''}</div>` :
-        `<div class="tiny muted" style="margin-bottom:12px">Заполните анкету и нажмите кнопку.</div>
-         <button class="btn primary" id="becomeDriverBtn">Подать заявку</button>`}
+      ${requestStatus === 'pending' ? `<div class="tiny" style="color:#ffc85c">⏳ Заявка на рассмотрении</div>` :
+        requestStatus === 'rejected' ? `<div class="tiny" style="color:#ff8080">✕ Отклонена${me.rejection_phone ? ' · ' + esc(me.rejection_phone) : ''}</div>` :
+        `<button class="btn primary" id="becomeDriverBtn">Подать заявку</button>`}
     </div>` : '';
 
   view.innerHTML = `
     <div class="card">
-      <div class="row">
-        ${avatarHTML(me.avatar_url, me.name, 56)}
-        <div class="grow">
-          <div style="font-size:17px;font-weight:700">${esc(me.name || 'Пользователь')}</div>
-          <div class="tiny muted">${esc(me.email || '')}</div>
-          <div class="tiny muted" style="margin-top:2px">${ROLE_LABEL[me.role] || me.role}</div>
-        </div>
+      <div class="row">${avatarHTML(me.avatar_url, me.name, 56)}
+        <div class="grow"><div style="font-size:17px;font-weight:700">${esc(me.name || 'Пользователь')}</div>
+        <div class="tiny muted">${esc(me.email || '')}</div>
+        <div class="tiny muted">${ROLE_LABEL[me.role] || me.role}</div></div>
       </div>
       <div class="divider"></div>
       <label class="lbl" style="margin-top:0">Имя</label>
       <input class="input" id="pName" value="${esc(me.name || '')}">
       <label class="lbl">Телефон</label>
       <input class="input" id="pPhone" value="${esc(me.phone || '')}">
-      ${(me.role === 'driver' || me.role === 'owner' || me.driver_request === 'pending') ? `
-        <label class="lbl">Телефон водителя</label>
-        <input class="input" id="pDriverPhone" value="${esc(me.driver_phone || '')}">
-      ` : ''}
+      ${(me.role === 'driver' || me.role === 'owner' || requestStatus === 'pending') ? `<label class="lbl">Телефон водителя</label><input class="input" id="pDriverPhone" value="${esc(me.driver_phone || '')}">` : ''}
       <label class="lbl">О себе</label>
-      <textarea class="input" id="pAbout" rows="3" placeholder="Расскажите о себе...">${esc(me.about || '')}</textarea>
-      ${Number(me.debt_amount) > 0 ? `<div class="card" style="border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.06);margin-top:12px">
-        <div class="row between"><span>Задолженность:</span><b style="color:#ff8080">${byn(me.debt_amount)}</b></div>
-      </div>` : ''}
+      <textarea class="input" id="pAbout" rows="3">${esc(me.about || '')}</textarea>
+      ${Number(me.debt_amount) > 0 ? `<div class="card" style="border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.06);margin-top:12px"><div class="row between"><span>Долг:</span><b style="color:#ff8080">${byn(me.debt_amount)}</b></div></div>` : ''}
       <button class="btn primary" style="margin-top:14px" id="saveProfile">Сохранить</button>
     </div>
     ${becomeDriverBlock}
     ${(me.role === 'driver' || me.role === 'owner') ? `
       <div class="card">
         <div style="font-weight:700;font-size:16px;margin-bottom:6px">Мой гараж</div>
-        <div class="tiny muted">До 4 авто. Нажмите для активации.</div>
-        <div class="garage-grid" id="garageGrid">${carSlotsHTML}</div>
+        <div class="tiny muted">До 4 авто</div>
+        <div class="garage-grid">${carSlotsHTML}</div>
       </div>` : ''}
     <button class="btn danger" id="logoutBtn" style="margin-top:8px">Выйти</button>
   `;
-
   document.getElementById('saveProfile').onclick = async () => {
     const name = document.getElementById('pName').value.trim();
     const phone = document.getElementById('pPhone').value.trim();
@@ -2827,22 +2706,16 @@ async function renderProfileTab() {
     await sb.from('profiles').update(upd).eq('id', me.id);
     me.name = name; me.phone = phone; me.about = about;
     if (upd.driver_phone !== undefined) me.driver_phone = driver_phone;
-    toast('Профиль сохранён');
-    updateHeaderRole();
+    toast('Сохранено'); updateHeaderRole();
   };
-
   const becomeBtn = document.getElementById('becomeDriverBtn');
   if (becomeBtn) becomeBtn.onclick = async () => {
-    if (!me.about?.trim()) { toast('Заполните «О себе» и сохраните'); return; }
-    if (!me.phone) { toast('Заполните телефон и сохраните'); return; }
+    if (!me.about?.trim()) { toast('Заполните «О себе»'); return; }
+    if (!me.phone) { toast('Заполните телефон'); return; }
     await sb.from('profiles').update({ driver_request: 'pending' }).eq('id', me.id);
-    me.driver_request = 'pending';
-    toast('Заявка отправлена');
-    renderProfileTab();
+    me.driver_request = 'pending'; toast('Заявка отправлена'); renderProfileTab();
   };
-
   document.getElementById('logoutBtn').onclick = async () => { await sb.auth.signOut(); location.reload(); };
-
   $$('[data-add-slot]').forEach(el => el.onclick = () => openCarForm());
   $$('[data-edit-car]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const car = cars.find(x => x.id === b.dataset.editCar); if (car) openCarForm(car); });
   $$('[data-del-car]').forEach(b => b.onclick = (e) => { e.stopPropagation(); deleteCar(b.dataset.delCar); });
@@ -2856,13 +2729,10 @@ function subscribeAll() {
   try {
     if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
     if (notifyChannel) { sb.removeChannel(notifyChannel); notifyChannel = null; }
-
     realtimeChannel = sb.channel('orders-stream')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, payload => {
         const o = payload.new;
-        if ((me.role === 'driver' || me.role === 'owner') && me.is_online && o.status === 'searching') {
-          showIncomingOrder(o);
-        }
+        if ((me.role === 'driver' || me.role === 'owner') && me.is_online && o.status === 'searching') showIncomingOrder(o);
       })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, payload => {
         const o = payload.new;
@@ -2871,7 +2741,6 @@ function subscribeAll() {
         }
       })
       .subscribe();
-
     notifyChannel = sb.channel('driver-notify-' + me.id)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'driver_notifications', filter: `driver_id=eq.${me.id}` }, payload => {
         const n = payload.new;
@@ -2887,17 +2756,15 @@ function showIncomingOrder(o) {
   incomingShown = true; incomingOrderId = o.id;
   playSound('new_order');
   maybeShowNotification('Новый заказ!', `${o.from_addr} → ${o.to_addr} · ${byn(o.price)}`, 'new-order');
-
   const m = document.createElement('div');
   m.className = 'incoming-modal';
   m.innerHTML = `<div class="ic-card">
-    <div class="tiny" style="letter-spacing:.1em;text-transform:uppercase;color:#FFD700;font-weight:700">Новый заказ</div>
+    <div class="tiny" style="color:#FFD700;font-weight:700">Новый заказ</div>
     <div style="font-size:26px;font-weight:800;margin:8px 0 12px">${byn(o.price)}</div>
     <div class="tiny" style="line-height:1.55">
       <div><span style="color:#5fff95">●</span> ${esc(o.from_addr)}</div>
       <div style="margin-top:4px"><span style="color:#FFD700">●</span> ${esc(o.to_addr)}</div>
       ${o.distance_km ? `<div class="muted" style="margin-top:6px">${Number(o.distance_km).toFixed(1)} км · ${esc(o.tariff)}</div>` : ''}
-      <div class="muted" style="margin-top:4px">${PAYMENT_LABEL[o.payment_method]||o.payment_method}</div>
     </div>
     <div class="btn-row" style="margin-top:16px">
       <button class="btn primary" id="inAccept">Принять</button>
@@ -2905,12 +2772,11 @@ function showIncomingOrder(o) {
     </div>
   </div>`;
   document.body.appendChild(m);
-  stopAlert();
   m.querySelector('#inAccept').onclick = async () => {
     m.remove(); incomingShown = false; incomingOrderId = null;
     const { error } = await sb.from('orders').update({ driver_id: me.id, status: 'accepted', receipt_status: 'na' }).eq('id', o.id).eq('status', 'searching');
-    if (error) { toast('Заказ уже принят'); return; }
-    playAcceptSound(); toast('Заказ принят');
+    if (error) { toast('Уже принят'); return; }
+    playAcceptSound(); toast('Принят');
     if (currentTab === 'work') renderWorkTab();
   };
   m.querySelector('#inReject').onclick = () => { m.remove(); incomingShown = false; incomingOrderId = null; };
@@ -2925,10 +2791,7 @@ function showDriverNotification(n) {
     <button class="btn primary" id="nOk">Понятно</button>
   </div>`;
   document.body.appendChild(m);
-  m.querySelector('#nOk').onclick = async () => {
-    m.remove();
-    await sb.from('driver_notifications').update({ read: true }).eq('id', n.id);
-  };
+  m.querySelector('#nOk').onclick = async () => { m.remove(); await sb.from('driver_notifications').update({ read: true }).eq('id', n.id); };
 }
 
 /* ============================================================
