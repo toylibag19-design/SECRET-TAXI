@@ -191,9 +191,8 @@ textarea.input{resize:vertical;min-height:76px}
 .gps-btn{width:46px;height:46px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0E0E0E;cursor:pointer;color:#fff;padding:0}
 .gps-btn:active{transform:scale(.94);background:rgba(255,255,255,.08)}
 .gps-btn svg{width:22px;height:22px}
-#mapPicker, #driverMapWidget, #passengerMapWidget{flex:1;min-height:0;background:#0A0A0A}
-.leaflet-container{background:#0A0A0A !important;font-family:inherit}
-.leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(92%) contrast(95%);}
+#mapPicker, #driverMapWidget, #passengerMapWidget{flex:1;min-height:360px;width:100%;height:100%;background:#0A0A0A}
+.leaflet-container{background:#0A0A0A !important;font-family:inherit;width:100% !important;height:100% !important}
 .map-search-bar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:1000;display:flex;gap:6px;background:rgba(22,22,24,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .map-search-bar input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#0E0E0E;border:1px solid rgba(255,255,255,.15);color:#fff;font-family:inherit;font-size:14px;outline:none}
 .map-search-bar button{padding:10px 14px;border-radius:10px;background:#7C3AED;color:#fff;border:0;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;white-space:nowrap}
@@ -206,9 +205,7 @@ textarea.input{resize:vertical;min-height:76px}
 .opt-toggle-row .otr-label{font-size:14px;font-weight:500;flex:1;min-width:0}
 .opt-toggle-row .otr-price{font-size:12px;color:rgba(255,255,255,.5);margin-left:6px}
 
-/* Taximeter & Map Specific Styles */
 .taxi-map-wrap{position:fixed;inset:0;z-index:10;background:#0A0A0A;padding-top:0}
-#driverMapWidget{width:100%;height:100%;min-height:360px}
 .taxi-status-pill{position:absolute;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1000;background:rgba(22,22,24,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .taxi-bottom-sheet{position:absolute;bottom:80px;left:0;right:0;z-index:1000;background:#161618;border-top:1px solid rgba(255,255,255,.08);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,0.75);transition:transform .3s ease;max-height:60vh;overflow-y:auto}
 .taxi-order-overlay{position:absolute;bottom:calc(90px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:1001;background:#161618;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.7);animation:up .3s ease}
@@ -333,10 +330,9 @@ var newOrderRingtoneInterval = null;
 var driverMap = null;
 var passengerMap = null;
 var driverMarker = null;
-var currentRouteLayer = null;
-var driverCurrentPos = null;
-var watchId = null;
-var pendingReceiptUrl = null;
+var accuracyCircle = null;
+var driverCurrentPos = { lat: 54.2131, lng: 30.2878 };
+var lastGpsUpdate = 0;
 var TARIFF_META = { economy: { name: 'Эконом', desc: 'Быстрая и недорогая поездка' }, comfort: { name: 'Комфорт', desc: 'Просторный автомобиль, мягкий ход' }, business: { name: 'Бизнес', desc: 'Премиум-класс, максимальный комфорт' }, delivery: { name: 'Доставка', desc: 'Курьерская доставка посылок' } };
 var OPTION_META = { child: { name: 'Детское кресло' }, luggage: { name: 'Багаж' }, pet: { name: 'Питомец' }, help: { name: 'Помощь с сумками' } };
 var STATUS_LABEL = { pending:'Поиск водителя', new:'Поиск водителя', searching:'Поиск водителя', accepted:'Водитель назначен', on_way:'Водитель в пути', arrived:'Водитель на месте', in_transit:'Поездка началась', in_progress:'Поездка началась', done:'Завершён', completed:'Завершён', cancelled:'Отменён' };
@@ -425,37 +421,102 @@ if (d.routes && d.routes[0] && typeof d.routes[0].distance === 'number') { retur
 } catch(e){}
 return null;
 }
-async function drawRoute(map, lat1, lng1, lat2, lng2, color) {
-if (!map || !lat1 || !lng1 || !lat2 || !lng2) return;
-try {
-var url = 'https://router.project-osrm.org/route/v1/driving/' + lng1 + ',' + lat1 + ';' + lng2 + ',' + lat2 + '?overview=full&geometries=geojson';
-var r = await fetch(url);
-var d = await r.json();
-if (d.routes && d.routes[0]) {
-var coords = d.routes[0].geometry.coordinates.map(function(c){ return [c[1], c[0]]; });
-if (window.currentRouteLayer) map.removeLayer(window.currentRouteLayer);
-window.currentRouteLayer = L.polyline(coords, { color: color || '#FCE000', weight: 5, opacity: 0.9 }).addTo(map);
-map.fitBounds(window.currentRouteLayer.getBounds(), { padding: [60, 60] });
+function createDarkMap(elementId, center = [54.2131, 30.2878], zoom = 14) {
+var map = L.map(elementId, { zoomControl: true }).setView(center, zoom);
+var osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OSM' });
+var esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: '&copy; Esri' });
+esriLayer.addTo(map);
+var fallbackApplied = false;
+esriLayer.on('tileerror', function() {
+if (!fallbackApplied) {
+fallbackApplied = true;
+map.removeLayer(esriLayer);
+osmLayer.addTo(map);
+var style = document.createElement('style');
+style.innerHTML = '.leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(95%) !important; }';
+document.head.appendChild(style);
 }
-} catch(e){ console.warn('[drawRoute]', e); }
+});
+return map;
+}
+async function drawRoadRoute(map, startLatLng, endLatLng, color) {
+if (!map || !startLatLng || !endLatLng) return;
+if (map._routeLayer) { map.removeLayer(map._routeLayer); }
+try {
+var url = 'https://router.project-osrm.org/route/v1/driving/' + startLatLng.lng + ',' + startLatLng.lat + ';' + endLatLng.lng + ',' + endLatLng.lat + '?overview=full&geometries=geojson';
+var response = await fetch(url);
+var data = await response.json();
+if (data.routes && data.routes[0]) {
+map._routeLayer = L.geoJSON(data.routes[0].geometry, { style: { color: color, weight: 5, opacity: 0.95 } }).addTo(map);
+map.flyToBounds(map._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
+} else { throw new Error('No route found'); }
+} catch (e) {
+console.warn('OSRM failed, using fallback line', e);
+map._routeLayer = L.polyline([startLatLng, endLatLng], { color: color, weight: 4, dashArray: '10, 10', opacity: 0.8 }).addTo(map);
+map.flyToBounds(map._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
+}
+}
+function updateDriverLocationInSupabase() {
+var now = Date.now();
+if (now - lastGpsUpdate > 10000 && me && me.is_online && driverCurrentPos) {
+lastGpsUpdate = now;
+sb.from('profiles').update({ driver_lat: driverCurrentPos.lat, driver_lng: driverCurrentPos.lng }).eq('id', me.id).then(function(){}).catch(function(){});
+}
+}
+function initGPS(map) {
+if (navigator.geolocation) {
+navigator.geolocation.watchPosition(function(pos) {
+driverCurrentPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+var icon = L.divIcon({ className: 'custom-driver-marker', html: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#FCE000" stroke="#0A0A0A" stroke-width="2"><path d="M12 2L2 22l10-3 10 3L12 2z"/></svg>', iconSize: [24, 24], iconAnchor: [12, 12] });
+if (!driverMarker) {
+driverMarker = L.marker(driverCurrentPos, { icon: icon, draggable: true }).addTo(map);
+driverMarker.on('dragend', function(e) { driverCurrentPos = e.target.getLatLng(); });
+} else { driverMarker.setLatLng(driverCurrentPos); }
+if (accuracyCircle) map.removeLayer(accuracyCircle);
+accuracyCircle = L.circle(driverCurrentPos, { radius: pos.coords.accuracy, color: '#7C3AED', fillColor: '#7C3AED', fillOpacity: 0.1, weight: 1 }).addTo(map);
+map.flyTo(driverCurrentPos, 15, { duration: 1.0 });
+updateDriverLocationInSupabase();
+}, function(err) {
+console.warn('GPS error:', err);
+if (!driverMarker) {
+driverMarker = L.marker(driverCurrentPos, { draggable: true }).addTo(map);
+driverMarker.on('dragend', function(e) { driverCurrentPos = e.target.getLatLng(); });
+}
+}, { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 });
+} else {
+if (!driverMarker) {
+driverMarker = L.marker(driverCurrentPos, { draggable: true }).addTo(map);
+driverMarker.on('dragend', function(e) { driverCurrentPos = e.target.getLatLng(); });
+}
+}
+map.on('click', function(e) {
+if (driverMarker) { driverMarker.setLatLng(e.latlng); driverCurrentPos = e.latlng; }
+});
+}
+async function ensureCoords(order) {
+if (!order.from_lat && order.from_address) {
+var res = await geocode(order.from_address);
+if (res.length) { order.from_lat = res[0].lat; order.from_lng = res[0].lng; }
+}
+if (!order.to_lat && order.to_address) {
+var res = await geocode(order.to_address);
+if (res.length) { order.to_lat = res[0].lat; order.to_lng = res[0].lng; }
+}
+return order;
 }
 function openMapPicker(target) {
 if (!window.L) { toast('Карта не загружена'); return; }
 var wrap = document.createElement('div');
 wrap.className = 'map-picker-modal';
-wrap.innerHTML = 
-'<button class="map-close-btn" id="mapCancel">&times;</button>' +
+wrap.innerHTML = '<button class="map-close-btn" id="mapCancel">&times;</button>' +
 '<div class="map-search-bar" style="position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;right:70px;z-index:10000;display:flex;gap:6px;background:rgba(22,22,24,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(0,0,0,.5)">' +
 '<input id="mapSearchInput" placeholder="Город или улица" style="flex:1;background:transparent;border:0;color:#fff;outline:none;font-size:14px">' +
 '<button id="mapSearchBtn" style="background:#7C3AED;color:#fff;border:0;border-radius:8px;padding:0 12px;font-weight:600;cursor:pointer">Найти</button>' +
 '</div>' +
 '<div id="mapPicker" style="flex:1;min-height:0"></div>' +
-'<div class="map-confirm-bar">' +
-'<button class="mc-ok" id="mapOk">Подтвердить адрес</button>' +
-'</div>';
+'<div class="map-confirm-bar"><button class="mc-ok" id="mapOk">Подтвердить адрес</button></div>';
 document.body.appendChild(wrap);
-var map = L.map(wrap.querySelector('#mapPicker'), { zoomControl: true }).setView([53.9167, 30.3333], 13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OSM' }).addTo(map);
+var map = createDarkMap('mapPicker');
 var marker = null;
 if (target === 'from' && newOrder.from_lat != null) { map.setView([newOrder.from_lat, newOrder.from_lng], 14); marker = L.marker([newOrder.from_lat, newOrder.from_lng]).addTo(map); }
 else if (target === 'to' && newOrder.to_lat != null) { map.setView([newOrder.to_lat, newOrder.to_lng], 14); marker = L.marker([newOrder.to_lat, newOrder.to_lng]).addTo(map); }
@@ -483,7 +544,7 @@ wrap.remove();
 await recalcDistance();
 renderOrderTab();
 };
-setTimeout(function(){ try { map.invalidateSize(); } catch(e){} }, 200);
+setTimeout(function(){ try { map.invalidateSize(true); } catch(e){} }, 250);
 }
 async function recalcDistance() {
 if (newOrder.from_lat != null && newOrder.to_lat != null) {
@@ -711,7 +772,7 @@ var newVal = !me.is_online;
 try { await sb.from('profiles').update({ is_online:newVal }).eq('id', me.id); } catch(e){}
 me.is_online = newVal;
 updateLineDot();
-if (!newVal) { stopArrivalSound(); stopNewOrderRingtone(); knownOrderIds = new Set(); if (watchId) navigator.geolocation.clearWatch(watchId); }
+if (!newVal) { stopArrivalSound(); stopNewOrderRingtone(); knownOrderIds = new Set(); }
 renderWorkTab();
 }
 renderShell();
@@ -734,7 +795,7 @@ if (tab === 'history') await renderHistoryTab();
 if (tab === 'profile') await renderProfileTab();
 } catch (e) { console.error('[switchTab]', e); view.innerHTML = '<div class="card"><div class="err">Ошибка: ' + esc(e.message) + '</div></div>'; }
 window.scrollTo({ top: 0, behavior: 'smooth' });
-setTimeout(function(){ if(driverMap) try{driverMap.invalidateSize();}catch(e){} if(passengerMap) try{passengerMap.invalidateSize();}catch(e){} }, 200);
+setTimeout(function(){ if(driverMap) try{driverMap.invalidateSize(true);}catch(e){} if(passengerMap) try{passengerMap.invalidateSize(true);}catch(e){} }, 250);
 }
 async function renderPanelTab() {
 if (me.role === 'owner') { if (ownerSubPanel) return renderOwnerSubPanel(ownerSubPanel); return renderOwnerHome(); }
@@ -756,7 +817,7 @@ view.innerHTML = '<div class="panel-grid">' +
 $$('.panel-square[data-sub]').forEach(function(b){ b.onclick = function(){ ownerSubPanel = b.dataset.sub; renderOwnerSubPanel(ownerSubPanel); }; });
 }
 function getDistanceFromShklov(lat, lng) {
-var shklovLat = 53.9167, shklovLng = 30.3333;
+var shklovLat = 54.2131, shklovLng = 30.2878;
 var R = 6371;
 var dLat = (lat - shklovLat) * Math.PI / 180;
 var dLon = (lng - shklovLng) * Math.PI / 180;
@@ -792,7 +853,7 @@ toast('Сохранено');
 $('#addFr').onclick = async function(){
 var to = $('#frTo').value.trim(); var price = Number($('#frPrice').value)||0;
 if(!to || !price) return toast('Заполните все поля');
-var dist = getDistanceFromShklov(53.9167, 30.3333);
+var dist = getDistanceFromShklov(54.2131, 30.2878);
 await sb.from('fixed_routes').insert({ from_point: 'Шклов (Центр)', to_point: to, price: price, distance_km: dist });
 $('#frTo').value=''; $('#frPrice').value=''; loadFixedRoutes();
 };
@@ -847,7 +908,8 @@ view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="taxi-status-pill"><div class="line-dot" style="background:#666;box-shadow:none;animation:none"></div> Не на линии</div>' +
 '<div class="taxi-bottom-sheet"><div class="row between" style="margin-bottom:12px"><div><div class="tiny muted">Заработок за смену</div><div class="big-num" style="color:#FCE000">' + byn(me.shift_earnings||0) + '</div></div><div class="tiny muted">Заказов: ' + (me.shift_orders||0) + '</div></div><button class="btn primary" id="goOnlineBtn" style="padding:18px;font-size:16px">Выйти на линию</button></div></div>';
 var go = $('#goOnlineBtn'); if (go) go.onclick = handleCenterClick;
-initDriverMap();
+if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
+setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 250);
 return;
 }
 var activeRes = await sb.from('orders').select('*').eq('driver_id', me.id).in('status', ['accepted','on_way','arrived','in_transit','in_progress','waiting']).maybeSingle();
@@ -857,27 +919,9 @@ view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="taxi-status-pill"><div class="line-dot"></div> Ищем заказы...</div>' +
 '<div class="taxi-bottom-sheet"><div class="row between" style="margin-bottom:12px"><div><div class="tiny muted">Заработок за смену</div><div class="big-num" style="color:#FCE000">' + byn(me.shift_earnings||0) + '</div></div><div class="tiny muted">Заказов: ' + (me.shift_orders||0) + '</div></div><button class="btn secondary" id="goOfflineBtn" style="padding:18px;font-size:16px">Завершить смену</button></div></div>';
 var off = $('#goOfflineBtn'); if (off) off.onclick = handleCenterClick;
-initDriverMap();
+if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
+setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 250);
 await refreshDriverOrders();
-}
-function initDriverMap() {
-if (!window.L) return;
-setTimeout(function(){
-if (!driverMap) {
-driverMap = L.map('driverMapWidget', { zoomControl: true }).setView([53.9167, 30.3333], 13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OSM' }).addTo(driverMap);
-watchId = navigator.geolocation.watchPosition(function(pos){
-driverCurrentPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-if (driverMarker) driverMarker.setLatLng([driverCurrentPos.lat, driverCurrentPos.lng]);
-else {
-var icon = L.divIcon({ className: 'custom-driver-marker', html: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#FCE000" stroke="#0A0A0A" stroke-width="2"><path d="M12 2L2 22l10-3 10 3L12 2z"/></svg>', iconSize: [24, 24], iconAnchor: [12, 12] });
-driverMarker = L.marker([driverCurrentPos.lat, driverCurrentPos.lng], { icon: icon }).addTo(driverMap);
-}
-driverMap.setView([driverCurrentPos.lat, driverCurrentPos.lng], 15);
-if (activeDriverOrder && activeDriverOrder.to_lat && activeDriverOrder.to_lng) { drawRoute(driverMap, driverCurrentPos.lat, driverCurrentPos.lng, activeDriverOrder.to_lat, activeDriverOrder.to_lng, '#FCE000'); }
-}, function(){}, { enableHighAccuracy: true });
-} else { try { driverMap.invalidateSize(); } catch(e){} }
-}, 200);
 }
 async function refreshDriverOrders() {
 if (!me.is_online || activeDriverOrder) return;
@@ -888,7 +932,7 @@ var o = orders[0];
 if (!knownOrderIds.has(o.id)) { knownOrderIds.add(o.id); startNewOrderRingtone(); }
 renderIncomingOrder(o);
 } else {
-if (window.currentRouteLayer && driverMap) { driverMap.removeLayer(window.currentRouteLayer); window.currentRouteLayer = null; }
+if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); }
 }
 }
 function renderIncomingOrder(o) {
@@ -908,20 +952,14 @@ overlay.innerHTML = '<button class="taxi-skip-btn" id="skipOrder">Пропуст
 var old = document.querySelector('.taxi-order-overlay'); if (old) old.remove();
 document.querySelector('.taxi-map-wrap').appendChild(overlay);
 if (driverCurrentPos && o.from_lat && o.from_lng) {
-drawRoute(driverMap, driverCurrentPos.lat, driverCurrentPos.lng, o.from_lat, o.from_lng, '#7C3AED').then(function(){
-var badge = document.getElementById('routeInfo');
-if (badge && o.from_lat) {
-var dist = ((Math.abs(driverCurrentPos.lat - o.from_lat) * 111) + (Math.abs(driverCurrentPos.lng - o.from_lng) * 70)).toFixed(1);
-badge.innerHTML = SVG.clock + ' ~' + dist + ' км до точки А';
+drawRoadRoute(driverMap, driverCurrentPos, { lat: o.from_lat, lng: o.from_lng }, '#7C3AED');
 }
-});
-}
-$('#skipOrder').onclick = function(){ overlay.remove(); if (window.currentRouteLayer && driverMap) { driverMap.removeLayer(window.currentRouteLayer); window.currentRouteLayer = null; } refreshDriverOrders(); };
+$('#skipOrder').onclick = function(){ overlay.remove(); if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); } refreshDriverOrders(); };
 $('#acceptOrderBtn').onclick = async function(){
 try {
 var r = await sb.from('orders').update({ status:'accepted', driver_id: me.id }).eq('id', o.id).is('driver_id', null).in('status', ['pending','new','searching']).select().maybeSingle();
 if (!r.data) { toast('Заказ уже принят другим водителем'); overlay.remove(); refreshDriverOrders(); return; }
-playAcceptSound(); overlay.remove(); if (window.currentRouteLayer && driverMap) { driverMap.removeLayer(window.currentRouteLayer); window.currentRouteLayer = null; }
+playAcceptSound(); overlay.remove(); if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); }
 renderWorkTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
@@ -948,20 +986,18 @@ view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="row" style="margin-bottom:16px">' +
 '<div class="grow"><div style="font-weight:700">' + esc(passengerName) + '</div>' + (passengerPhone ? '<div class="tiny muted">' + esc(passengerPhone) + '</div>' : '') + '</div>' +
 '</div>' + actions + '</div></div>';
-initDriverMap();
+if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
+setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 250);
 setTimeout(async function() {
 if (driverMap && driverCurrentPos) {
+var orderData = await ensureCoords(o);
 if (status === 'accepted' || status === 'on_way' || status === 'arrived') {
-if (o.from_lat && o.from_lng) {
-drawRoute(driverMap, driverCurrentPos.lat, driverCurrentPos.lng, o.from_lat, o.from_lng, '#7C3AED');
-var group = L.featureGroup([L.marker([driverCurrentPos.lat, driverCurrentPos.lng]), L.marker([o.from_lat, o.from_lng])]);
-driverMap.fitBounds(group.getBounds(), { padding: [60, 60], maxZoom: 15 });
+if (orderData.from_lat && orderData.from_lng) {
+await drawRoadRoute(driverMap, driverCurrentPos, { lat: orderData.from_lat, lng: orderData.from_lng }, '#7C3AED');
 }
 } else if (status === 'in_transit' || status === 'in_progress') {
-if (o.from_lat && o.from_lng && o.to_lat && o.to_lng) {
-drawRoute(driverMap, o.from_lat, o.from_lng, o.to_lat, o.to_lng, '#FCE000');
-var group = L.featureGroup([L.marker([o.from_lat, o.from_lng]), L.marker([o.to_lat, o.to_lng])]);
-driverMap.fitBounds(group.getBounds(), { padding: [60, 60], maxZoom: 15 });
+if (orderData.from_lat && orderData.from_lng && orderData.to_lat && orderData.to_lng) {
+await drawRoadRoute(driverMap, { lat: orderData.from_lat, lng: orderData.from_lng }, { lat: orderData.to_lat, lng: orderData.to_lng }, '#FCE000');
 }
 }
 }
@@ -985,7 +1021,7 @@ try {
 await sb.from('orders').update({ status:'pending', driver_id: null }).eq('id', o.id);
 toast('Заказ отменён и возвращён в поиск');
 activeDriverOrder = null;
-if (window.currentRouteLayer && driverMap) { driverMap.removeLayer(window.currentRouteLayer); window.currentRouteLayer = null; }
+if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); }
 renderWorkTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
@@ -1091,34 +1127,32 @@ view.innerHTML = '<div class="card"><div class="row between"><div style="font-we
 (o.driver_id ? ('<div class="card"><div class="row">' + avatarHTML(null, driverName) + '<div class="grow"><div style="font-weight:700">' + esc(driverName) + '</div>' + (carInfo ? '<div class="tiny muted">' + esc(carInfo) + '</div>' : '') + '</div>' + (driverPhone ? '<a href="tel:' + esc(driverPhone) + '" class="btn secondary sm" style="text-decoration:none">Позвонить</a>' : '') + '</div></div>') : '') +
 '<div id="passengerMapWidget" style="height:40vh;width:100%;border-radius:18px;margin-bottom:12px;border:1px solid rgba(255,255,255,.15)"></div>' +
 paymentBlock;
-if (window.L && !passengerMap) {
-passengerMap = L.map('passengerMapWidget', { zoomControl: true }).setView([53.9167, 30.3333], 13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OSM' }).addTo(passengerMap);
+if (window.L && !passengerMap) { passengerMap = createDarkMap('passengerMapWidget'); }
+setTimeout(function(){ if(passengerMap) passengerMap.invalidateSize(true); }, 250);
+setTimeout(async function() {
+if (passengerMap) {
+var orderData = await ensureCoords(o);
+if (orderData.from_lat && orderData.from_lng && orderData.to_lat && orderData.to_lng) {
+await drawRoadRoute(passengerMap, { lat: orderData.from_lat, lng: orderData.from_lng }, { lat: orderData.to_lat, lng: orderData.to_lng }, '#FCE000');
+} else if (driverCurrentPos && orderData.from_lat && orderData.from_lng) {
+await drawRoadRoute(passengerMap, driverCurrentPos, { lat: orderData.from_lat, lng: orderData.from_lng }, '#7C3AED');
 }
-setTimeout(function(){ if(passengerMap) { try { passengerMap.invalidateSize(); if(o.from_lat && o.to_lat) drawRoute(passengerMap, o.from_lat, o.from_lng, o.to_lat, o.to_lng, '#FCE000'); } catch(e){} } }, 200);
+}
+}, 300);
 
 var rf = $('#receiptFile'); var sendBtn = $('#receiptSendBtn');
 if (rf && sendBtn) {
-if (pendingReceiptUrl) {
-var wrap = $('#receiptPreviewWrap');
-if (wrap) wrap.innerHTML = '<img class="receipt-preview" src="' + pendingReceiptUrl + '" alt="чек">';
-sendBtn.disabled = false;
-}
+var pendingDataUrl = null;
 rf.onchange = function(){
 var file = rf.files && rf.files[0]; if (!file) return;
 var reader = new FileReader();
-reader.onload = function(){ 
-pendingReceiptUrl = reader.result; 
-var wrap = $('#receiptPreviewWrap'); 
-if (wrap) wrap.innerHTML = '<img class="receipt-preview" src="' + pendingReceiptUrl + '" alt="чек">'; 
-sendBtn.disabled = false; 
-};
+reader.onload = function(){ pendingDataUrl = reader.result; var wrap = $('#receiptPreviewWrap'); if (wrap) wrap.innerHTML = '<img class="receipt-preview" src="' + pendingDataUrl + '" alt="чек">'; sendBtn.disabled = false; };
 reader.readAsDataURL(file);
 };
 sendBtn.onclick = async function(){
-if (!pendingReceiptUrl) return;
+if (!pendingDataUrl) return;
 sendBtn.disabled = true; sendBtn.textContent = 'Отправка...';
-try { await sb.from('orders').update({ receipt_url: pendingReceiptUrl, receipt_status: 'pending' }).eq('id', o.id); toast('Чек отправлен водителю'); renderOrderTab(); }
+try { await sb.from('orders').update({ receipt_url: pendingDataUrl, receipt_status: 'pending' }).eq('id', o.id); toast('Чек отправлен водителю'); renderOrderTab(); }
 catch(e){ toast('Ошибка: ' + (e.message||'')); sendBtn.disabled = false; sendBtn.textContent = 'Отправить чек'; }
 };
 }
