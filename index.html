@@ -193,6 +193,7 @@ textarea.input{resize:vertical;min-height:76px}
 .gps-btn svg{width:22px;height:22px}
 #mapPicker, #driverMapWidget, #passengerMapWidget{flex:1;min-height:360px;width:100%;height:100%;background:#0A0A0A}
 .leaflet-container{background:#0A0A0A !important;font-family:inherit;width:100% !important;height:100% !important}
+.leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(94%) contrast(96%);}
 .map-search-bar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:1000;display:flex;gap:6px;background:rgba(22,22,24,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .map-search-bar input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#0E0E0E;border:1px solid rgba(255,255,255,.15);color:#fff;font-family:inherit;font-size:14px;outline:none}
 .map-search-bar button{padding:10px 14px;border-radius:10px;background:#7C3AED;color:#fff;border:0;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;white-space:nowrap}
@@ -205,10 +206,11 @@ textarea.input{resize:vertical;min-height:76px}
 .opt-toggle-row .otr-label{font-size:14px;font-weight:500;flex:1;min-width:0}
 .opt-toggle-row .otr-price{font-size:12px;color:rgba(255,255,255,.5);margin-left:6px}
 
-.taxi-map-wrap{position:fixed;inset:0;z-index:10;background:#0A0A0A;padding-top:0}
-.taxi-status-pill{position:absolute;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1000;background:rgba(22,22,24,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.taxi-bottom-sheet{position:absolute;bottom:80px;left:0;right:0;z-index:1000;background:#161618;border-top:1px solid rgba(255,255,255,.08);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,0.75);transition:transform .3s ease;max-height:60vh;overflow-y:auto}
-.taxi-order-overlay{position:absolute;bottom:calc(90px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:1001;background:#161618;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.7);animation:up .3s ease}
+.taxi-map-wrap{position:fixed;inset:0;z-index:10;background:transparent !important;padding-top:0}
+.taxi-map-wrap #driverMapWidget{width:100%;height:62vh;position:fixed;top:0;left:0;right:0;z-index:1;display:block !important;background:#0A0A0A}
+.taxi-status-pill{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:21;background:rgba(22,22,24,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.taxi-bottom-sheet{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#161618;border-top:1px solid rgba(255,255,255,0.08);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,0.75);max-height:38vh;overflow-y:auto}
+.taxi-order-overlay{position:fixed;bottom:calc(38vh + 20px);left:12px;right:12px;z-index:21;background:#161618;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.7);animation:up .3s ease}
 .taxi-skip-btn{position:absolute;top:12px;right:12px;background:#262629;border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
 .route-info-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.3);color:#6dffb0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px}
 .leaflet-control-zoom{border:none !important}
@@ -240,7 +242,8 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 .fullscreen-overlay .fo-icon{width:56px;height:56px}
 .fullscreen-overlay .fo-title{font-size:26px}
 .fullscreen-overlay .fo-btn{padding:14px 28px;font-size:16px}
-.taxi-bottom-sheet{bottom:52px}
+.taxi-bottom-sheet{bottom:52px;max-height:45vh}
+.taxi-map-wrap #driverMapWidget{height:55vh}
 }
 @media (min-width:640px) and (min-height:520px){
 .panel-grid{grid-template-columns:repeat(3,1fr);gap:14px}
@@ -393,18 +396,34 @@ return null;
 }
 async function geocode(query) {
 if (!query || query.trim().length < 2) return [];
-var q = query.trim() + ', Шклов, Могилевская область, Беларусь';
+var q = query.trim() + ', Беларусь';
 try {
 var url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(q) + '&format=json&limit=6&countrycodes=by&addressdetails=1&accept-language=ru';
 var r = await fetch(url, { headers: { 'Accept': 'application/json' } });
 var arr = await r.json();
-return (arr || []).map(function(x){ return { display: x.display_name, short: x.name || (x.display_name || '').split(',')[0], lat: parseFloat(x.lat), lng: parseFloat(x.lon) }; });
+return (arr || []).map(function(x){
+var a = x.address || {};
+var parts = [];
+if (a.road) parts.push(a.road);
+if (a.house_number) parts.push(a.house_number);
+if (a.village || a.town || a.city) parts.push(a.village || a.town || a.city);
+var display = parts.length > 0 ? parts.join(', ') : x.display_name;
+return { display: display, short: display, lat: parseFloat(x.lat), lng: parseFloat(x.lon) };
+});
 } catch (e) { return []; }
 }
 async function reverseGeocode(lat, lng) {
 try {
 var r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lng + '&format=json&accept-language=ru&addressdetails=1');
 var d = await r.json();
+if (d && d.address) {
+var a = d.address;
+var parts = [];
+if (a.road) parts.push(a.road);
+if (a.house_number) parts.push(a.house_number);
+if (a.village || a.town || a.city) parts.push(a.village || a.town || a.city);
+return parts.length > 0 ? parts.join(', ') : (d.display_name || (lat.toFixed(5) + ', ' + lng.toFixed(5)));
+}
 return d.display_name || (lat.toFixed(5) + ', ' + lng.toFixed(5));
 } catch(e) { return lat.toFixed(5) + ', ' + lng.toFixed(5); }
 }
@@ -421,47 +440,51 @@ if (d.routes && d.routes[0] && typeof d.routes[0].distance === 'number') { retur
 } catch(e){}
 return null;
 }
-function createDarkMap(elementId, center = [54.2131, 30.2878], zoom = 14) {
-var map = L.map(elementId, { zoomControl: true }).setView(center, zoom);
-var osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OSM' });
-var esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: '&copy; Esri' });
-esriLayer.addTo(map);
-var fallbackApplied = false;
-esriLayer.on('tileerror', function() {
-if (!fallbackApplied) {
-fallbackApplied = true;
-map.removeLayer(esriLayer);
-osmLayer.addTo(map);
-var style = document.createElement('style');
-style.innerHTML = '.leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(95%) !important; }';
-document.head.appendChild(style);
+async function ensureCoords(order) {
+if ((!order.from_lat || order.from_lat == 0) && order.from_address) {
+var res = await geocode(order.from_address);
+if (res.length) { order.from_lat = res[0].lat; order.from_lng = res[0].lng; }
 }
-});
-return map;
+if ((!order.to_lat || order.to_lat == 0) && order.to_address) {
+var res = await geocode(order.to_address);
+if (res.length) { order.to_lat = res[0].lat; order.to_lng = res[0].lng; }
 }
-async function drawRoadRoute(map, startLatLng, endLatLng, color) {
-if (!map || !startLatLng || !endLatLng) return;
-if (map._routeLayer) { map.removeLayer(map._routeLayer); }
+return order;
+}
+async function updateActiveRoute(order) {
+if (!driverMap) return;
+order = await ensureCoords(order);
+if (driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); }
+var start = driverCurrentPos || { lat: 54.2131, lng: 30.2878 };
+var end = null;
+var color = '#7C3AED';
+if (order.status === 'in_transit' || order.status === 'in_progress') {
+start = { lat: order.from_lat, lng: order.from_lng };
+end = { lat: order.to_lat, lng: order.to_lng };
+color = '#FCE000';
+} else {
+end = { lat: order.from_lat, lng: order.from_lng };
+}
+if (start && end && start.lat && end.lat) {
 try {
-var url = 'https://router.project-osrm.org/route/v1/driving/' + startLatLng.lng + ',' + startLatLng.lat + ';' + endLatLng.lng + ',' + endLatLng.lat + '?overview=full&geometries=geojson';
+var url = 'https://router.project-osrm.org/route/v1/driving/' + start.lng + ',' + start.lat + ';' + end.lng + ',' + end.lat + '?overview=full&geometries=geojson';
 var response = await fetch(url);
 var data = await response.json();
 if (data.routes && data.routes[0]) {
-map._routeLayer = L.geoJSON(data.routes[0].geometry, { style: { color: color, weight: 5, opacity: 0.95 } }).addTo(map);
-map.flyToBounds(map._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
-} else { throw new Error('No route found'); }
+driverMap._routeLayer = L.geoJSON(data.routes[0].geometry, { style: { color: color, weight: 5, opacity: 0.95 } }).addTo(driverMap);
+driverMap.flyToBounds(driverMap._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
+} else { throw new Error('No route'); }
 } catch (e) {
-console.warn('OSRM failed, using fallback line', e);
-map._routeLayer = L.polyline([startLatLng, endLatLng], { color: color, weight: 4, dashArray: '10, 10', opacity: 0.8 }).addTo(map);
-map.flyToBounds(map._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
+console.warn('OSRM failed, using fallback', e);
+driverMap._routeLayer = L.polyline([[start.lat, start.lng], [end.lat, end.lng]], { color: color, weight: 4, dashArray: '10, 10' }).addTo(driverMap);
+driverMap.flyToBounds(driverMap._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
 }
 }
-function updateDriverLocationInSupabase() {
-var now = Date.now();
-if (now - lastGpsUpdate > 10000 && me && me.is_online && driverCurrentPos) {
-lastGpsUpdate = now;
-sb.from('profiles').update({ driver_lat: driverCurrentPos.lat, driver_lng: driverCurrentPos.lng }).eq('id', me.id).then(function(){}).catch(function(){});
 }
+function createDarkMap(elementId, center = [54.2131, 30.2878], zoom = 14) {
+var map = L.map(elementId, { zoomControl: true }).setView(center, zoom);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+return map;
 }
 function initGPS(map) {
 if (navigator.geolocation) {
@@ -475,7 +498,11 @@ driverMarker.on('dragend', function(e) { driverCurrentPos = e.target.getLatLng()
 if (accuracyCircle) map.removeLayer(accuracyCircle);
 accuracyCircle = L.circle(driverCurrentPos, { radius: pos.coords.accuracy, color: '#7C3AED', fillColor: '#7C3AED', fillOpacity: 0.1, weight: 1 }).addTo(map);
 map.flyTo(driverCurrentPos, 15, { duration: 1.0 });
-updateDriverLocationInSupabase();
+var now = Date.now();
+if (now - lastGpsUpdate > 10000 && me && me.is_online) {
+lastGpsUpdate = now;
+sb.from('profiles').update({ driver_lat: driverCurrentPos.lat, driver_lng: driverCurrentPos.lng }).eq('id', me.id).then(function(){}).catch(function(){});
+}
 }, function(err) {
 console.warn('GPS error:', err);
 if (!driverMarker) {
@@ -492,17 +519,6 @@ driverMarker.on('dragend', function(e) { driverCurrentPos = e.target.getLatLng()
 map.on('click', function(e) {
 if (driverMarker) { driverMarker.setLatLng(e.latlng); driverCurrentPos = e.latlng; }
 });
-}
-async function ensureCoords(order) {
-if (!order.from_lat && order.from_address) {
-var res = await geocode(order.from_address);
-if (res.length) { order.from_lat = res[0].lat; order.from_lng = res[0].lng; }
-}
-if (!order.to_lat && order.to_address) {
-var res = await geocode(order.to_address);
-if (res.length) { order.to_lat = res[0].lat; order.to_lng = res[0].lng; }
-}
-return order;
 }
 function openMapPicker(target) {
 if (!window.L) { toast('Карта не загружена'); return; }
@@ -952,7 +968,7 @@ overlay.innerHTML = '<button class="taxi-skip-btn" id="skipOrder">Пропуст
 var old = document.querySelector('.taxi-order-overlay'); if (old) old.remove();
 document.querySelector('.taxi-map-wrap').appendChild(overlay);
 if (driverCurrentPos && o.from_lat && o.from_lng) {
-drawRoadRoute(driverMap, driverCurrentPos, { lat: o.from_lat, lng: o.from_lng }, '#7C3AED');
+updateActiveRoute(o);
 }
 $('#skipOrder').onclick = function(){ overlay.remove(); if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); } refreshDriverOrders(); };
 $('#acceptOrderBtn').onclick = async function(){
@@ -987,21 +1003,12 @@ view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="grow"><div style="font-weight:700">' + esc(passengerName) + '</div>' + (passengerPhone ? '<div class="tiny muted">' + esc(passengerPhone) + '</div>' : '') + '</div>' +
 '</div>' + actions + '</div></div>';
 if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
-setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 250);
 setTimeout(async function() {
-if (driverMap && driverCurrentPos) {
-var orderData = await ensureCoords(o);
-if (status === 'accepted' || status === 'on_way' || status === 'arrived') {
-if (orderData.from_lat && orderData.from_lng) {
-await drawRoadRoute(driverMap, driverCurrentPos, { lat: orderData.from_lat, lng: orderData.from_lng }, '#7C3AED');
+if (driverMap) {
+driverMap.invalidateSize(true);
+await updateActiveRoute(o);
 }
-} else if (status === 'in_transit' || status === 'in_progress') {
-if (orderData.from_lat && orderData.from_lng && orderData.to_lat && orderData.to_lng) {
-await drawRoadRoute(driverMap, { lat: orderData.from_lat, lng: orderData.from_lng }, { lat: orderData.to_lat, lng: orderData.to_lng }, '#FCE000');
-}
-}
-}
-}, 300);
+}, 250);
 if ($('#drvArrived')) $('#drvArrived').onclick = async function(){ try { await sb.from('orders').update({ status:'arrived' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
 if ($('#drvStart')) $('#drvStart').onclick = async function(){ try { await sb.from('orders').update({ status:'in_transit' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
 if ($('#drvDone')) $('#drvDone').onclick = async function(){
@@ -1133,9 +1140,7 @@ setTimeout(async function() {
 if (passengerMap) {
 var orderData = await ensureCoords(o);
 if (orderData.from_lat && orderData.from_lng && orderData.to_lat && orderData.to_lng) {
-await drawRoadRoute(passengerMap, { lat: orderData.from_lat, lng: orderData.from_lng }, { lat: orderData.to_lat, lng: orderData.to_lng }, '#FCE000');
-} else if (driverCurrentPos && orderData.from_lat && orderData.from_lng) {
-await drawRoadRoute(passengerMap, driverCurrentPos, { lat: orderData.from_lat, lng: orderData.from_lng }, '#7C3AED');
+await updateActiveRoute(orderData); 
 }
 }
 }, 300);
