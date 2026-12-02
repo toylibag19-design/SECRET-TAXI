@@ -338,8 +338,8 @@ if (s) s.style.display = 'none';
 }, 2000);
 })();
 
-var SUPABASE_URL      = "https://rchjucmnkpkyzuwabhzz.supabase.co";
-var SUPABASE_ANON_KEY = "sb_publishable_SrMN7cZ5XtNgZicwFe8xuQ_l2oRcZNw";
+var SUPABASE_URL      = "https://bbhuthatymwazauuywtk.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_Jcjts0tT18zDcldGBMhIng_KZyFqLId";
 var OWNER_EMAIL     = 'toy1bag19@gmail.com';
 var OWNER_PASSWORD  = 'Mama16papa@#$';
 var OWNER_SETUP_KEY = 'secret_owner_bootstrap_v9';
@@ -393,7 +393,6 @@ var newOrderRingtoneInterval = null;
 var driverMap = null;
 var driverMarker = null;
 var watchId = null;
-var orderRouteLayer = null;
 
 var TARIFF_META = {
 economy:  { name: 'Эконом',   desc: 'Быстрая и недорогая поездка' },
@@ -1223,7 +1222,6 @@ renderWorkTab();
 };
 list.appendChild(el);
 
-// Add marker to map
 if (window.L && driverMap && o.from_lat && o.from_lng) {
 L.marker([o.from_lat, o.from_lng]).addTo(driverMap).bindPopup(esc(from) + '<br>' + byn(price));
 }
