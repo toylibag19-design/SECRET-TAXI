@@ -93,7 +93,8 @@ textarea.input{resize:vertical;min-height:76px}
 .badge.warn{border-color:rgba(255,190,80,.5);color:#ffc85c}
 .badge.err{border-color:rgba(255,90,90,.5);color:#ff8080}
 .badge.ok{border-color:rgba(90,255,160,.45);color:#6dffb0;background:rgba(90,255,160,.1)}
-.list-card{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin-bottom:10px}
+.list-card{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.list-card:active{background:rgba(255,255,255,.05)}
 .avatar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:16px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0A;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:1400;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
@@ -228,7 +229,7 @@ textarea.input{resize:vertical;min-height:76px}
 .gps-btn{width:46px;height:46px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;cursor:pointer;color:#fff;padding:0}
 .gps-btn:active{transform:scale(.94);background:rgba(255,255,255,.08)}
 .gps-btn svg{width:22px;height:22px}
-#mapPicker{flex:1;min-height:0;background:#0A0A0A}
+#mapPicker, #driverMapWidget{flex:1;min-height:0;background:#0A0A0A}
 .leaflet-container{background:#0A0A0A !important;font-family:inherit}
 .map-search-bar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:1000;display:flex;gap:6px;background:rgba(18,18,18,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .map-search-bar input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#0E0E0E;border:1px solid rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:14px;outline:none}
@@ -328,9 +329,6 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 <nav id="nav" class="hidden"></nav>
 <script>
 'use strict';
-/* ============================================================
-FAILSAFE: скрыть заставку через 2 секунды принудительно
-============================================================ */
 (function failsafeSplash() {
 setTimeout(function() {
 try {
@@ -339,17 +337,13 @@ if (s) s.style.display = 'none';
 } catch(e) { console.error('[failsafe splash]', e); }
 }, 2000);
 })();
-/* ============================================================
-CONFIG
-============================================================ */
+
 var SUPABASE_URL      = "https://rchjucmnkpkyzuwabhzz.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_SrMN7cZ5XtNgZicwFe8xuQ_l2oRcZNw";
 var OWNER_EMAIL     = 'toy1bag19@gmail.com';
 var OWNER_PASSWORD  = 'Mama16papa@#$';
 var OWNER_SETUP_KEY = 'secret_owner_bootstrap_v9';
-/* ============================================================
-INIT
-============================================================ */
+
 var sb = null;
 var view      = document.getElementById('view');
 var nav       = document.getElementById('nav');
@@ -367,28 +361,26 @@ auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false 
 });
 }
 } catch(e) { console.error('[supabase init]', e); }
+
 var session = null;
 var me = null;
 var currentTab = 'panel';
 var newOrder = {
 tariff: 'economy', options: {}, payment: 'card',
-from: '', to: '', fromLat: null, fromLon: null, toLat: null, toLon: null,
-distance: 0, fromRegion: '', toRegion: '',
-items: [], storeName: '', storeAddress: ''
+from_address: '', to_address: '', from_lat: null, from_lng: null, to_lat: null, to_lng: null,
+distance: 0, items: [], storeName: '', storeAddress: ''
 };
 var statsPeriod = 'today';
 var ownerSubPanel = null;
-var ROUTES = [];
-var TARIFF_PRICES = { economy: 6, comfort: 9, business: 14, delivery: 5 };
+var TARIFF_PRICES = { economy: 6, economy_km: 2.1, comfort: 9, comfort_km: 2.5, business: 14, business_km: 3.5, delivery: 5, delivery_km: 1.5 };
 var OPTION_PRICES = { child: 2, luggage: 1.5, pet: 1.5, help: 2 };
 var currentFuelType = 'АИ-95';
 var realtimeChannel = null;
 var NOTIFY_SOUNDS = {};
-var WAIT_PRICE_PER_5MIN = 2.00;
+var WAIT_PRICE_PER_MIN = 0.40;
 var passengerPollInterval = null;
 var driverPollInterval = null;
 var passengerLastState = { id:null, status:null, receipt_status:null, receipt_url:null, cash_paid_status:null, passenger_coming:false, wait_paid:false, rating:null, receipt_approved_shown:false, arrival_shown:false, cash_confirmed_shown:false };
-var driverLastState = {};
 var activeOverlay = null;
 var reviewShownFor = null;
 var arrivalSoundTimerLocal = null;
@@ -398,14 +390,16 @@ var activePassengerOrder = null;
 var activeDriverOrder = null;
 var knownOrderIds = new Set();
 var newOrderRingtoneInterval = null;
-/* ============================================================
-META
-============================================================ */
+var driverMap = null;
+var driverMarker = null;
+var watchId = null;
+var orderRouteLayer = null;
+
 var TARIFF_META = {
-economy:  { name: 'Эконом',   desc: 'Быстрая и недорогая поездка по городу' },
+economy:  { name: 'Эконом',   desc: 'Быстрая и недорогая поездка' },
 comfort:  { name: 'Комфорт',  desc: 'Просторный автомобиль, мягкий ход' },
 business: { name: 'Бизнес',   desc: 'Премиум-класс, максимальный комфорт' },
-delivery: { name: 'Доставка', desc: 'Курьерская доставка посылок и документов' }
+delivery: { name: 'Доставка', desc: 'Курьерская доставка посылок' }
 };
 var OPTION_META = {
 child:   { name: 'Детское кресло' },
@@ -421,17 +415,7 @@ in_progress:'Поездка началась', done:'Завершён', complete
 var ROLE_LABEL = { passenger:'Пассажир', driver:'Водитель', owner:'Владелец' };
 var PAYMENT_LABEL = { card:'На карту', cash:'Наличные' };
 var FUEL_TYPES = ['АИ-92','АИ-95','АИ-98','АИ-100','ДТ (Дизель)','Газ (ПБА / Метан)'];
-var POPULAR_PLACES = ['г. Шклов','г. Могилёв','г. Орша','г. Горки','г. Быхов','г. Круглое','г. Толочин','г. Дубровно','г. Чаусы','г. Сенно','г. Славгород','г. Кличев','г. Витебск','д. Говяды','д. Черноручье','г.п. Копысь','г. Барань','г. Белыничи'];
-var STORES = [
-{ id:'kopeika', name:'Копеечка', address:'г. Шклов, ул. Ленинская 12',
-products:[ {id:'p1',name:'Хлеб',price:1.50},{id:'p2',name:'Молоко 1л',price:2.20},{id:'p3',name:'Яйца 10шт',price:3.80},{id:'p4',name:'Сыр 200г',price:6.40},{id:'p5',name:'Колбаса 300г',price:5.90} ] },
-{ id:'korona', name:'Корона', address:'г. Могилёв, пр. Мира 34',
-products:[ {id:'p1',name:'Курица 1кг',price:7.90},{id:'p2',name:'Рис 1кг',price:3.20},{id:'p3',name:'Овощи микс',price:4.50},{id:'p4',name:'Сок 1л',price:2.80},{id:'p5',name:'Печенье',price:3.10} ] },
-{ id:'three', name:'Три цены', address:'г. Могилёв, ул. Первомайская 5',
-products:[ {id:'p1',name:'Вода 5л',price:2.10},{id:'p2',name:'Чай',price:4.40},{id:'p3',name:'Кофе',price:8.90},{id:'p4',name:'Сахар 1кг',price:2.60} ] },
-{ id:'fix', name:'Fix Price', address:'г. Шклов, ул. Советская 8',
-products:[ {id:'p1',name:'Салфетки',price:1.20},{id:'p2',name:'Шоколад',price:2.90},{id:'p3',name:'Батарейки',price:3.50},{id:'p4',name:'Мыло',price:1.80} ] }
-];
+
 var SVG = {
 panel:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
 stats:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="6" y="13" width="3" height="6" rx="1"/><rect x="11" y="9" width="3" height="10" rx="1"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg>',
@@ -459,15 +443,12 @@ tariffs:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 card:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
 notify:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>'
 };
-/* ============================================================
-HELPERS
-============================================================ */
+
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function byn(n) { return (Number(n) || 0).toFixed(2) + ' BYN'; }
 function uid() { return Math.random().toString(36).slice(2, 10); }
-function nowISO() { return new Date().toISOString(); }
 function toast(msg, ms, cls) {
 ms = ms || 2600; cls = cls || '';
 var t = document.createElement('div');
@@ -505,66 +486,38 @@ if (!lineDot) return;
 if (me && me.is_online && (me.role === 'driver' || me.role === 'owner')) lineDot.classList.remove('hidden');
 else lineDot.classList.add('hidden');
 }
-function pieChartSVG(pct, color) {
-color = color || '#FFD700';
-pct = Math.max(0, Math.min(100, Number(pct) || 0));
-var r = 32, c = 2 * Math.PI * r;
-var dash = (pct / 100) * c;
-return '<svg width="90" height="90" viewBox="0 0 90 90">' +
-'<circle cx="45" cy="45" r="' + r + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>' +
-'<circle cx="45" cy="45" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="12" stroke-dasharray="' + dash.toFixed(2) + ' ' + c.toFixed(2) + '" stroke-linecap="round" transform="rotate(-90 45 45)"/>' +
-'<text x="45" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">' + Math.round(pct) + '%</text>' +
-'</svg>';
-}
 function getActiveCar() {
 if (!me || !me.active_car) return null;
 if (typeof me.active_car === 'object') return me.active_car;
 if (Array.isArray(me.cars)) {
-var c = null;
-for (var i = 0; i < me.cars.length; i++) { if (me.cars[i].id === me.active_car) { c = me.cars[i]; break; } }
-return c;
+for (var i = 0; i < me.cars.length; i++) { if (me.cars[i].id === me.active_car) return me.cars[i]; }
 }
 return null;
 }
-function starRowHTML(rating, interactive) {
-var html = '<div class="star-rating">';
-for (var i = 1; i <= 5; i++) {
-if (interactive) html += '<button type="button" data-star="' + i + '" class="' + (i<=rating?'on':'') + '" style="width:44px;height:44px">' + SVG.star + '</button>';
-else html += '<span style="width:20px;height:20px;color:' + (i<=rating?'#FFD700':'rgba(255,255,255,.2)') + ';display:inline-flex">' + SVG.star + '</span>';
-}
-return html + '</div>';
-}
-/* ============================================================
-GEO / OSRM
-============================================================ */
-async function geocode(query, region) {
+
+async function geocode(query) {
 if (!query || query.trim().length < 2) return [];
-var q = (region ? region + ' ' : '') + query.trim();
+var q = query.trim() + ', Беларусь';
 try {
 var url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(q) + '&format=json&limit=6&countrycodes=by&addressdetails=1&accept-language=ru';
 var r = await fetch(url, { headers: { 'Accept': 'application/json' } });
 var arr = await r.json();
 return (arr || []).map(function(x){
-return {
-display: x.display_name,
-short: x.name || (x.display_name || '').split(',')[0],
-lat: parseFloat(x.lat),
-lon: parseFloat(x.lon)
-};
+return { display: x.display_name, short: x.name || (x.display_name || '').split(',')[0], lat: parseFloat(x.lat), lng: parseFloat(x.lon) };
 });
 } catch (e) { return []; }
 }
-async function reverseGeocode(lat, lon) {
+async function reverseGeocode(lat, lng) {
 try {
-var r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=json&accept-language=ru&addressdetails=1');
+var r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lng + '&format=json&accept-language=ru&addressdetails=1');
 var d = await r.json();
-return d.display_name || (lat.toFixed(5) + ', ' + lon.toFixed(5));
-} catch(e) { return lat.toFixed(5) + ', ' + lon.toFixed(5); }
+return d.display_name || (lat.toFixed(5) + ', ' + lng.toFixed(5));
+} catch(e) { return lat.toFixed(5) + ', ' + lng.toFixed(5); }
 }
-async function osrmDistance(fromLat, fromLon, toLat, toLon) {
-if ([fromLat, fromLon, toLat, toLon].some(function(v){ return typeof v !== 'number' || isNaN(v); })) return null;
+async function osrmDistance(lat1, lng1, lat2, lng2) {
+if ([lat1, lng1, lat2, lng2].some(function(v){ return typeof v !== 'number' || isNaN(v); })) return null;
 try {
-var url = 'https://router.project-osrm.org/route/v1/driving/' + fromLon + ',' + fromLat + ';' + toLon + ',' + toLat + '?overview=false';
+var url = 'https://router.project-osrm.org/route/v1/driving/' + lng1 + ',' + lat1 + ';' + lng2 + ',' + lat2 + '?overview=false';
 var ctrl = new AbortController();
 var timer = setTimeout(function(){ ctrl.abort(); }, 4500);
 var r = await fetch(url, { signal: ctrl.signal });
@@ -576,25 +529,14 @@ return Math.round((d.routes[0].distance / 1000) * 100) / 100;
 } catch(e){}
 return null;
 }
-async function recalcDistance() {
-if (newOrder.fromLat != null && newOrder.toLat != null) {
-var d = await osrmDistance(newOrder.fromLat, newOrder.fromLon, newOrder.toLat, newOrder.toLon);
-newOrder.distance = d || 0;
-} else newOrder.distance = 0;
-var el = document.getElementById('distanceView');
-if (el) el.textContent = newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '—';
-updateOrderTotal();
-}
-/* ============================================================
-MAP PICKER
-============================================================ */
+
 function openMapPicker(target) {
 if (!window.L) { toast('Карта не загружена'); return; }
 var wrap = document.createElement('div');
 wrap.className = 'modal-back';
 wrap.innerHTML = '<div class="modal full" style="position:relative;display:flex;flex-direction:column;background:#0A0A0A;padding:0">' +
 '<div class="map-search-bar" style="position:relative;top:auto;left:auto;right:auto;margin:calc(8px + env(safe-area-inset-top)) 8px 8px">' +
-'<input id="mapSearchInput" placeholder="Город или деревня (Шклов, Могилёв, Говяды, Орша...)" autocomplete="off">' +
+'<input id="mapSearchInput" placeholder="Город или деревня (Шклов, Говяды, Черноручье, Могилёв...)" autocomplete="off">' +
 '<button id="mapSearchBtn" type="button">Найти</button>' +
 '</div>' +
 '<div id="mapPicker" style="flex:1;min-height:0"></div>' +
@@ -607,12 +549,12 @@ document.body.appendChild(wrap);
 var map = L.map(wrap.querySelector('#mapPicker'), { zoomControl: true }).setView([53.9, 30.33], 8);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
 var marker = null;
-if (target === 'from' && newOrder.fromLat != null) {
-map.setView([newOrder.fromLat, newOrder.fromLon], 14);
-marker = L.marker([newOrder.fromLat, newOrder.fromLon]).addTo(map);
-} else if (target === 'to' && newOrder.toLat != null) {
-map.setView([newOrder.toLat, newOrder.toLon], 14);
-marker = L.marker([newOrder.toLat, newOrder.toLon]).addTo(map);
+if (target === 'from' && newOrder.from_lat != null) {
+map.setView([newOrder.from_lat, newOrder.from_lng], 14);
+marker = L.marker([newOrder.from_lat, newOrder.from_lng]).addTo(map);
+} else if (target === 'to' && newOrder.to_lat != null) {
+map.setView([newOrder.to_lat, newOrder.to_lng], 14);
+marker = L.marker([newOrder.to_lat, newOrder.to_lng]).addTo(map);
 }
 map.on('click', function(e){
 if (marker) marker.setLatLng(e.latlng);
@@ -624,9 +566,9 @@ if (!q) return;
 var res = await geocode(q);
 if (!res.length) { toast('Не найдено'); return; }
 var p = res[0];
-map.setView([p.lat, p.lon], 14, { animate: true });
-if (marker) marker.setLatLng([p.lat, p.lon]);
-else marker = L.marker([p.lat, p.lon]).addTo(map);
+map.setView([p.lat, p.lng], 14, { animate: true });
+if (marker) marker.setLatLng([p.lat, p.lng]);
+else marker = L.marker([p.lat, p.lng]).addTo(map);
 toast('Найдено: ' + p.short);
 };
 wrap.querySelector('#mapSearchBtn').onclick = doSearch;
@@ -637,10 +579,10 @@ if (!marker) { toast('Укажите точку на карте'); return; }
 var ll = marker.getLatLng();
 var addr = await reverseGeocode(ll.lat, ll.lng);
 if (target === 'from') {
-newOrder.from = addr; newOrder.fromLat = ll.lat; newOrder.fromLon = ll.lng;
+newOrder.from_address = addr; newOrder.from_lat = ll.lat; newOrder.from_lng = ll.lng;
 var inp = document.getElementById('fromInput'); if (inp) inp.value = addr;
 } else {
-newOrder.to = addr; newOrder.toLat = ll.lat; newOrder.toLon = ll.lng;
+newOrder.to_address = addr; newOrder.to_lat = ll.lat; newOrder.to_lng = ll.lng;
 var inp2 = document.getElementById('toInput'); if (inp2) inp2.value = addr;
 }
 wrap.remove();
@@ -649,18 +591,17 @@ renderOrderTab();
 };
 setTimeout(function(){ try { map.invalidateSize(); } catch(e){} }, 100);
 }
-/* ============================================================
-SOUNDS
-============================================================ */
-async function loadNotifySounds() {
-try {
-var res = await sb.from('settings').select('value').eq('key','notification_sounds').maybeSingle();
-NOTIFY_SOUNDS = (res.data && res.data.value) || {};
-} catch(e) { NOTIFY_SOUNDS = {}; }
+
+async function recalcDistance() {
+if (newOrder.from_lat != null && newOrder.to_lat != null) {
+var d = await osrmDistance(newOrder.from_lat, newOrder.from_lng, newOrder.to_lat, newOrder.to_lng);
+newOrder.distance = d || 0;
+} else newOrder.distance = 0;
+var el = document.getElementById('distanceView');
+if (el) el.textContent = newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '—';
+updateOrderTotal();
 }
-async function saveNotifySounds() {
-try { await sb.from('settings').upsert({ key:'notification_sounds', value: NOTIFY_SOUNDS }, { onConflict:'key' }); } catch(e){}
-}
+
 function ensureAudio() {
 if (!audioCtx) {
 var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -669,15 +610,13 @@ if (Ctx) audioCtx = new Ctx();
 if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 return audioCtx;
 }
-/* Короткий одиночный пип 0.15с — для выхода на линию */
 function beepShort() {
 try {
 var ctx = ensureAudio(); if (!ctx) return;
 var t0 = ctx.currentTime;
 var o = ctx.createOscillator();
 var g = ctx.createGain();
-o.type = 'sine';
-o.frequency.value = 880;
+o.type = 'sine'; o.frequency.value = 880;
 g.gain.setValueAtTime(0.0001, t0);
 g.gain.linearRampToValueAtTime(0.25, t0 + 0.02);
 g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
@@ -685,15 +624,13 @@ o.connect(g); g.connect(ctx.destination);
 o.start(t0); o.stop(t0 + 0.16);
 } catch(e){}
 }
-/* Один пип нового заказа — для рингтона */
 function beepNewOrder() {
 try {
 var ctx = ensureAudio(); if (!ctx) return;
 var t0 = ctx.currentTime;
 var o = ctx.createOscillator();
 var g = ctx.createGain();
-o.type = 'sine';
-o.frequency.value = 880;
+o.type = 'sine'; o.frequency.value = 880;
 g.gain.setValueAtTime(0.0001, t0);
 g.gain.linearRampToValueAtTime(0.22, t0 + 0.02);
 g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
@@ -711,19 +648,6 @@ if (newOrderRingtoneInterval) {
 clearInterval(newOrderRingtoneInterval);
 newOrderRingtoneInterval = null;
 }
-}
-function beepTick() {
-try {
-var ctx = ensureAudio(); if (!ctx) return;
-var t0 = ctx.currentTime;
-[{f:880,t:0,d:.14},{f:880,t:.18,d:.14},{f:1318,t:.36,d:.32},{f:880,t:.80,d:.14},{f:880,t:.98,d:.14},{f:1318,t:1.16,d:.32}].forEach(function(n){
-var o = ctx.createOscillator(); var g = ctx.createGain();
-o.type = 'triangle'; o.frequency.value = n.f;
-var st = t0 + n.t;
-g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(0.18, st+0.02); g.gain.exponentialRampToValueAtTime(0.0001, st+n.d);
-o.connect(g); g.connect(ctx.destination); o.start(st); o.stop(st+n.d+0.02);
-});
-} catch(e){}
 }
 function playAcceptSound() {
 try {
@@ -771,9 +695,7 @@ arrivalSoundTimerLocal = setInterval(playOnMyWaySound, 2500);
 }
 function stopArrivalSound() { if (arrivalSoundTimerLocal) { clearInterval(arrivalSoundTimerLocal); arrivalSoundTimerLocal = null; } }
 document.addEventListener('click', function(){ stopArrivalSound(); }, true);
-/* ============================================================
-OWNER BOOTSTRAP
-============================================================ */
+
 async function ensureOwnerAccount() {
 try {
 var before = await sb.auth.getSession();
@@ -802,9 +724,7 @@ await sb.auth.signOut();
 localStorage.setItem(OWNER_SETUP_KEY, 'ok');
 } catch(e){ console.warn('[ensureOwner]', e); }
 }
-/* ============================================================
-BOOT
-============================================================ */
+
 async function boot() {
 hideSplash();
 if (!sb) {
@@ -819,46 +739,12 @@ if (!session) { renderAuth('login'); return; }
 try {
 await loadProfile();
 await enterApplication();
-try { await checkRejectionNotify(); } catch(e){ console.warn('[rejection]', e); }
 } catch(e) {
 console.error('[boot profile]', e);
 renderAuth('login');
 }
 }
-function getRoleLandingTab(role) {
-if (role === 'owner' || role === 'driver') return 'panel';
-return 'order';
-}
-async function enterApplication() {
-if (!me) { renderAuth('login'); return; }
-updateHeaderRole();
-try { await Promise.all([renderBanner(), loadPricing(), loadRoutes(), loadNotifySounds()]); }
-catch(e){ console.warn('[enterApplication load]', e); }
-var landing = getRoleLandingTab(me.role);
-currentTab = landing;
-ownerSubPanel = null;
-try { renderShell(); } catch(e){ console.warn('[renderShell]', e); }
-try { await switchTab(landing); } catch(e){ console.warn('[switchTab]', e); }
-try { subscribeAll(); } catch(e){ console.warn('[sub]', e); }
-try { startPolling(); } catch(e){ console.warn('[poll]', e); }
-hideSplash();
-}
-async function loadPricing() {
-try {
-var res = await sb.from('settings').select('key,value').in('key', ['tariffs','options','wait_price']);
-(res.data || []).forEach(function(s){
-if (s.key === 'tariffs') TARIFF_PRICES = Object.assign(TARIFF_PRICES, s.value || {});
-if (s.key === 'options') OPTION_PRICES = Object.assign(OPTION_PRICES, s.value || {});
-if (s.key === 'wait_price' && s.value) WAIT_PRICE_PER_5MIN = Number(s.value.price != null ? s.value.price : 2.00);
-});
-} catch(e){ console.warn('[loadPricing]', e); }
-}
-async function loadRoutes() {
-try {
-var res = await sb.from('routes').select('*').eq('active', true).order('created_at');
-ROUTES = res.data || [];
-} catch(e){ ROUTES = []; }
-}
+
 async function loadProfile() {
 var u = session.user;
 var isOwnerEmail = (u.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase();
@@ -874,25 +760,18 @@ data.role = 'owner';
 }
 me = data;
 } else {
-var payload = {
-id: u.id,
-name: (u.user_metadata && u.user_metadata.name) || 'Пользователь',
-phone: (u.user_metadata && u.user_metadata.phone) || '',
-email: u.email,
-role: isOwnerEmail ? 'owner' : 'passenger'
-};
+var payload = { id: u.id, name: (u.user_metadata && u.user_metadata.name) || 'Пользователь', phone: (u.user_metadata && u.user_metadata.phone) || '', email: u.email, role: isOwnerEmail ? 'owner' : 'passenger' };
 try { await sb.from('profiles').upsert(payload, { onConflict:'id', ignoreDuplicates: true }); } catch(e){ console.warn(e); }
 var created = await sb.from('profiles').select('*').eq('id', u.id).maybeSingle();
 me = created.data || payload;
 }
 if (!Array.isArray(me.cars)) me.cars = [];
 if (me.active_car && typeof me.active_car === 'string') {
-var c = null;
-for (var i = 0; i < me.cars.length; i++) { if (me.cars[i].id === me.active_car) { c = me.cars[i]; break; } }
-me.active_car = c || null;
+for (var i = 0; i < me.cars.length; i++) { if (me.cars[i].id === me.active_car) { me.active_car = me.cars[i]; break; } }
 }
 if (typeof me.debt_amount !== 'number') me.debt_amount = Number(me.debt_amount || 0);
 }
+
 async function refreshProfile() {
 try {
 var r = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
@@ -904,29 +783,20 @@ if (typeof me.debt_amount !== 'number') me.debt_amount = Number(me.debt_amount |
 } catch(e){ console.warn(e); }
 return me;
 }
-async function getWelcomeConfig() {
-try {
-var res = await sb.from('settings').select('value').eq('key','welcome').maybeSingle();
-var def = { description:'Secret Taxi — сервис такси и доставки нового поколения.', points:[] };
-return Object.assign({}, def, (res.data && res.data.value) || {});
-} catch(e) { return { description:'Secret Taxi', points:[] }; }
+
+async function enterApplication() {
+if (!me) { renderAuth('login'); return; }
+updateHeaderRole();
+var landing = (me.role === 'owner' || me.role === 'driver') ? 'panel' : 'order';
+currentTab = landing;
+ownerSubPanel = null;
+try { renderShell(); } catch(e){ console.warn('[renderShell]', e); }
+try { await switchTab(landing); } catch(e){ console.warn('[switchTab]', e); }
+try { subscribeAll(); } catch(e){ console.warn('[sub]', e); }
+try { startPolling(); } catch(e){ console.warn('[poll]', e); }
+hideSplash();
 }
-async function checkRejectionNotify() {
-if (!me || me.driver_request !== 'rejected' || me.rejection_seen) return;
-var m = showModal(
-'<h3 style="font-size:17px">Заявка отклонена</h3>' +
-'<p class="muted tiny" style="margin-top:8px">Владелец отклонил вашу заявку на водителя.</p>' +
-(me.rejection_phone ? '<p class="muted tiny" style="margin-top:8px">Свяжитесь с нами: <b style="color:#fff">' + esc(me.rejection_phone) + '</b></p>' : '') +
-'<button class="btn primary" style="margin-top:16px" id="rejOk">Понятно</button>'
-);
-m.querySelector('#rejOk').onclick = async function(){
-try { await sb.from('profiles').update({ rejection_seen:true }).eq('id', me.id); me.rejection_seen = true; } catch(e){}
-m.remove();
-};
-}
-/* ============================================================
-AUTH
-============================================================ */
+
 function renderAuth(mode) {
 mode = mode || 'login';
 nav.classList.add('hidden');
@@ -1003,8 +873,8 @@ session = si2.data.session;
 }
 await loadProfile();
 if (!me) throw new Error('Не удалось загрузить профиль');
-if (isNewSignup) showWelcomeScreen(me.id, enterApplication);
-else { await enterApplication(); toast('Добро пожаловать, ' + (me.name || 'друг') + '!'); }
+await enterApplication();
+toast('Добро пожаловать, ' + (me.name || 'друг') + '!');
 } catch (ex) {
 err.textContent = ex.message || 'Ошибка';
 err.classList.remove('hidden');
@@ -1012,37 +882,7 @@ submitBtn.disabled = false; submitBtn.textContent = orig;
 }
 });
 }
-async function showWelcomeScreen(userId, onReady) {
-try {
-var cfg = await getWelcomeConfig();
-var ws = document.createElement('div');
-ws.className = 'welcome-screen';
-ws.style.cssText = 'position:fixed;inset:0;background:#0A0A0A;z-index:500;display:flex;flex-direction:column;align-items:center;padding:24px 16px;overflow-y:auto;text-align:center;gap:20px';
-ws.innerHTML =
-'<div style="margin-top:20vh;display:flex;flex-direction:column;align-items:center;gap:14px">' +
-'<svg class="ghost" style="width:120px;height:120px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-'<path d="M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z"/>' +
-'<circle cx="25" cy="28" r="2.6" fill="#fff" stroke="none"/>' +
-'<circle cx="39" cy="28" r="2.6" fill="#fff" stroke="none"/>' +
-'<path d="M27.5 36.5c1.6 1.8 7.4 1.8 9 0"/>' +
-'</svg>' +
-'<h1 style="font-size:44px;letter-spacing:2px">Secret Taxi</h1>' +
-'</div>' +
-'<div style="max-width:560px;width:100%">' +
-'<div class="welcome-desc" style="margin-bottom:14px">' + esc(cfg.description || '') + '</div>' +
-'<button class="btn primary" type="button" id="welcomeGo">Продолжить</button>' +
-'</div>';
-document.body.appendChild(ws);
-ws.querySelector('#welcomeGo').onclick = async function(){
-try { localStorage.setItem('welcome_seen_' + userId, '1'); } catch(e){}
-ws.remove();
-try { if (typeof onReady === 'function') await onReady(); } catch(e){ console.error(e); }
-};
-} catch(e) { if (typeof onReady === 'function') await onReady(); }
-}
-/* ============================================================
-NAV
-============================================================ */
+
 function navItems() {
 if (me.role === 'passenger') return [
 { id:'order', ic:'order', label:'Заказ' },
@@ -1057,6 +897,7 @@ return [
 { id:'profile', ic:'profile', label:'Профиль' }
 ];
 }
+
 function renderShell() {
 nav.innerHTML = navItems().map(function(it){
 var isActive = currentTab === it.id;
@@ -1071,6 +912,7 @@ if (tab === 'work') b.onclick = handleCenterClick;
 else b.onclick = function(){ switchTab(tab); };
 });
 }
+
 async function handleCenterClick() {
 if (currentTab !== 'work') {
 if (!me.is_online && me.role !== 'passenger') {
@@ -1080,9 +922,7 @@ var hasPhone = !!(me.driver_phone || me.phone);
 if (!activeCar || !hasPhone) { toast('Заполните телефон и добавьте авто в профиле'); switchTab('profile'); return; }
 try { await sb.from('profiles').update({ is_online:true }).eq('id', me.id); } catch(e){}
 me.is_online = true; updateLineDot();
-/* ОДИНОЧНЫЙ КОРОТКИЙ ПИП при выходе на линию */
 beepShort();
-/* Загружаем все текущие pending в knownOrderIds БЕЗ рингтона */
 await preloadKnownOrders();
 toast('Вы на линии');
 }
@@ -1096,18 +936,20 @@ if (!newVal) {
 stopArrivalSound();
 stopNewOrderRingtone();
 knownOrderIds = new Set();
+if (watchId) navigator.geolocation.clearWatch(watchId);
 }
 renderWorkTab();
 }
 renderShell();
 }
-/* Загрузка всех текущих pending-заказов в knownOrderIds (без звука) */
+
 async function preloadKnownOrders() {
 try {
 var res = await sb.from('orders').select('id').in('status', ['pending','new','searching']);
 (res.data || []).forEach(function(o){ knownOrderIds.add(o.id); });
 } catch(e){ console.warn('[preloadKnownOrders]', e); }
 }
+
 async function switchTab(tab) {
 if (tab !== 'panel') ownerSubPanel = null;
 currentTab = tab;
@@ -1127,73 +969,7 @@ view.innerHTML = '<div class="card"><div class="err">Ошибка: ' + esc(e.mes
 }
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-/* ============================================================
-BANNER
-============================================================ */
-async function renderBanner() {
-try {
-var res = await sb.from('raffles').select('*').eq('status','active').order('created_at',{ ascending:false }).limit(1).maybeSingle();
-var data = res.data;
-if (!data) { bannerBar.classList.add('hidden'); bannerBar.innerHTML = ''; return; }
-var bg = data.banner ? "background-image:url('" + esc(data.banner) + "')" : 'background:#171717';
-bannerBar.innerHTML = '<div class="bn" style="' + bg + '"><div class="badge">Розыгрыш</div><div class="t">' + esc(data.title||'Акция') + '</div><div class="p">' + esc(data.prize ? ('Приз: ' + data.prize) : (data.terms||'')) + '</div></div>';
-bannerBar.classList.remove('hidden');
-} catch(e){ bannerBar.classList.add('hidden'); }
-}
-/* ============================================================
-STATS helpers
-============================================================ */
-async function getStats() {
-try {
-var today = new Date(); today.setHours(0,0,0,0);
-var base = sb.from('orders').select('price,total_price,payment_method').eq('status','done').eq('hidden_from_stats', false);
-if (me.role === 'driver') base = base.eq('driver_id', me.id);
-var allRes = await base;
-var baseT = sb.from('orders').select('price,total_price,payment_method').eq('status','done').eq('hidden_from_stats', false).gte('completed_at', today.toISOString());
-if (me.role === 'driver') baseT = baseT.eq('driver_id', me.id);
-var todayRes = await baseT;
-var pick = function(o){ return Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0; };
-var sum = function(a){ return (a||[]).reduce(function(s,o){ return s + pick(o); }, 0); };
-var sumBy = function(a,m){ return (a||[]).filter(function(o){ return o.payment_method===m; }).reduce(function(s,o){ return s + pick(o); },0); };
-return {
-earnings: sum(allRes.data), orders: (allRes.data||[]).length,
-card_total: sumBy(allRes.data,'card'), cash_total: sumBy(allRes.data,'cash'),
-today_earnings: sum(todayRes.data), today_orders: (todayRes.data||[]).length,
-today_card: sumBy(todayRes.data,'card'), today_cash: sumBy(todayRes.data,'cash')
-};
-} catch(e) {
-return { earnings:0, orders:0, today_earnings:0, today_orders:0, card_total:0, cash_total:0, today_card:0, today_cash:0 };
-}
-}
-async function getDriverRating(driverId) {
-try {
-var res = await sb.from('orders').select('rating').eq('driver_id', driverId).not('rating','is',null);
-var data = res.data;
-if (!data || !data.length) return { avg:0, count:0 };
-var avg = data.reduce(function(s,o){ return s + o.rating; }, 0) / data.length;
-return { avg: Math.round(avg*10)/10, count: data.length };
-} catch(e){ return { avg:0, count:0 }; }
-}
-async function getFuelTotals(opts) {
-opts = opts || {};
-try {
-var q = sb.from('fuel_logs').select('liters,total,price_per_liter');
-if (opts.since) q = q.gte('created_at', opts.since.toISOString());
-if (opts.driverId) q = q.eq('driver_id', opts.driverId);
-var res = await q;
-var rows = res.data || [];
-var liters = 0, cost = 0;
-rows.forEach(function(r){
-var l = Number(r.liters || 0);
-var t = Number(r.total || (l * Number(r.price_per_liter||0)));
-liters += l; cost += t;
-});
-return { liters: liters, byn: cost };
-} catch(e){ return { liters:0, byn:0 }; }
-}
-/* ============================================================
-PANEL TAB
-============================================================ */
+
 async function renderPanelTab() {
 if (me.role === 'owner') {
 if (ownerSubPanel) return renderOwnerSubPanel(ownerSubPanel);
@@ -1201,11 +977,9 @@ return renderOwnerHome();
 }
 return renderDriverPanel();
 }
+
 async function renderOwnerHome() {
-var stats = await getStats();
-var todayStart = new Date(); todayStart.setHours(0,0,0,0);
-var totalFuel = await getFuelTotals();
-var todayFuel = await getFuelTotals({ since: todayStart });
+view.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
 var requestsCount = 0, driversCount = 0;
 try {
 var r1 = await sb.from('profiles').select('id', { count:'exact', head:true }).eq('driver_request','pending');
@@ -1214,88 +988,69 @@ var r2 = await sb.from('profiles').select('id', { count:'exact', head:true }).eq
 driversCount = r2.count || 0;
 } catch(e){}
 view.innerHTML =
-'<div class="card earnings-card">' +
-'<div class="tiny muted">Общий заработок</div>' +
-'<div class="earn-value">' + byn(stats.earnings) + '</div>' +
-'<div class="tiny muted" style="margin-top:4px">' + (stats.orders||0) + ' заказов за всё время</div>' +
-'<div class="pie-wrap">' +
-'<div class="pie-block">' + pieChartSVG(stats.earnings?(stats.card_total/stats.earnings)*100:0,'#FFD700') + '<div class="pie-val">' + byn(stats.card_total) + '</div><div class="pie-lbl">Карта</div></div>' +
-'<div class="pie-block">' + pieChartSVG(stats.earnings?(stats.cash_total/stats.earnings)*100:0,'#5fff95') + '<div class="pie-val">' + byn(stats.cash_total) + '</div><div class="pie-lbl">Наличные</div></div>' +
-'</div>' +
-'<div class="divider"></div>' +
-'<div class="kv"><span class="k">Сегодня</span><span class="v">' + byn(stats.today_earnings) + ' · ' + (stats.today_orders||0) + ' зак.</span></div>' +
-'<div class="kv"><span class="k">Сегодня · карта</span><span class="v">' + byn(stats.today_card) + '</span></div>' +
-'<div class="kv"><span class="k">Сегодня · нал.</span><span class="v">' + byn(stats.today_cash) + '</span></div>' +
-'<div class="kv"><span class="k">Топливо (сегодня)</span><span class="v">' + todayFuel.liters.toFixed(2) + ' л · ' + byn(todayFuel.byn) + '</span></div>' +
-'<div class="kv"><span class="k">Топливо (всего)</span><span class="v">' + totalFuel.liters.toFixed(2) + ' л · ' + byn(totalFuel.byn) + '</span></div>' +
-'</div>' +
-fuelBlockHTML() +
 '<div class="panel-grid">' +
-'<button class="panel-square" data-sub="welcome"><div class="ps-icon">' + PANEL_SVG.welcome + '</div><div class="ps-label">Приветствие</div></button>' +
-'<button class="panel-square" data-sub="raffles"><div class="ps-icon">' + PANEL_SVG.raffles + '</div><div class="ps-label">Розыгрыши</div></button>' +
+'<button class="panel-square" data-sub="tariffs"><div class="ps-icon">' + PANEL_SVG.tariffs + '</div><div class="ps-label">Тарифы и маршруты</div></button>' +
 '<button class="panel-square" data-sub="drivers"><div class="ps-icon">' + PANEL_SVG.drivers + '</div><div class="ps-label">Водители · ' + driversCount + '</div></button>' +
 '<button class="panel-square" data-sub="requests"><div class="ps-icon">' + PANEL_SVG.requests + '</div><div class="ps-label">Заявки · ' + requestsCount + '</div></button>' +
-'<button class="panel-square" data-sub="tariffs"><div class="ps-icon">' + PANEL_SVG.tariffs + '</div><div class="ps-label">Тарифы и опции</div></button>' +
 '<button class="panel-square" data-sub="card"><div class="ps-icon">' + PANEL_SVG.card + '</div><div class="ps-label">Реквизиты карты</div></button>' +
-'<button class="panel-square" data-sub="notify"><div class="ps-icon">' + PANEL_SVG.notify + '</div><div class="ps-label">Уведомления</div></button>' +
 '</div>';
-bindFuelBlock();
 $$('.panel-square[data-sub]').forEach(function(b){ b.onclick = function(){ ownerSubPanel = b.dataset.sub; renderOwnerSubPanel(ownerSubPanel); }; });
 }
+
 async function renderOwnerSubPanel(panel) {
 ownerSubPanel = panel;
 var head = function(title){ return '<div class="sub-panel-head"><button class="btn sm" id="backPanel">Назад</button><div class="sub-panel-title">' + esc(title) + '</div></div>'; };
-if (panel === 'welcome') {
-var cfg = await getWelcomeConfig();
-view.innerHTML = head('Приветствие') +
+if (panel === 'tariffs') {
+view.innerHTML = head('Тарифы и маршруты') +
 '<div class="card">' +
-'<label class="lbl">Описание</label>' +
-'<textarea class="input" id="wcDesc" rows="4">' + esc(cfg.description||'') + '</textarea>' +
-'<button class="btn primary" id="wcSave" style="margin-top:12px">Сохранить</button>' +
-'</div>';
-$('#wcSave').onclick = async function(){
-var description = $('#wcDesc').value.trim();
-try { await sb.from('settings').upsert({ key:'welcome', value:{ description: description, points: cfg.points||[] } }, { onConflict:'key' }); toast('Сохранено'); }
-catch(e){ toast('Ошибка: ' + e.message); }
-};
-}
-else if (panel === 'raffles') {
-var res = await sb.from('raffles').select('*').order('created_at',{ ascending:false });
-view.innerHTML = head('Розыгрыши') +
+'<h3 style="margin-bottom:10px">Тарифы (База + за км)</h3>' +
+Object.keys(TARIFF_META).map(function(k){
+return '<div class="kv"><span class="k">' + TARIFF_META[k].name + '</span><div class="row"><input class="input" style="max-width:80px;padding:8px" data-tp="' + k + '" type="number" step="0.5" value="' + (TARIFF_PRICES[k]||0) + '"><span class="muted">+</span><input class="input" style="max-width:80px;padding:8px" data-tpkm="' + k + '" type="number" step="0.1" value="' + (TARIFF_PRICES[k+'_km']||0) + '"><span class="muted">/км</span></div></div>';
+}).join('') +
+'<div class="divider"></div>' +
+'<h3 style="margin-bottom:10px">Опции</h3>' +
+Object.keys(OPTION_META).map(function(k){
+return '<div class="kv"><span class="k">' + OPTION_META[k].name + '</span><input class="input" style="max-width:120px;padding:8px" data-op="' + k + '" type="number" step="0.5" value="' + (OPTION_PRICES[k]||0) + '"></div>';
+}).join('') +
+'<div class="divider"></div>' +
+'<div class="kv"><span class="k">Ожидание за 1 мин (BYN)</span><input class="input" style="max-width:120px;padding:8px" data-wait type="number" step="0.1" value="' + WAIT_PRICE_PER_MIN + '"></div>' +
+'<button class="btn primary" style="margin-top:14px" id="saveTariffs">Сохранить</button>' +
+'</div>' +
 '<div class="card">' +
-'<label class="lbl">Заголовок</label>' +
-'<input class="input" id="rfTitle" placeholder="Призовой фонд">' +
-'<label class="lbl">Приз</label>' +
-'<input class="input" id="rfPrize" placeholder="100 BYN">' +
-'<label class="lbl">Баннер (URL)</label>' +
-'<input class="input" id="rfBanner" placeholder="https://...">' +
-'<button class="btn primary" style="margin-top:12px" id="rfCreate">Создать</button>' +
-'</div>' +
-((res.data||[]).map(function(r){
-return '<div class="list-card">' +
-'<div class="grow">' +
-'<div style="font-weight:700">' + esc(r.title||'') + '</div>' +
-'<div class="tiny muted">' + esc(r.prize||'') + ' · ' + esc(r.status||'') + '</div>' +
-'</div>' +
-(r.status==='active' ? '<button class="btn sm danger" data-close="' + r.id + '">Завершить</button>' : '') +
+'<h3 style="margin-bottom:10px">Фиксированные маршруты</h3>' +
+'<div class="row" style="margin-bottom:10px"><input class="input" id="frFrom" placeholder="Откуда (напр. Шклов)"><input class="input" id="frTo" placeholder="Куда (напр. Могилёв)"><input class="input" id="frPrice" placeholder="Цена" type="number" style="max-width:100px"><button class="btn primary sm" id="addFr">+</button></div>' +
+'<div id="frList"></div>' +
 '</div>';
-}).join('') || '<div class="card muted">Пока нет розыгрышей</div>');
-$('#rfCreate').onclick = async function(){
-var title = $('#rfTitle').value.trim();
-var prize = $('#rfPrize').value.trim();
-var banner = $('#rfBanner').value.trim();
-if (!title) { toast('Введите заголовок'); return; }
-try { await sb.from('raffles').insert({ title: title, prize: prize, banner: banner, status:'active' }); toast('Создан'); renderOwnerSubPanel('raffles'); renderBanner(); }
-catch(e){ toast('Ошибка: ' + e.message); }
+$('#saveTariffs').onclick = async function(){
+var tariffs = {};
+$$('[data-tp]').forEach(function(i){ tariffs[i.dataset.tp] = Number(i.value)||0; });
+$$('[data-tpkm]').forEach(function(i){ tariffs[i.dataset.tp+'_km'] = Number(i.value)||0; });
+var options = {};
+$$('[data-op]').forEach(function(i){ options[i.dataset.op] = Number(i.value)||0; });
+var wait = Number($('[data-wait]').value)||0;
+try {
+await sb.from('settings').upsert([
+{ key:'tariffs', value:tariffs },
+{ key:'options', value:options },
+{ key:'wait_price', value:{ price: wait } }
+], { onConflict:'key' });
+TARIFF_PRICES = Object.assign(TARIFF_PRICES, tariffs);
+OPTION_PRICES = Object.assign(OPTION_PRICES, options);
+WAIT_PRICE_PER_MIN = wait;
+toast('Сохранено');
+} catch(e){ toast('Ошибка'); }
 };
-$$('[data-close]').forEach(function(b){
-b.onclick = async function(){
-try { await sb.from('raffles').update({ status:'closed' }).eq('id', b.dataset.close); } catch(e){}
-renderOwnerSubPanel('raffles'); renderBanner();
+$('#addFr').onclick = async function(){
+var from = $('#frFrom').value.trim();
+var to = $('#frTo').value.trim();
+var price = Number($('#frPrice').value)||0;
+if(!from || !to || !price) return toast('Заполните все поля');
+await sb.from('fixed_routes').insert({ from_point: from, to_point: to, price: price });
+$('#frFrom').value=''; $('#frTo').value=''; $('#frPrice').value='';
+loadFixedRoutes();
 };
-});
-}
-else if (panel === 'drivers') {
+loadFixedRoutes();
+} else if (panel === 'drivers') {
 var dr = await sb.from('profiles').select('*').eq('role','driver').order('name');
 view.innerHTML = head('Водители') +
 ((dr.data||[]).map(function(d){
@@ -1305,8 +1060,7 @@ avatarHTML(d.avatar_url, d.name) +
 '<div class="badge ' + (d.is_online?'ok':'') + '">' + (d.is_online?'На линии':'Оффлайн') + '</div>' +
 '</div>';
 }).join('') || '<div class="card muted">Пока нет водителей</div>');
-}
-else if (panel === 'requests') {
+} else if (panel === 'requests') {
 var rq = await sb.from('profiles').select('*').eq('driver_request','pending');
 view.innerHTML = head('Заявки на водителя') +
 ((rq.data||[]).map(function(d){
@@ -1332,41 +1086,7 @@ try { await sb.from('profiles').update({ driver_request:'rejected', rejection_ph
 catch(e){ toast('Ошибка'); }
 };
 });
-}
-else if (panel === 'tariffs') {
-view.innerHTML = head('Тарифы и опции') +
-'<div class="card">' +
-Object.keys(TARIFF_META).map(function(k){
-return '<div class="kv"><span class="k">' + TARIFF_META[k].name + '</span><input class="input" style="max-width:120px;padding:8px" data-tp="' + k + '" type="number" step="0.5" value="' + (TARIFF_PRICES[k]||0) + '"></div>';
-}).join('') +
-'<div class="divider"></div>' +
-Object.keys(OPTION_META).map(function(k){
-return '<div class="kv"><span class="k">' + OPTION_META[k].name + '</span><input class="input" style="max-width:120px;padding:8px" data-op="' + k + '" type="number" step="0.5" value="' + (OPTION_PRICES[k]||0) + '"></div>';
-}).join('') +
-'<div class="divider"></div>' +
-'<div class="kv"><span class="k">Ожидание за 5 мин (BYN)</span><input class="input" style="max-width:120px;padding:8px" data-wait type="number" step="0.5" value="' + WAIT_PRICE_PER_5MIN + '"></div>' +
-'<button class="btn primary" style="margin-top:14px" id="saveTariffs">Сохранить</button>' +
-'</div>';
-$('#saveTariffs').onclick = async function(){
-var tariffs = {};
-$$('[data-tp]').forEach(function(i){ tariffs[i.dataset.tp] = Number(i.value)||0; });
-var options = {};
-$$('[data-op]').forEach(function(i){ options[i.dataset.op] = Number(i.value)||0; });
-var wait = Number($('[data-wait]').value)||0;
-try {
-await sb.from('settings').upsert([
-{ key:'tariffs', value:tariffs },
-{ key:'options', value:options },
-{ key:'wait_price', value:{ price: wait } }
-], { onConflict:'key' });
-TARIFF_PRICES = Object.assign(TARIFF_PRICES, tariffs);
-OPTION_PRICES = Object.assign(OPTION_PRICES, options);
-WAIT_PRICE_PER_5MIN = wait;
-toast('Сохранено');
-} catch(e){ toast('Ошибка'); }
-};
-}
-else if (panel === 'card') {
+} else if (panel === 'card') {
 var cr = await sb.from('settings').select('value').eq('key','card_requisites').maybeSingle();
 var v = (cr.data && cr.data.value) || { number:'', bank:'' };
 view.innerHTML = head('Реквизиты карты') +
@@ -1384,133 +1104,47 @@ try { await sb.from('settings').upsert({ key:'card_requisites', value:{ number:n
 catch(e){ toast('Ошибка'); }
 };
 }
-else if (panel === 'notify') {
-var NOTIFY_EVENTS = [
-{ key:'new_order', label:'Новый заказ водителю' },
-{ key:'order_accepted', label:'Заказ принят' },
-{ key:'receipt_confirmed', label:'Чек подтверждён' },
-{ key:'receipt_rejected', label:'Чек отклонён' },
-{ key:'arrived', label:'Водитель на месте' }
-];
-view.innerHTML = head('Уведомления') +
-'<div class="card">' +
-NOTIFY_EVENTS.map(function(e){
-return '<div class="kv"><span class="k">' + esc(e.label) + '</span><input class="input" style="max-width:200px;padding:8px" data-ns="' + e.key + '" value="' + esc(NOTIFY_SOUNDS[e.key]||'') + '" placeholder="URL mp3"></div>';
-}).join('') +
-'<button class="btn primary" style="margin-top:14px" id="nsSave">Сохранить</button>' +
-'</div>';
-$('#nsSave').onclick = async function(){
-$$('[data-ns]').forEach(function(i){
-var v = i.value.trim();
-if (v) NOTIFY_SOUNDS[i.dataset.ns] = v;
-else delete NOTIFY_SOUNDS[i.dataset.ns];
-});
-try { await saveNotifySounds(); toast('Сохранено'); } catch(e){ toast('Ошибка'); }
-};
-}
 var back = $('#backPanel');
 if (back) back.onclick = function(){ ownerSubPanel = null; renderPanelTab(); };
 }
-/* ============================================================
-FUEL BLOCK
-============================================================ */
-function fuelBlockHTML() {
-var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M2 22h14"/><path d="M14 9h2a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V9l-3-3"/></svg>';
-return '<div class="card">' +
-'<div class="row between"><div style="font-weight:700">Топливо</div><div class="tiny muted">Литры × цена = сумма</div></div>' +
-'<div class="fuel-row">' +
-'<input class="fuel-input" id="fuelLiters" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Литры">' +
-'<input class="fuel-input" id="fuelPrice" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Цена/л">' +
-'<div class="fuel-type-wrap"><button class="fuel-type-btn" type="button">' + icon + '</button>' +
-'<select class="fuel-type-select" id="fuelType">' +
-FUEL_TYPES.map(function(t){ return '<option value="' + esc(t) + '"' + (t===currentFuelType?' selected':'') + '>' + esc(t) + '</option>'; }).join('') +
-'</select>' +
-'</div>' +
-'</div>' +
-'<div class="fuel-type-label">' + esc(currentFuelType) + '</div>' +
-'<div class="fuel-calc">' +
-'<div class="fc-row"><span>Сумма</span><b id="fuelTotal">0.00 BYN</b></div>' +
-'</div>' +
-'<button class="btn primary" style="margin-top:12px" id="fuelAddBtn">Записать заправку</button>' +
-'</div>';
-}
-function bindFuelBlock() {
-var liters = document.getElementById('fuelLiters');
-var price = document.getElementById('fuelPrice');
-var total = document.getElementById('fuelTotal');
-var select = document.getElementById('fuelType');
-var lbl = $('.fuel-type-label');
-var addBtn = document.getElementById('fuelAddBtn');
-function recalc() {
-var l = Number(liters && liters.value) || 0;
-var p = Number(price && price.value) || 0;
-if (total) total.textContent = (l*p).toFixed(2) + ' BYN';
-}
-if (liters) liters.addEventListener('input', recalc);
-if (price) price.addEventListener('input', recalc);
-if (select) select.addEventListener('change', function(){
-currentFuelType = select.value;
-if (lbl) lbl.textContent = currentFuelType;
+
+async function loadFixedRoutes() {
+var res = await sb.from('fixed_routes').select('*').order('created_at', {ascending:false});
+var list = $('#frList');
+list.innerHTML = '';
+(res.data||[]).forEach(function(r){
+var el = document.createElement('div');
+el.className = 'kv';
+el.innerHTML = '<span class="k">' + esc(r.from_point) + ' → ' + esc(r.to_point) + '</span><span class="v">' + byn(r.price) + ' <button class="btn sm danger" style="margin-left:8px;padding:4px 8px" data-del="' + r.id + '">X</button></span>';
+list.appendChild(el);
 });
-if (addBtn) addBtn.onclick = async function(){
-var l = Number(liters.value) || 0;
-var p = Number(price.value) || 0;
-if (!l || !p) { toast('Укажите литры и цену'); return; }
-try {
-await sb.from('fuel_logs').insert({
-driver_id: me.id, liters: l, price_per_liter: p, total: l*p, fuel_type: currentFuelType
-});
-liters.value = ''; price.value = ''; if (total) total.textContent = '0.00 BYN';
-toast('Заправка записана');
-if (currentTab === 'panel') renderPanelTab();
-} catch(e){ toast('Ошибка: ' + e.message); }
+$$('[data-del]').forEach(function(b){
+b.onclick = async function(){
+await sb.from('fixed_routes').delete().eq('id', b.dataset.del);
+loadFixedRoutes();
 };
+});
 }
-/* ============================================================
-DRIVER PANEL
-============================================================ */
+
 async function renderDriverPanel() {
-var stats = await getStats();
-var rating = await getDriverRating(me.id);
 var activeCar = getActiveCar();
 var debt = Number(me.debt_amount||0);
 view.innerHTML =
 (debt > 0 ? '<div class="debt-banner"><div class="db-icon">' + SVG.warning + '</div><div class="db-text"><div class="db-title">Долг: ' + byn(debt) + '</div><div class="db-sub">Погасите задолженность</div></div></div>' : '') +
-'<div class="card earnings-card">' +
-'<div class="tiny muted">Мой заработок</div>' +
-'<div class="earn-value">' + byn(stats.earnings) + '</div>' +
-'<div class="tiny muted" style="margin-top:4px">' + (stats.orders||0) + ' заказов · ' + (rating.avg||0) + ' (' + (rating.count||0) + ')</div>' +
-'<div class="divider"></div>' +
-'<div class="kv"><span class="k">Сегодня</span><span class="v">' + byn(stats.today_earnings) + ' · ' + (stats.today_orders||0) + ' зак.</span></div>' +
-'<div class="kv"><span class="k">Карта</span><span class="v">' + byn(stats.card_total) + '</span></div>' +
-'<div class="kv"><span class="k">Наличные</span><span class="v">' + byn(stats.cash_total) + '</span></div>' +
-'</div>' +
-fuelBlockHTML() +
 '<div class="card">' +
 '<div class="row between" style="margin-bottom:8px"><div style="font-weight:700">Автомобиль</div></div>' +
 (activeCar
 ? '<div class="list-card" style="margin-bottom:0"><div class="grow"><div style="font-weight:700">' + esc((activeCar.brand||'') + ' ' + (activeCar.model||'')) + '</div><div class="tiny muted">' + esc(activeCar.color||'') + ' · ' + esc(activeCar.plate||'') + '</div></div></div>'
 : '<div class="muted tiny">Добавьте авто в профиле</div>') +
 '</div>';
-bindFuelBlock();
 }
-/* ============================================================
-STATS TAB
-============================================================ */
+
 async function renderStatsTab() {
-var stats = await getStats();
-var periods = [
-{ id:'today', label:'Сегодня' },
-{ id:'week', label:'Неделя' },
-{ id:'month', label:'Месяц' },
-{ id:'all', label:'Всё время' }
-];
+view.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
+var stats = { earnings:0, orders:0, today_earnings:0, today_orders:0, card_total:0, cash_total:0 };
 view.innerHTML =
-'<div class="period-tabs">' +
-periods.map(function(p){ return '<button data-period="' + p.id + '" class="' + (statsPeriod===p.id?'active':'') + '">' + p.label + '</button>'; }).join('') +
-'</div>' +
 '<div class="card earnings-card">' +
-'<div class="tiny muted">Заработок за период</div>' +
+'<div class="tiny muted">Заработок за всё время</div>' +
 '<div class="earn-value">' + byn(stats.earnings) + '</div>' +
 '</div>' +
 '<div class="card">' +
@@ -1519,13 +1153,8 @@ periods.map(function(p){ return '<button data-period="' + p.id + '" class="' + (
 '<div class="summary-row"><div class="sr-label">Наличные</div><div class="sr-value">' + byn(stats.cash_total) + '</div></div>' +
 '<div class="summary-row"><div class="sr-label">Сегодня</div><div class="sr-value">' + byn(stats.today_earnings) + '</div></div>' +
 '</div>';
-$$('.period-tabs button').forEach(function(b){
-b.onclick = function(){ statsPeriod = b.dataset.period; renderStatsTab(); };
-});
 }
-/* ============================================================
-WORK TAB (driver) — orders + active
-============================================================ */
+
 async function renderWorkTab() {
 if (!me.is_online) {
 view.innerHTML =
@@ -1538,45 +1167,69 @@ var go = $('#goOnlineBtn');
 if (go) go.onclick = handleCenterClick;
 return;
 }
+
 var activeRes = await sb.from('orders').select('*').eq('driver_id', me.id).in('status', ['accepted','on_way','arrived','in_transit','in_progress','waiting']).maybeSingle();
 activeDriverOrder = activeRes.data || null;
+
+var mapHtml = activeDriverOrder ? '' : '<div id="driverMapWidget" style="height:50vh;width:100%;border-radius:18px;margin-bottom:12px;border:1px solid rgba(255,255,255,.25)"></div>';
+
 if (activeDriverOrder) {
-/* Если есть активный заказ — рингтон точно не нужен */
 stopNewOrderRingtone();
 return renderActiveDriverOrder(activeDriverOrder);
 }
+
+view.innerHTML = mapHtml +
+'<div class="row between" style="margin-bottom:12px"><div style="font-weight:700;font-size:18px">Доступные заказы</div><div class="badge ok" id="ordersCount">0</div></div>' +
+'<div id="ordersList" class="order-grid"></div>';
+
+if (window.L && !driverMap) {
+driverMap = L.map('driverMapWidget').setView([53.9, 30.33], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(driverMap);
+watchId = navigator.geolocation.watchPosition(function(pos){
+var lat = pos.coords.latitude;
+var lng = pos.coords.longitude;
+if (driverMarker) driverMarker.setLatLng([lat, lng]);
+else driverMarker = L.marker([lat, lng]).addTo(driverMap).bindPopup("Вы здесь").openPopup();
+driverMap.setView([lat, lng], 14);
+}, function(){}, { enableHighAccuracy: true });
+}
+await refreshDriverOrders();
+}
+
+async function refreshDriverOrders() {
 var ordersRes = await sb.from('orders').select('*').in('status', ['pending','new','searching']).order('created_at', { ascending: true }).limit(30);
 var orders = ordersRes.data || [];
-view.innerHTML =
-'<div class="row between" style="margin-bottom:12px"><div style="font-weight:700;font-size:18px">Доступные заказы</div><div class="badge ok">' + orders.length + '</div></div>' +
-(orders.length === 0 ? '<div class="card muted">Пока нет заказов. Ожидайте…</div>' :
-'<div class="order-grid">' +
-orders.map(function(o){
-var from = o.from_address || o.from || '';
-var to = o.to_address || o.to || '';
+$('#ordersCount').textContent = orders.length;
+var list = $('#ordersList');
+list.innerHTML = '';
+orders.forEach(function(o){
+var from = o.from_address || '';
+var to = o.to_address || '';
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var pay = PAYMENT_LABEL[o.payment_method] || '—';
-return '<button class="order-tile" data-acc="' + o.id + '">' +
-'<div class="ot-price">' + byn(price) + '</div>' +
-'<div class="ot-route">' + esc(from) + ' → ' + esc(to) + '</div>' +
-'<div class="ot-meta">' + esc(o.tariff||'') + ' · ' + esc(pay) + '</div>' +
-'</button>';
-}).join('') +
-'</div>');
-$$('[data-acc]').forEach(function(b){
-b.onclick = async function(){
+var el = document.createElement('button');
+el.className = 'order-tile';
+el.dataset.acc = o.id;
+el.innerHTML = '<div class="ot-price">' + byn(price) + '</div><div class="ot-route">' + esc(from) + ' → ' + esc(to) + '</div><div class="ot-meta">' + esc(o.tariff||'') + ' · ' + esc(pay) + '</div>';
+el.onclick = async function(){
 try {
-var r = await sb.from('orders').update({ status:'accepted', driver_id: me.id }).eq('id', b.dataset.acc).in('status', ['pending','new','searching']).select().maybeSingle();
-if (!r.data) { toast('Заказ уже принят'); renderWorkTab(); return; }
-/* Остановить рингтон при принятии заказа */
+var r = await sb.from('orders').update({ status:'accepted', driver_id: me.id }).eq('id', o.id).in('status', ['pending','new','searching']).select().maybeSingle();
+if (!r.data) { toast('Заказ уже принят'); refreshDriverOrders(); return; }
 stopNewOrderRingtone();
 playAcceptSound();
 toast('Заказ принят');
 renderWorkTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
+list.appendChild(el);
+
+// Add marker to map
+if (window.L && driverMap && o.from_lat && o.from_lng) {
+L.marker([o.from_lat, o.from_lng]).addTo(driverMap).bindPopup(esc(from) + '<br>' + byn(price));
+}
 });
 }
+
 async function renderActiveDriverOrder(o) {
 var passengerName = 'Пассажир';
 var passengerPhone = '';
@@ -1586,27 +1239,22 @@ var pr = await sb.from('profiles').select('name,phone').eq('id', o.passenger_id)
 if (pr.data) { passengerName = pr.data.name || passengerName; passengerPhone = pr.data.phone || ''; }
 } catch(e){}
 }
-var from = o.from_address || o.from || '';
-var to = o.to_address || o.to || '';
+var from = o.from_address || '';
+var to = o.to_address || '';
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var status = o.status;
 var actions = '';
+
 if (status === 'accepted') {
 actions = '<button class="btn primary" id="drvOnWay">Я выехал</button>';
 } else if (status === 'on_way') {
 actions = '<button class="btn primary" id="drvArrived">Я на месте</button>';
 } else if (status === 'arrived') {
 if (o.payment_method === 'card') {
-actions =
-(o.receipt_url
-? '<div class="card"><div class="tiny muted">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек">' +
-'<div class="btn-row" style="margin-top:12px"><button class="btn ok" id="rcpOk">Подтвердить</button><button class="btn danger" id="rcpNo">Отклонить</button></div></div>'
-: '<div class="card muted">Ожидаем загрузку чека от пассажира…</div>') +
-'<button class="btn primary" id="drvStart" style="margin-top:8px">Начать поездку</button>';
+actions = (o.receipt_url ? '<div class="card"><div class="tiny muted">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек"><div class="btn-row" style="margin-top:12px"><button class="btn ok" id="rcpOk">Подтвердить</button><button class="btn danger" id="rcpNo">Отклонить</button></div></div>' : '<div class="card muted">Ожидаем загрузку чека от пассажира…</div>') + '<button class="btn primary" id="drvStart" style="margin-top:8px">Начать поездку</button>';
 } else {
 if (o.cash_paid_status === 'paid_pending') {
-actions = '<div class="card"><div class="tiny muted">Пассажир сообщил об оплате наличными</div>' +
-'<div class="btn-row" style="margin-top:12px"><button class="btn ok" id="cashOk">Подтвердить получение</button><button class="btn danger" id="cashDebt">В долг</button></div></div>';
+actions = '<div class="card"><div class="tiny muted">Пассажир сообщил об оплате наличными</div><div class="btn-row" style="margin-top:12px"><button class="btn ok" id="cashOk">Подтвердить получение</button><button class="btn danger" id="cashDebt">В долг</button></div></div>';
 } else {
 actions = '<div class="card muted">Ожидаем оплату наличными от пассажира…</div>';
 }
@@ -1615,6 +1263,7 @@ actions += '<button class="btn primary" id="drvStart" style="margin-top:8px">Н�
 } else if (status === 'in_transit' || status === 'in_progress') {
 actions = '<button class="btn primary" id="drvDone">Завершить поездку</button>';
 }
+
 view.innerHTML =
 '<div class="card">' +
 '<div class="row between"><div style="font-weight:700;font-size:18px">Активный заказ</div><div class="badge ok">' + esc(STATUS_LABEL[status]||status) + '</div></div>' +
@@ -1627,8 +1276,8 @@ view.innerHTML =
 '<div class="row"><div class="grow"><div style="font-weight:700">' + esc(passengerName) + '</div>' + (passengerPhone ? '<div class="tiny muted">' + esc(passengerPhone) + '</div>' : '') + '</div>' +
 (passengerPhone ? '<a href="tel:' + esc(passengerPhone) + '" class="btn sm primary" style="text-decoration:none">Позвонить</a>' : '') +
 '</div>' +
-'</div>' +
-actions;
+'</div>' + actions;
+
 if ($('#drvOnWay')) $('#drvOnWay').onclick = async function(){
 try { await sb.from('orders').update({ status:'on_way' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); }
 };
@@ -1667,17 +1316,17 @@ renderWorkTab();
 } catch(e){ toast('Ошибка'); }
 };
 }
-/* ============================================================
-ORDER TAB (passenger)
-============================================================ */
+
 async function renderOrderTab() {
 try {
 var activeRes = await sb.from('orders').select('*').eq('passenger_id', me.id).in('status', ['pending','new','searching','accepted','on_way','arrived','in_transit','in_progress','waiting']).order('created_at',{ ascending:false }).limit(1).maybeSingle();
 activePassengerOrder = activeRes.data || null;
 } catch(e) { activePassengerOrder = null; }
+
 if (activePassengerOrder) {
 return renderActivePassengerOrder(activePassengerOrder);
 }
+
 view.innerHTML =
 '<div class="card">' +
 '<div class="row between" style="margin-bottom:12px"><div style="font-weight:700;font-size:18px">Новый заказ</div></div>' +
@@ -1693,11 +1342,11 @@ return '<button class="tariff-card' + (sel?' selected':'') + '" data-tariff="' +
 '</div>' +
 '<div class="card">' +
 '<label class="lbl">Откуда</label>' +
-'<div class="row"><input class="input grow" id="fromInput" placeholder="Адрес отправления" value="' + esc(newOrder.from||'') + '"><button class="gps-btn" id="fromMap" type="button">' +
+'<div class="row"><input class="input grow" id="fromInput" placeholder="Адрес отправления" value="' + esc(newOrder.from_address||'') + '"><button class="gps-btn" id="fromMap" type="button">' +
 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
 '</button></div>' +
 '<label class="lbl">Куда</label>' +
-'<div class="row"><input class="input grow" id="toInput" placeholder="Адрес назначения" value="' + esc(newOrder.to||'') + '"><button class="gps-btn" id="toMap" type="button">' +
+'<div class="row"><input class="input grow" id="toInput" placeholder="Адрес назначения" value="' + esc(newOrder.to_address||'') + '"><button class="gps-btn" id="toMap" type="button">' +
 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
 '</button></div>' +
 '<div class="kv" style="margin-top:10px"><span class="k">Расстояние</span><span class="v" id="distanceView">' + (newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '—') + '</span></div>' +
@@ -1723,12 +1372,13 @@ return '<div class="opt-toggle-row">' +
 '<div><div class="tb-label">Итого</div><div class="tb-sum" id="orderTotal">0.00 BYN</div></div>' +
 '<button class="btn primary tb-btn" id="createOrderBtn">Заказать</button>' +
 '</div>';
+
 var fromMap = $('#fromMap'); if (fromMap) fromMap.onclick = function(){ openMapPicker('from'); };
 var toMap = $('#toMap'); if (toMap) toMap.onclick = function(){ openMapPicker('to'); };
 var fromInput = $('#fromInput');
 var toInput = $('#toInput');
-if (fromInput) fromInput.addEventListener('input', function(){ newOrder.from = fromInput.value; });
-if (toInput) toInput.addEventListener('input', function(){ newOrder.to = toInput.value; });
+if (fromInput) fromInput.addEventListener('input', function(){ newOrder.from_address = fromInput.value; });
+if (toInput) toInput.addEventListener('input', function(){ newOrder.to_address = toInput.value; });
 $$('[data-tariff]').forEach(function(b){
 b.onclick = function(){ newOrder.tariff = b.dataset.tariff; renderOrderTab(); };
 });
@@ -1742,36 +1392,36 @@ var cob = $('#createOrderBtn');
 if (cob) cob.onclick = createOrder;
 updateOrderTotal();
 }
-function updateOrderTotal() {
+
+async function updateOrderTotal() {
 var base = TARIFF_PRICES[newOrder.tariff] || 0;
+var perKm = TARIFF_PRICES[newOrder.tariff + '_km'] || 0;
 var dist = Number(newOrder.distance||0);
-var mult = 1 + Math.min(3, dist * 0.08);
 var opts = 0;
 Object.keys(newOrder.options).forEach(function(k){ if (newOrder.options[k]) opts += (OPTION_PRICES[k]||0); });
-var items = 0;
-(newOrder.items||[]).forEach(function(i){ items += Number(i.price||0) * Number(i.qty||1); });
-var total = base * mult + opts + items;
+var total = base + (dist * perKm) + opts;
 var el = document.getElementById('orderTotal');
 if (el) el.textContent = byn(total);
 return total;
 }
+
 async function createOrder() {
 if (newOrderSubmitting) return;
-if (!newOrder.from || !newOrder.to) { toast('Укажите адреса'); return; }
+if (!newOrder.from_address || !newOrder.to_address) { toast('Укажите адреса'); return; }
 newOrderSubmitting = true;
 var btn = $('#createOrderBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Отправка…'; }
 try {
-var total = updateOrderTotal();
+var total = await updateOrderTotal();
 var payload = {
 passenger_id: me.id,
 driver_id: null,
 status: 'pending',
-from_address: newOrder.from,
-to_address: newOrder.to,
-from_lat: newOrder.fromLat,
-from_lon: newOrder.fromLon,
-to_lat: newOrder.toLat,
-to_lon: newOrder.toLon,
+from_address: newOrder.from_address,
+to_address: newOrder.to_address,
+from_lat: newOrder.from_lat,
+from_lng: newOrder.from_lng,
+to_lat: newOrder.to_lat,
+to_lng: newOrder.to_lng,
 total_price: total,
 price: total,
 payment_method: newOrder.payment,
@@ -1782,8 +1432,7 @@ created_at: new Date().toISOString()
 var r = await sb.from('orders').insert(payload).select().maybeSingle();
 if (r.error) throw r.error;
 toast('Заказ создан');
-newOrder = { tariff:'economy', options:{}, payment:'card', from:'', to:'', fromLat:null, fromLon:null, toLat:null, toLon:null, distance:0, fromRegion:'', toRegion:'', items:[], storeName:'', storeAddress:'' };
-/* Остаёмся на вкладке order — она автоматически покажет активный заказ */
+newOrder = { tariff:'economy', options:{}, payment:'card', from_address:'', to_address:'', from_lat:null, from_lng:null, to_lat:null, to_lng:null, distance:0, items:[], storeName:'', storeAddress:'' };
 currentTab = 'order';
 renderShell();
 renderOrderTab();
@@ -1794,6 +1443,7 @@ newOrderSubmitting = false;
 if (btn) { btn.disabled = false; btn.textContent = 'Заказать'; }
 }
 }
+
 async function renderActivePassengerOrder(o) {
 var driverName = 'Водитель';
 var driverPhone = '';
@@ -1814,20 +1464,14 @@ if (pr.data.cars[i].id === ac) { carInfo = (pr.data.cars[i].brand||'') + ' ' + (
 }
 } catch(e){}
 }
-var from = o.from_address || o.from || '';
-var to = o.to_address || o.to || '';
+var from = o.from_address || '';
+var to = o.to_address || '';
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var status = o.status;
 var paymentBlock = '';
-/* Оплата на карту: показываем реквизиты и форму загрузки чека */
+
 if ((status === 'accepted' || status === 'on_way') && o.payment_method === 'card') {
-var cardReq = await loadCardRequisites();
-paymentBlock = '<div class="card pay-card">' +
-'<div style="font-weight:700;margin-bottom:8px">Оплата на карту</div>' +
-'<div class="pc-num">' + esc(cardReq.number || '—') + '</div>' +
-'<div class="pc-bank">' + esc(cardReq.bank || '') + '</div>' +
-'<div class="kv" style="margin-top:10px;border:0;padding:4px 0"><span class="k">Сумма</span><span class="v" style="color:#FFD700">' + byn(price) + '</span></div>' +
-'</div>' +
+paymentBlock = '<div class="card pay-card"><div style="font-weight:700;margin-bottom:8px">Оплата на карту</div><div class="pc-num">0000 0000 0000 0000</div><div class="pc-bank">Secret Bank</div><div class="kv" style="margin-top:10px;border:0;padding:4px 0"><span class="k">Сумма</span><span class="v" style="color:#FFD700">' + byn(price) + '</span></div></div>' +
 '<div class="card"><div style="font-weight:700;margin-bottom:8px">Загрузить чек об оплате</div>' +
 '<label class="file-btn">Выбрать фото чека<input type="file" accept="image/*" id="receiptFile"></label>' +
 '<div id="receiptPreviewWrap"></div>' +
@@ -1838,19 +1482,15 @@ paymentBlock += '<div class="card" style="border-color:rgba(90,255,160,.5);backg
 paymentBlock += '<div class="card" style="border-color:rgba(255,90,90,.5);background:rgba(255,90,90,.05)"><div style="color:#ff8080;font-weight:700">Чек отклонён. Загрузите повторно.</div></div>';
 }
 }
-/* Оплата наличными */
+
 if (status === 'arrived' && o.payment_method === 'cash' && o.cash_paid_status !== 'confirmed' && o.cash_paid_status !== 'debt') {
-paymentBlock = '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата наличными</div>' +
-'<div class="muted tiny" style="margin-bottom:10px">Передайте оплату водителю</div>' +
-'<button class="btn primary" id="cashPaidBtn">Я оплатил наличными</button></div>';
+paymentBlock = '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата наличными</div><div class="muted tiny" style="margin-bottom:10px">Передайте оплату водителю</div><button class="btn primary" id="cashPaidBtn">Я оплатил наличными</button></div>';
 }
+
 if (status === 'arrived' && o.wait_amount > 0 && !o.wait_paid) {
-paymentBlock += '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата ожидания</div>' +
-'<div class="btn-row" style="margin-top:8px">' +
-'<button class="btn ok" id="waitPayBtn" style="flex:1">Оплатить ' + byn(o.wait_amount) + '</button>' +
-'<button class="btn danger" id="waitDebtBtn" style="flex:1">В долг</button>' +
-'</div></div>';
+paymentBlock += '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата ожидания</div><div class="btn-row" style="margin-top:8px"><button class="btn ok" id="waitPayBtn" style="flex:1">Оплатить ' + byn(o.wait_amount) + '</button><button class="btn danger" id="waitDebtBtn" style="flex:1">В долг</button></div></div>';
 }
+
 view.innerHTML =
 '<div class="card">' +
 '<div class="row between"><div style="font-weight:700;font-size:18px">Ваш заказ</div><div class="badge ok">' + esc(STATUS_LABEL[status]||status) + '</div></div>' +
@@ -1860,11 +1500,9 @@ view.innerHTML =
 '<div class="kv"><span class="k">Сумма</span><span class="v">' + byn(price) + '</span></div>' +
 '<div class="kv"><span class="k">Оплата</span><span class="v">' + esc(PAYMENT_LABEL[o.payment_method]||'') + '</span></div>' +
 '</div>' +
-(o.driver_id ? ('<div class="card">' +
-'<div class="row">' + avatarHTML(null, driverName) + '<div class="grow"><div style="font-weight:700">' + esc(driverName) + '</div>' + (carInfo ? '<div class="tiny muted">' + esc(carInfo) + '</div>' : '') + '</div>' +
-(driverPhone ? '<a href="tel:' + esc(driverPhone) + '" class="btn sm primary" style="text-decoration:none">Позвонить</a>' : '') +
-'</div></div>') : '') +
+(o.driver_id ? ('<div class="card"><div class="row">' + avatarHTML(null, driverName) + '<div class="grow"><div style="font-weight:700">' + esc(driverName) + '</div>' + (carInfo ? '<div class="tiny muted">' + esc(carInfo) + '</div>' : '') + '</div>' + (driverPhone ? '<a href="tel:' + esc(driverPhone) + '" class="btn sm primary" style="text-decoration:none">Позвонить</a>' : '') + '</div></div>') : '') +
 paymentBlock;
+
 var rf = $('#receiptFile');
 var sendBtn = $('#receiptSendBtn');
 if (rf && sendBtn) {
@@ -1898,47 +1536,50 @@ if ($('#waitPayBtn')) $('#waitPayBtn').onclick = async function(){
 try { await sb.from('orders').update({ wait_paid:true }).eq('id', o.id); toast('Ожидание оплачено'); renderOrderTab(); } catch(e){ toast('Ошибка'); }
 };
 if ($('#waitDebtBtn')) $('#waitDebtBtn').onclick = async function(){
-try { 
-    var curDebt = Number(me.debt_amount || 0) + Number(o.wait_amount || 0);
-    await sb.from('profiles').update({ debt_amount: curDebt }).eq('id', me.id);
-    await sb.from('orders').update({ wait_paid: true, debt_added: true }).eq('id', o.id); 
-    toast('Добавлено в долг'); 
-    renderOrderTab(); 
+try {
+var curDebt = Number(me.debt_amount || 0) + Number(o.wait_amount || 0);
+await sb.from('profiles').update({ debt_amount: curDebt }).eq('id', me.id);
+await sb.from('orders').update({ wait_paid: true, debt_added: true }).eq('id', o.id);
+toast('Добавлено в долг');
+renderOrderTab();
 } catch(e){ toast('Ошибка'); }
 };
 }
-async function loadCardRequisites() {
-try {
-var cr = await sb.from('settings').select('value').eq('key','card_requisites').maybeSingle();
-return (cr.data && cr.data.value) || { number:'', bank:'' };
-} catch(e) { return { number:'', bank:'' }; }
-}
-/* ============================================================
-HISTORY TAB
-============================================================ */
+
 async function renderHistoryTab() {
 var q = sb.from('orders').select('*').in('status', ['done','completed','cancelled']).order('created_at', { ascending:false }).limit(50);
 if (me.role === 'driver') q = q.eq('driver_id', me.id);
 else if (me.role === 'passenger') q = q.eq('passenger_id', me.id);
 var res = await q;
 var orders = res.data || [];
-view.innerHTML =
-'<h3 style="font-size:18px;margin-bottom:12px">История</h3>' +
-(orders.length === 0 ? '<div class="card muted">Пока нет заказов</div>' :
-orders.map(function(o){
-var from = o.from_address || o.from || '';
-var to = o.to_address || o.to || '';
+view.innerHTML = '<h3 style="font-size:18px;margin-bottom:12px">История</h3>';
+if (orders.length === 0) {
+view.innerHTML += '<div class="card muted">Пока нет заказов</div>';
+} else {
+orders.forEach(function(o){
+var from = o.from_address || '';
+var to = o.to_address || '';
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
-return '<div class="list-card"><div class="grow">' +
-'<div style="font-weight:700">' + byn(price) + '</div>' +
-'<div class="tiny muted" style="margin-top:4px">' + esc(from) + ' → ' + esc(to) + '</div>' +
-'<div class="tiny muted" style="margin-top:2px">' + esc(STATUS_LABEL[o.status]||o.status) + ' · ' + esc(o.created_at ? new Date(o.created_at).toLocaleString('ru-RU') : '') + '</div>' +
-'</div></div>';
-}).join(''));
+var el = document.createElement('div');
+el.className = 'list-card';
+el.innerHTML = '<div class="grow"><div style="font-weight:700">' + byn(price) + '</div><div class="tiny muted" style="margin-top:4px">' + esc(from) + ' → ' + esc(to) + '</div><div class="tiny muted" style="margin-top:2px">' + esc(STATUS_LABEL[o.status]||o.status) + ' · ' + esc(o.created_at ? new Date(o.created_at).toLocaleString('ru-RU') : '') + '</div></div>';
+if (me.role === 'passenger' && (o.status === 'done' || o.status === 'completed') && !o.rating) {
+var starBtn = document.createElement('button');
+starBtn.className = 'btn sm primary';
+starBtn.textContent = 'Оценить';
+starBtn.onclick = function(){ reviewShownFor = o.id; showReviewOverlay(o); };
+el.appendChild(starBtn);
+} else if (o.rating) {
+var stars = document.createElement('div');
+stars.style.color = '#FFD700';
+stars.textContent = '★'.repeat(o.rating);
+el.appendChild(stars);
 }
-/* ============================================================
-PROFILE TAB
-============================================================ */
+view.appendChild(el);
+});
+}
+}
+
 async function renderProfileTab() {
 var activeCar = getActiveCar();
 var cars = Array.isArray(me.cars) ? me.cars : [];
@@ -1971,13 +1612,10 @@ return '<button class="garage-slot ' + (isActive?'active':'') + '" data-car="' +
 '</div>' +
 '</div>' : '') +
 '<div class="card"><button class="btn danger" id="logoutBtn">Выйти из аккаунта</button></div>';
+
 $('#pfSave').onclick = async function(){
 try {
-await sb.from('profiles').update({
-name: $('#pfName').value.trim(),
-phone: $('#pfPhone').value.trim(),
-driver_phone: $('#pfDriverPhone').value.trim()
-}).eq('id', me.id);
+await sb.from('profiles').update({ name: $('#pfName').value.trim(), phone: $('#pfPhone').value.trim(), driver_phone: $('#pfDriverPhone').value.trim() }).eq('id', me.id);
 await refreshProfile();
 toast('Сохранено');
 } catch(e){ toast('Ошибка: ' + e.message); }
@@ -2009,6 +1647,7 @@ renderProfileTab();
 };
 });
 }
+
 function showCarModal(existing) {
 var c = existing || { id: uid(), brand:'', model:'', color:'', plate:'', year:'' };
 var m = showModal(
@@ -2022,14 +1661,7 @@ var m = showModal(
 );
 m.querySelector('#carCancel').onclick = function(){ m.remove(); };
 m.querySelector('#carSave').onclick = async function(){
-var car = {
-id: c.id,
-brand: m.querySelector('#carBrand').value.trim(),
-model: m.querySelector('#carModel').value.trim(),
-color: m.querySelector('#carColor').value.trim(),
-plate: m.querySelector('#carPlate').value.trim(),
-year: m.querySelector('#carYear').value.trim()
-};
+var car = { id: c.id, brand: m.querySelector('#carBrand').value.trim(), model: m.querySelector('#carModel').value.trim(), color: m.querySelector('#carColor').value.trim(), plate: m.querySelector('#carPlate').value.trim(), year: m.querySelector('#carYear').value.trim() };
 if (!car.brand || !car.model) { toast('Заполните марку и модель'); return; }
 try {
 var cars = Array.isArray(me.cars) ? me.cars.slice() : [];
@@ -2046,9 +1678,7 @@ renderProfileTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
 }
-/* ============================================================
-REALTIME + POLLING
-============================================================ */
+
 function subscribeAll() {
 try {
 if (realtimeChannel) { try { sb.removeChannel(realtimeChannel); } catch(e){} realtimeChannel = null; }
@@ -2066,6 +1696,7 @@ if (currentTab === 'order') renderOrderTab();
 .subscribe();
 } catch(e){ console.warn('[subscribeAll]', e); }
 }
+
 function startPolling() {
 if (driverPollInterval) { clearInterval(driverPollInterval); driverPollInterval = null; }
 if (passengerPollInterval) { clearInterval(passengerPollInterval); passengerPollInterval = null; }
@@ -2078,6 +1709,7 @@ passengerPollInterval = setInterval(pollPassengerState, 4000);
 setTimeout(pollPassengerState, 500);
 }
 }
+
 async function pollDriverState() {
 if (!me || !me.is_online) return;
 try {
@@ -2090,13 +1722,11 @@ knownOrderIds.add(o.id);
 hasNew = true;
 }
 });
-/* Рингтон ТОЛЬКО если появился реально новый заказ */
-if (hasNew) {
-startNewOrderRingtone();
-}
-if (currentTab === 'work' && !activeDriverOrder) renderWorkTab();
+if (hasNew) startNewOrderRingtone();
+if (currentTab === 'work' && !activeDriverOrder) refreshDriverOrders();
 } catch(e){ console.warn('[pollDriverState]', e); }
 }
+
 async function pollPassengerState() {
 if (!me) return;
 try {
@@ -2109,7 +1739,6 @@ return;
 if (passengerLastState.id !== ord.id) {
 passengerLastState = { id:ord.id, status:ord.status, receipt_status:ord.receipt_status, receipt_url:ord.receipt_url, cash_paid_status:ord.cash_paid_status, passenger_coming:!!ord.passenger_coming, wait_paid:!!ord.wait_paid, rating:ord.rating, receipt_approved_shown:false, arrival_shown:false, cash_confirmed_shown:false };
 }
-/* Чек подтверждён — ТОЛЬКО если receipt_url не пустой И receipt_status === 'approved' */
 if (ord.receipt_url && ord.receipt_status === 'approved' && !passengerLastState.receipt_approved_shown) {
 passengerLastState.receipt_approved_shown = true;
 playAcceptSound();
@@ -2147,9 +1776,7 @@ if (hasActive) renderOrderTab();
 }
 } catch(e){ console.warn('[pollPassengerState]', e); }
 }
-/* ============================================================
-OVERLAYS: ARRIVAL / WAIT / REVIEW
-============================================================ */
+
 function showArrivalOverlay(order) {
 if (activeOverlay) { try { activeOverlay.remove(); } catch(e){} activeOverlay = null; }
 var div = document.createElement('div');
@@ -2170,6 +1797,7 @@ if (activeOverlay === div) activeOverlay = null;
 } catch(e){ toast('Ошибка'); }
 };
 }
+
 function showReviewOverlay(order) {
 if (document.getElementById('reviewOverlay')) return;
 var selected = 0;
@@ -2201,13 +1829,12 @@ try {
 await sb.from('orders').update({ rating: selected }).eq('id', order.id);
 div.remove();
 toast('Спасибо за отзыв');
+if (currentTab === 'history') renderHistoryTab();
 } catch(e){ toast('Ошибка'); }
 };
 div.querySelector('#reviewSkip').onclick = function(){ div.remove(); };
 }
-/* ============================================================
-START
-============================================================ */
+
 document.addEventListener('DOMContentLoaded', function(){
 try { boot().catch(function(e){ console.error('[boot promise]', e); hideSplash(); }); }
 catch(e){ console.error('[boot]', e); hideSplash(); }
