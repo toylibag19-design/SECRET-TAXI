@@ -52,15 +52,14 @@ header .brand-block{flex:1;min-width:0}
 textarea.input{resize:vertical;min-height:76px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:14px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.15);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .14s ease,background .2s ease,border-color .2s ease,opacity .2s}
 .btn:active{transform:scale(.975);background:rgba(255,255,255,.07)}
-.btn.primary{background:#FCE000;color:#0A0A0A;border-color:#FCE000;font-weight:700;font-size:17px;height:56px;border-radius:16px}
+.btn.primary{background:#FCE000;color:#0A0A0A;border-color:#FCE000;font-weight:700;font-size:17px;height:58px;border-radius:18px}
 .btn.primary:active{background:#e6cc00}
-.btn.purple{background:#7C3AED;color:#fff;border-color:#7C3AED;font-weight:700;height:56px;border-radius:16px;box-shadow:0 0 16px rgba(124,58,237,0.45)}
+.btn.purple{background:#7C3AED;color:#fff;border-color:#7C3AED;font-weight:700;height:58px;border-radius:18px;box-shadow:0 0 16px rgba(124,58,237,0.45)}
 .btn.purple:active{background:#6d28d9}
-.btn.secondary{background:#262629;color:#fff;border-color:rgba(255,255,255,.1)}
+.btn.secondary{background:#262629;color:#fff;border-color:rgba(255,255,255,.1);height:46px;border-radius:14px}
 .btn.secondary:active{background:#333336}
-.btn.danger{border-color:rgba(255,90,90,.45);color:#ff8080}
-.btn.danger:active{background:rgba(255,90,90,.1)}
-.btn.ok{border-color:rgba(90,255,160,.45);color:#6dffb0;background:rgba(90,255,160,.08)}
+.btn.danger-cancel{background:#2A1517;color:#F87171;border-color:rgba(248,113,113,0.2);height:46px;border-radius:14px}
+.btn.danger-cancel:active{background:#3a1d20}
 .btn.sm{padding:10px 14px;font-size:13px;border-radius:12px;width:auto;height:auto}
 .btn:disabled{opacity:.55;pointer-events:none;cursor:not-allowed}
 .btn-row{display:flex;gap:8px}
@@ -192,27 +191,27 @@ textarea.input{resize:vertical;min-height:76px}
 .gps-btn:active{transform:scale(.94);background:rgba(255,255,255,.08)}
 .gps-btn svg{width:22px;height:22px}
 #mapPicker, #driverMapWidget, #passengerMapWidget{flex:1;min-height:360px;width:100%;height:100%;background:#0A0A0A}
-.leaflet-container{background:#0A0A0A !important;font-family:inherit;width:100% !important;height:100% !important}
-.leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(94%) contrast(96%);}
+.leaflet-container{background:#0D0B14 !important;font-family:inherit;width:100% !important;height:100% !important}
+.leaflet-tile-pane{filter:invert(100%) hue-rotate(225deg) brightness(88%) contrast(105%) saturate(160%);}
 .map-search-bar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:1000;display:flex;gap:6px;background:rgba(22,22,24,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .map-search-bar input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#0E0E0E;border:1px solid rgba(255,255,255,.15);color:#fff;font-family:inherit;font-size:14px;outline:none}
-.map-search-bar button{padding:10px 14px;border-radius:10px;background:#7C3AED;color:#fff;border:0;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;white-space:nowrap}
+.map-search-bar button{padding:10px 14px;border-radius:10px;background:#FCE000;color:#0A0A0A;border:0;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;white-space:nowrap}
 .map-confirm-bar{position:absolute;bottom:24px;left:16px;right:16px;z-index:10000;display:flex;gap:8px}
 .map-confirm-bar button{flex:1;padding:14px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .map-confirm-bar .mc-cancel{background:rgba(22,22,24,.96);color:#fff;border:1px solid rgba(255,255,255,.15)}
-.map-confirm-bar .mc-ok{background:#FCE000;color:#0A0A0A;width:100%;height:56px;border-radius:16px;font-weight:700;font-size:17px;border:none}
+.map-confirm-bar .mc-ok{background:#FCE000;color:#0A0A0A;width:100%;height:58px;border-radius:18px;font-weight:700;font-size:17px;border:none}
 .opt-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .opt-toggle-row:last-child{border-bottom:0}
 .opt-toggle-row .otr-label{font-size:14px;font-weight:500;flex:1;min-width:0}
 .opt-toggle-row .otr-price{font-size:12px;color:rgba(255,255,255,.5);margin-left:6px}
 
-.taxi-map-wrap{position:fixed;inset:0;z-index:10;background:transparent !important;padding-top:0}
-.taxi-map-wrap #driverMapWidget{width:100%;height:62vh;position:fixed;top:0;left:0;right:0;z-index:1;display:block !important;background:#0A0A0A}
-.taxi-status-pill{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:21;background:rgba(22,22,24,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.taxi-bottom-sheet{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#161618;border-top:1px solid rgba(255,255,255,0.08);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,0.75);max-height:38vh;overflow-y:auto}
-.taxi-order-overlay{position:fixed;bottom:calc(38vh + 20px);left:12px;right:12px;z-index:21;background:#161618;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.7);animation:up .3s ease}
-.taxi-skip-btn{position:absolute;top:12px;right:12px;background:#262629;border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.route-info-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.3);color:#6dffb0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px}
+.taxi-map-wrap{position:fixed;inset:0;z-index:1;background:transparent !important;padding-top:0}
+#driverMapWidget{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;display:block !important;width:100%;height:100%}
+.taxi-status-pill{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:31;background:rgba(22,22,24,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.taxi-bottom-sheet{position:fixed;bottom:76px;left:0;right:0;z-index:30;background:#161618;border-top:1px solid rgba(255,255,255,0.08);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,0.75);max-height:60vh;overflow-y:auto}
+.taxi-order-overlay{position:fixed;bottom:76px;left:12px;right:12px;z-index:32;background:#161618;border:1px solid rgba(255,255,255,0.08);border-radius:24px 24px 0 0;padding:20px 16px;box-shadow:0 -8px 32px rgba(0,0,0,0.75);animation:up .3s ease}
+.taxi-skip-btn{position:absolute;top:12px;right:12px;background:#161618;border:1px solid rgba(255,255,255,0.15);color:#fff;border-radius:20px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.route-info-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.3);color:#6dffb0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:12px}
 .leaflet-control-zoom{border:none !important}
 .leaflet-control-zoom a{background:#161618 !important;color:#fff !important;border:1px solid rgba(255,255,255,.15) !important}
 .leaflet-control-zoom a:hover{background:#262629 !important}
@@ -243,7 +242,7 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 .fullscreen-overlay .fo-title{font-size:26px}
 .fullscreen-overlay .fo-btn{padding:14px 28px;font-size:16px}
 .taxi-bottom-sheet{bottom:52px;max-height:45vh}
-.taxi-map-wrap #driverMapWidget{height:55vh}
+.taxi-order-overlay{bottom:52px}
 }
 @media (min-width:640px) and (min-height:520px){
 .panel-grid{grid-template-columns:repeat(3,1fr);gap:14px}
@@ -472,12 +471,12 @@ var response = await fetch(url);
 var data = await response.json();
 if (data.routes && data.routes[0]) {
 driverMap._routeLayer = L.geoJSON(data.routes[0].geometry, { style: { color: color, weight: 5, opacity: 0.95 } }).addTo(driverMap);
-driverMap.flyToBounds(driverMap._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
+driverMap.flyToBounds(driverMap._routeLayer.getBounds(), { padding: [50, 50], duration: 1.2 });
 } else { throw new Error('No route'); }
 } catch (e) {
 console.warn('OSRM failed, using fallback', e);
 driverMap._routeLayer = L.polyline([[start.lat, start.lng], [end.lat, end.lng]], { color: color, weight: 4, dashArray: '10, 10' }).addTo(driverMap);
-driverMap.flyToBounds(driverMap._routeLayer.getBounds(), { padding: [50, 50], duration: 1.0 });
+driverMap.flyToBounds(driverMap._routeLayer.getBounds(), { padding: [50, 50], duration: 1.2 });
 }
 }
 }
@@ -527,10 +526,10 @@ wrap.className = 'map-picker-modal';
 wrap.innerHTML = '<button class="map-close-btn" id="mapCancel">&times;</button>' +
 '<div class="map-search-bar" style="position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;right:70px;z-index:10000;display:flex;gap:6px;background:rgba(22,22,24,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(0,0,0,.5)">' +
 '<input id="mapSearchInput" placeholder="Город или улица" style="flex:1;background:transparent;border:0;color:#fff;outline:none;font-size:14px">' +
-'<button id="mapSearchBtn" style="background:#7C3AED;color:#fff;border:0;border-radius:8px;padding:0 12px;font-weight:600;cursor:pointer">Найти</button>' +
+'<button id="mapSearchBtn" style="background:#FCE000;color:#0A0A0A;border:0;border-radius:8px;padding:0 12px;font-weight:600;cursor:pointer">Найти</button>' +
 '</div>' +
 '<div id="mapPicker" style="flex:1;min-height:0"></div>' +
-'<div class="map-confirm-bar"><button class="mc-ok" id="mapOk">Подтвердить адрес</button></div>';
+'<div class="map-confirm-bar"><button class="mc-ok" id="mapOk"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Подтвердить адрес</span></button></div>';
 document.body.appendChild(wrap);
 var map = createDarkMap('mapPicker');
 var marker = null;
@@ -560,7 +559,7 @@ wrap.remove();
 await recalcDistance();
 renderOrderTab();
 };
-setTimeout(function(){ try { map.invalidateSize(true); } catch(e){} }, 250);
+setTimeout(function(){ try { map.invalidateSize(true); } catch(e){} }, 200);
 }
 async function recalcDistance() {
 if (newOrder.from_lat != null && newOrder.to_lat != null) {
@@ -717,7 +716,7 @@ mode = mode || 'login';
 nav.classList.add('hidden'); bannerBar.classList.add('hidden');
 if (roleBadge) roleBadge.classList.add('hidden');
 if (lineDot) lineDot.classList.add('hidden');
-view.innerHTML = '<div class="auth-wrap"><div class="brand"><svg class="ghost" style="width:64px;height:64px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z"/><circle cx="25" cy="28" r="2.6" fill="#fff" stroke="none"/><circle cx="39" cy="28" r="2.6" fill="#fff" stroke="none"/><path d="M27.5 36.5c1.6 1.8 7.4 1.8 9 0"/></svg><h1>Secret Taxi</h1><div class="muted tiny">Такси и доставка по Беларуси</div></div><div class="card"><div class="seg" id="authSeg"><button data-mode="login" class="' + (mode==='login'?'on':'') + '">Вход</button><button data-mode="signup" class="' + (mode==='signup'?'on':'') + '">Регистрация</button></div><form id="authForm">' + (mode==='signup' ? '<label class="lbl">Имя</label><input class="input" name="name" placeholder="Ваше имя" required><label class="lbl">Телефон</label><input class="input" name="phone" type="tel" placeholder="+375..." required><label class="lbl">Email</label><input class="input" name="email" type="email" placeholder="you@mail.com" required>' : '<label class="lbl">Email или телефон</label><input class="input" name="login" placeholder="you@mail.com или +375..." required>') + '<label class="lbl">Пароль</label><input class="input" name="password" type="password" placeholder="..." minlength="6" required><div id="authErr" class="err hidden"></div><button class="btn primary" style="margin-top:18px" type="submit">' + (mode==='login'?'Войти':'Зарегистрироваться') + '</button></form></div></div>';
+view.innerHTML = '<div class="auth-wrap"><div class="brand"><svg class="ghost" style="width:64px;height:64px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z"/><circle cx="25" cy="28" r="2.6" fill="#fff" stroke="none"/><circle cx="39" cy="28" r="2.6" fill="#fff" stroke="none"/><path d="M27.5 36.5c1.6 1.8 7.4 1.8 9 0"/></svg><h1>Secret Taxi</h1><div class="muted tiny">Такси и доставка по Беларуси</div></div><div class="card"><div class="seg" id="authSeg"><button data-mode="login" class="' + (mode==='login'?'on':'') + '">Вход</button><button data-mode="signup" class="' + (mode==='signup'?'on':'') + '">Регистрация</button></div><form id="authForm">' + (mode==='signup' ? '<label class="lbl">Имя</label><input class="input" name="name" placeholder="Ваше имя" required><label class="lbl">Телефон</label><input class="input" name="phone" type="tel" placeholder="+375..." required><label class="lbl">Email</label><input class="input" name="email" type="email" placeholder="you@mail.com" required>' : '<label class="lbl">Email или телефон</label><input class="input" name="login" placeholder="you@mail.com или +375..." required>') + '<label class="lbl">Пароль</label><input class="input" name="password" type="password" placeholder="••••••••" minlength="6" required><div id="authErr" class="err hidden"></div><button class="btn primary" style="margin-top:18px" type="submit">' + (mode==='login'?'Войти':'Зарегистрироваться') + '</button></form></div></div>';
 $$('#authSeg button').forEach(function(b){ b.onclick = function(){ renderAuth(b.dataset.mode); }; });
 $('#authForm').addEventListener('submit', async function(e){
 e.preventDefault();
@@ -811,7 +810,7 @@ if (tab === 'history') await renderHistoryTab();
 if (tab === 'profile') await renderProfileTab();
 } catch (e) { console.error('[switchTab]', e); view.innerHTML = '<div class="card"><div class="err">Ошибка: ' + esc(e.message) + '</div></div>'; }
 window.scrollTo({ top: 0, behavior: 'smooth' });
-setTimeout(function(){ if(driverMap) try{driverMap.invalidateSize(true);}catch(e){} if(passengerMap) try{passengerMap.invalidateSize(true);}catch(e){} }, 250);
+setTimeout(function(){ if(driverMap) try{driverMap.invalidateSize(true);}catch(e){} if(passengerMap) try{passengerMap.invalidateSize(true);}catch(e){} }, 200);
 }
 async function renderPanelTab() {
 if (me.role === 'owner') { if (ownerSubPanel) return renderOwnerSubPanel(ownerSubPanel); return renderOwnerHome(); }
@@ -905,7 +904,11 @@ var activeCar = getActiveCar();
 var debt = Number(me.debt_amount||0);
 view.innerHTML = (debt > 0 ? '<div class="debt-banner"><div class="db-icon">' + SVG.warning + '</div><div class="db-text"><div class="db-title">Долг: ' + byn(debt) + '</div><div class="db-sub">Погасите задолженность</div></div></div>' : '') +
 '<div class="card"><div class="row between" style="margin-bottom:8px"><div style="font-weight:700">Автомобиль</div></div>' +
-(activeCar ? '<div class="list-card" style="margin-bottom:0"><div class="grow"><div style="font-weight:700">' + esc((activeCar.brand||'') + ' ' + (activeCar.model||'')) + '</div><div class="tiny muted">' + esc(activeCar.color||'') + ' * ' + esc(activeCar.plate||'') + '</div></div></div>' : '<div class="muted tiny">Добавьте авто в профиле</div>') + '</div>';
+(activeCar ? '<div class="list-card" style="margin-bottom:0"><div class="grow"><div style="font-weight:700">' + esc((activeCar.brand||'') + ' ' + (activeCar.model||'')) + '</div><div class="tiny muted">' + esc(activeCar.color||'') + ' * ' + esc(activeCar.plate||'') + '</div></div></div>' : '<div class="muted tiny">Добавьте авто в профиле</div>') + '</div>' +
+'<button class="btn secondary" style="margin-top:12px;width:100%" id="resetStatsBtn">Сбросить статистику</button>';
+if ($('#resetStatsBtn')) $('#resetStatsBtn').onclick = async function(){
+try { await sb.from('profiles').update({ shift_earnings: 0, shift_orders: 0, shift_distance: 0 }).eq('id', me.id); await refreshProfile(); toast('Статистика сброшена'); renderDriverPanel(); } catch(e){ toast('Ошибка'); }
+};
 }
 async function renderStatsTab() {
 view.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
@@ -913,7 +916,7 @@ var stats = { earnings: Number(me.shift_earnings||0), orders: Number(me.shift_or
 view.innerHTML = '<div class="card earnings-card"><div class="tiny muted">Заработок за смену</div><div class="earn-value">' + byn(stats.earnings) + '</div></div>' +
 '<div class="card"><div class="summary-row"><div class="sr-label">Заказов</div><div class="sr-value">' + stats.orders + '</div></div>' +
 '<div class="summary-row"><div class="sr-label">Пробег</div><div class="sr-value">' + stats.distance.toFixed(1) + ' км</div></div>' +
-'<button class="btn secondary" style="margin-top:12px" id="resetStats">Сбросить статистику смены</button></div>';
+'<button class="btn secondary" style="margin-top:12px;width:100%" id="resetStats">Сбросить статистику смены</button></div>';
 if ($('#resetStats')) $('#resetStats').onclick = async function(){
 try { await sb.from('profiles').update({ shift_earnings: 0, shift_orders: 0, shift_distance: 0 }).eq('id', me.id); await refreshProfile(); toast('Статистика сброшена'); renderStatsTab(); } catch(e){ toast('Ошибка'); }
 };
@@ -922,21 +925,30 @@ async function renderWorkTab() {
 if (!me.is_online) {
 view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="taxi-status-pill"><div class="line-dot" style="background:#666;box-shadow:none;animation:none"></div> Не на линии</div>' +
-'<div class="taxi-bottom-sheet"><div class="row between" style="margin-bottom:12px"><div><div class="tiny muted">Заработок за смену</div><div class="big-num" style="color:#FCE000">' + byn(me.shift_earnings||0) + '</div></div><div class="tiny muted">Заказов: ' + (me.shift_orders||0) + '</div></div><button class="btn primary" id="goOnlineBtn" style="padding:18px;font-size:16px">Выйти на линию</button></div></div>';
+'<div class="taxi-bottom-sheet"><div class="row between" style="margin-bottom:12px"><div><div class="tiny muted">Заработок за смену</div><div class="big-num" style="color:#FCE000">' + byn(me.shift_earnings||0) + '</div></div><div class="tiny muted">Заказов: ' + (me.shift_orders||0) + '</div></div><button class="btn primary" id="goOnlineBtn" style="padding:0;font-size:16px"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Выйти на линию</span></button></div></div>';
 var go = $('#goOnlineBtn'); if (go) go.onclick = handleCenterClick;
 if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
-setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 250);
+setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 200);
 return;
 }
 var activeRes = await sb.from('orders').select('*').eq('driver_id', me.id).in('status', ['accepted','on_way','arrived','in_transit','in_progress','waiting']).maybeSingle();
 activeDriverOrder = activeRes.data || null;
 if (activeDriverOrder) { stopNewOrderRingtone(); return renderActiveDriverOrder(activeDriverOrder); }
+
+var pendingRes = await sb.from('orders').select('*').is('driver_id', null).in('status', ['pending','new','searching']).order('created_at', { ascending: true }).limit(1);
+var pendingOrder = (pendingRes.data || [])[0];
+if (pendingOrder && !knownOrderIds.has(pendingOrder.id)) {
+knownOrderIds.add(pendingOrder.id);
+startNewOrderRingtone();
+return renderIncomingOrder(pendingOrder);
+}
+
 view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="taxi-status-pill"><div class="line-dot"></div> Ищем заказы...</div>' +
 '<div class="taxi-bottom-sheet"><div class="row between" style="margin-bottom:12px"><div><div class="tiny muted">Заработок за смену</div><div class="big-num" style="color:#FCE000">' + byn(me.shift_earnings||0) + '</div></div><div class="tiny muted">Заказов: ' + (me.shift_orders||0) + '</div></div><button class="btn secondary" id="goOfflineBtn" style="padding:18px;font-size:16px">Завершить смену</button></div></div>';
 var off = $('#goOfflineBtn'); if (off) off.onclick = handleCenterClick;
 if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
-setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 250);
+setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 200);
 await refreshDriverOrders();
 }
 async function refreshDriverOrders() {
@@ -955,6 +967,9 @@ function renderIncomingOrder(o) {
 if (!driverMap) return;
 stopNewOrderRingtone();
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
+if (driverCurrentPos && o.from_lat && o.from_lng) {
+updateActiveRoute(o);
+}
 var overlay = document.createElement('div');
 overlay.className = 'taxi-order-overlay';
 overlay.innerHTML = '<button class="taxi-skip-btn" id="skipOrder">Пропустить</button>' +
@@ -963,18 +978,15 @@ overlay.innerHTML = '<button class="taxi-skip-btn" id="skipOrder">Пропуст
 '<div class="tiny muted" style="margin-bottom:12px;line-height:1.4">' + esc(o.from_address || 'Адрес не указан') + '</div>' +
 '<div class="row between" style="margin-top:12px">' +
 '<div><div class="tiny muted">К оплате</div><div class="big-num" style="color:#FCE000">' + byn(price) + '</div></div>' +
-'<button class="btn purple" id="acceptOrderBtn" style="width:auto;padding:14px 28px">Принять</button>' +
+'<button class="btn purple" id="acceptOrderBtn" style="width:auto;padding:0 28px">Принять · ' + byn(price) + '</button>' +
 '</div>';
 var old = document.querySelector('.taxi-order-overlay'); if (old) old.remove();
-document.querySelector('.taxi-map-wrap').appendChild(overlay);
-if (driverCurrentPos && o.from_lat && o.from_lng) {
-updateActiveRoute(o);
-}
-$('#skipOrder').onclick = function(){ overlay.remove(); if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); } refreshDriverOrders(); };
+document.body.appendChild(overlay);
+$('#skipOrder').onclick = function(){ overlay.remove(); if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); } renderWorkTab(); };
 $('#acceptOrderBtn').onclick = async function(){
 try {
 var r = await sb.from('orders').update({ status:'accepted', driver_id: me.id }).eq('id', o.id).is('driver_id', null).in('status', ['pending','new','searching']).select().maybeSingle();
-if (!r.data) { toast('Заказ уже принят другим водителем'); overlay.remove(); refreshDriverOrders(); return; }
+if (!r.data) { toast('Заказ уже принят другим водителем'); overlay.remove(); renderWorkTab(); return; }
 playAcceptSound(); overlay.remove(); if (driverMap && driverMap._routeLayer) { driverMap.removeLayer(driverMap._routeLayer); }
 renderWorkTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
@@ -987,14 +999,52 @@ var from = o.from_address || ''; var to = o.to_address || '';
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var status = o.status;
 var actions = '';
-if (status === 'accepted' || status === 'on_way') { 
-actions = '<div class="btn-row"><a href="tel:' + esc(passengerPhone) + '" class="btn secondary sm" style="flex:1">Позвонить</a><button class="btn primary" id="drvArrived" style="flex:2">На месте</button></div><button class="btn danger sm" id="drvCancel" style="margin-top:8px;width:100%">Отменить заказ</button>'; 
-} else if (status === 'arrived') { 
-actions = '<div class="btn-row"><a href="tel:' + esc(passengerPhone) + '" class="btn secondary sm" style="flex:1">Позвонить</a><button class="btn primary" id="drvStart" style="flex:2">Поехали</button></div><button class="btn danger sm" id="drvCancel" style="margin-top:8px;width:100%">Отменить заказ</button>'; 
-} else if (status === 'in_transit' || status === 'in_progress') { 
-var payBtn = o.payment_method === 'cash' ? '<button class="btn ok" id="cashOk" style="margin-bottom:8px;width:100%">Оплата принята</button>' : '';
-actions = payBtn + '<button class="btn primary" id="drvDone" style="width:100%">Завершить поездку</button>'; 
+
+if (status === 'accepted' || status === 'on_way') {
+var receiptBlock = '';
+if (o.payment_method === 'card' && o.receipt_url) {
+receiptBlock = '<div class="card" style="margin-bottom:12px"><div class="tiny muted" style="margin-bottom:8px">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек" style="cursor:pointer" onclick="window.open(this.src)"><div class="btn-row" style="margin-top:12px"><button class="btn" style="flex:1;background:#16A34A;color:#fff;border-color:#16A34A" id="rcpOk">Подтвердить оплату</button><button class="btn" style="flex:1;background:#DC2626;color:#fff;border-color:#DC2626" id="rcpNo">Отклонить чек</button></div></div>';
+} else if (o.payment_method === 'card' && !o.receipt_url) {
+receiptBlock = '<div class="card muted" style="margin-bottom:12px;text-align:center">Ожидаем загрузку чека от пассажира…</div>';
 }
+actions = receiptBlock + 
+'<button class="btn primary" id="drvArrived" style="margin-bottom:12px"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> На месте</span></button>' +
+'<div class="btn-row">' +
+'<a href="tel:' + esc(passengerPhone) + '" class="btn secondary" style="flex:1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg> Позвонить</a>' +
+'<button class="btn danger-cancel" style="flex:1" id="drvCancel">Отменить заказ</button>' +
+'</div>';
+} else if (status === 'arrived') {
+actions = '<div class="card" style="text-align:center;margin-bottom:12px"><div class="tiny muted">Время ожидания</div><div class="big-num" id="waitTimer" style="color:#FCE000;margin-top:4px">00:00</div></div>' +
+'<button class="btn secondary" id="waitPaidBtn" style="margin-bottom:12px;width:100%;background:#2E1065;color:#C4B5FD;border-color:#2E1065">Платное ожидание</button>' +
+'<button class="btn primary" id="drvStart" style="margin-bottom:12px"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>' +
+'<div class="btn-row">' +
+'<a href="tel:' + esc(passengerPhone) + '" class="btn secondary" style="flex:1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg> Позвонить</a>' +
+'<button class="btn danger-cancel" style="flex:1" id="drvCancel">Отменить заказ</button>' +
+'</div>';
+} else if (status === 'in_transit' || status === 'in_progress') {
+var payLine = '';
+if (o.payment_method === 'cash') {
+if (o.cash_paid_status === 'confirmed') {
+payLine = '<div class="row" style="margin-bottom:12px;padding:12px;background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.3);border-radius:12px"><div class="grow"><div style="font-weight:700;color:#16A34A">Оплата принята</div><div class="tiny muted">Наличные</div></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>';
+} else {
+payLine = '<div class="row" style="margin-bottom:12px"><div class="grow"><div style="font-weight:700">Оплата наличными</div><div class="tiny muted">' + byn(price) + '</div></div><button class="btn sm" style="background:#262629;border:1px solid #16A34A;color:#16A34A" id="cashOk">Подтвердить оплату</button></div>';
+}
+} else {
+payLine = '<div class="row" style="margin-bottom:12px"><div class="grow"><div style="font-weight:700">Оплата картой</div><div class="tiny muted">' + byn(price) + '</div></div></div>';
+}
+actions = payLine + '<button class="btn primary" id="drvDone"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Завершить</span></button>';
+} else if (status === 'completed' || status === 'done') {
+var payMethod = o.payment_method === 'cash' ? 'Наличными' : 'Картой';
+view.innerHTML = '<div class="taxi-map-wrap" style="background:#0A0A0A !important;z-index:40"><div class="center-pad" style="flex-direction:column;gap:24px;padding:40px 24px">' +
+'<div style="width:80px;height:80px;border-radius:50%;background:rgba(252,224,0,0.1);display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FCE000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+'<div style="text-align:center"><h2 style="font-size:24px;margin-bottom:8px">Оплачено ' + payMethod + '</h2><div class="big-num" style="color:#FCE000;font-size:36px">' + byn(price) + '</div><div class="tiny muted" style="margin-top:8px">Заказ завершён</div></div>' +
+'<div class="card" style="width:100%"><div class="summary-row"><div class="sr-label">Доход</div><div class="sr-value" style="color:#FCE000">+' + byn(price) + '</div></div></div>' +
+'<button class="btn primary" id="backToSearch" style="margin-top:12px">Продолжить работу</button>' +
+'</div></div>';
+$('#backToSearch').onclick = function() { activeDriverOrder = null; renderWorkTab(); };
+return;
+}
+
 view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="taxi-status-pill"><div class="line-dot"></div> ' + esc(STATUS_LABEL[status]||status) + '</div>' +
 '<div class="taxi-bottom-sheet">' +
@@ -1002,13 +1052,15 @@ view.innerHTML = '<div class="taxi-map-wrap"><div id="driverMapWidget"></div>' +
 '<div class="row" style="margin-bottom:16px">' +
 '<div class="grow"><div style="font-weight:700">' + esc(passengerName) + '</div>' + (passengerPhone ? '<div class="tiny muted">' + esc(passengerPhone) + '</div>' : '') + '</div>' +
 '</div>' + actions + '</div></div>';
+
 if (window.L && !driverMap) { driverMap = createDarkMap('driverMapWidget'); initGPS(driverMap); }
 setTimeout(async function() {
 if (driverMap) {
 driverMap.invalidateSize(true);
 await updateActiveRoute(o);
 }
-}, 250);
+}, 200);
+
 if ($('#drvArrived')) $('#drvArrived').onclick = async function(){ try { await sb.from('orders').update({ status:'arrived' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
 if ($('#drvStart')) $('#drvStart').onclick = async function(){ try { await sb.from('orders').update({ status:'in_transit' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
 if ($('#drvDone')) $('#drvDone').onclick = async function(){
@@ -1033,6 +1085,16 @@ renderWorkTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
 if ($('#cashOk')) $('#cashOk').onclick = async function(){ try { await sb.from('orders').update({ cash_paid_status:'confirmed' }).eq('id', o.id); playAcceptSound(); toast('Оплата подтверждена'); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
+if ($('#rcpOk')) $('#rcpOk').onclick = async function(){ try { await sb.from('orders').update({ receipt_status:'approved' }).eq('id', o.id); playAcceptSound(); toast('Чек подтверждён'); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
+if ($('#rcpNo')) $('#rcpNo').onclick = async function(){ try { await sb.from('orders').update({ receipt_status:'rejected' }).eq('id', o.id); playErrorSound(); toast('Чек отклонён'); renderWorkTab(); } catch(e){ toast('Ошибка'); } };
+if ($('#waitPaidBtn')) $('#waitPaidBtn').onclick = async function(){
+try {
+var curWait = Number(o.wait_amount || 0) + 0.40;
+await sb.from('orders').update({ wait_amount: curWait }).eq('id', o.id);
+toast('Платное ожидание включено');
+renderWorkTab();
+} catch(e){ toast('Ошибка'); }
+};
 }
 async function renderOrderTab() {
 try {
@@ -1135,7 +1197,7 @@ view.innerHTML = '<div class="card"><div class="row between"><div style="font-we
 '<div id="passengerMapWidget" style="height:40vh;width:100%;border-radius:18px;margin-bottom:12px;border:1px solid rgba(255,255,255,.15)"></div>' +
 paymentBlock;
 if (window.L && !passengerMap) { passengerMap = createDarkMap('passengerMapWidget'); }
-setTimeout(function(){ if(passengerMap) passengerMap.invalidateSize(true); }, 250);
+setTimeout(function(){ if(passengerMap) passengerMap.invalidateSize(true); }, 200);
 setTimeout(async function() {
 if (passengerMap) {
 var orderData = await ensureCoords(o);
@@ -1211,7 +1273,7 @@ view.innerHTML = '<div class="card"><div class="row">' + avatarHTML(me.avatar_ur
 ((me.role === 'driver' || me.role === 'owner') ? '<div class="card"><div class="row between" style="margin-bottom:12px"><div style="font-weight:700">Гараж</div><button class="btn secondary sm" id="addCarBtn">Добавить</button></div><div class="garage-grid">' +
 (cars.length ? cars.map(function(c){ var isActive = activeCar && activeCar.id === c.id; return '<button class="garage-slot ' + (isActive?'active':'') + '" data-car="' + c.id + '">' + (isActive ? '<div class="gs-active-badge">АКТИВ</div>' : '') + '<div class="gs-brand">' + esc((c.brand||'') + ' ' + (c.model||'')) + '</div><div class="gs-color">' + esc(c.color||'') + '</div><div class="gs-plate">' + esc(c.plate||'') + '</div></button>'; }).join('') : '') +
 '<button class="garage-slot empty" id="addCarSlot"><div class="gs-plus">+</div><div class="gs-label">Добавить авто</div></button></div></div>' : '') +
-'<div class="card"><button class="btn secondary" id="clearHistoryBtn" style="margin-bottom:12px">Очистить историю заказов</button><button class="btn danger" id="logoutBtn">Выйти из аккаунта</button></div>';
+'<div class="card"><button class="btn secondary" id="clearHistoryBtn" style="margin-bottom:12px;width:100%">Очистить историю заказов</button><button class="btn danger" id="logoutBtn" style="margin-top:8px;width:100%">Выйти из аккаунта</button></div>';
 $('#pfSave').onclick = async function(){
 try { await sb.from('profiles').update({ name: $('#pfName').value.trim(), phone: $('#pfPhone').value.trim(), driver_phone: $('#pfDriverPhone').value.trim() }).eq('id', me.id); await refreshProfile(); toast('Сохранено'); } catch(e){ toast('Ошибка: ' + e.message); }
 };
