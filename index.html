@@ -318,7 +318,7 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 </svg>
 <div class="brand-block">
 <h1>Secret Taxi</h1>
-<div class="sub">Такси · Доставка</div>
+<div class="sub">Такси и доставка</div>
 </div>
 <div id="lineDot" class="line-dot hidden"></div>
 <div id="roleBadge" class="role-badge hidden"></div>
@@ -342,8 +342,8 @@ if (s) s.style.display = 'none';
 /* ============================================================
 CONFIG
 ============================================================ */
-var SUPABASE_URL      = "https://bbhuthatymwazauuywtk.supabase.co";
-var SUPABASE_ANON_KEY = "sb_publishable_Jcjts0tT18zDcldGBMhIng_KZyFqLId";
+var SUPABASE_URL      = "https://rchjucmnkpkyzuwabhzz.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_SrMN7cZ5XtNgZicwFe8xuQ_l2oRcZNw";
 var OWNER_EMAIL     = 'toy1bag19@gmail.com';
 var OWNER_PASSWORD  = 'Mama16papa@#$';
 var OWNER_SETUP_KEY = 'secret_owner_bootstrap_v9';
@@ -594,7 +594,7 @@ var wrap = document.createElement('div');
 wrap.className = 'modal-back';
 wrap.innerHTML = '<div class="modal full" style="position:relative;display:flex;flex-direction:column;background:#0A0A0A;padding:0">' +
 '<div class="map-search-bar" style="position:relative;top:auto;left:auto;right:auto;margin:calc(8px + env(safe-area-inset-top)) 8px 8px">' +
-'<input id="mapSearchInput" placeholder="Город или деревня (Шклов, Могилёв, Орша...)" autocomplete="off">' +
+'<input id="mapSearchInput" placeholder="Город или деревня (Шклов, Могилёв, Говяды, Орша...)" autocomplete="off">' +
 '<button id="mapSearchBtn" type="button">Найти</button>' +
 '</div>' +
 '<div id="mapPicker" style="flex:1;min-height:0"></div>' +
@@ -1846,7 +1846,10 @@ paymentBlock = '<div class="card"><div style="font-weight:700;margin-bottom:8px"
 }
 if (status === 'arrived' && o.wait_amount > 0 && !o.wait_paid) {
 paymentBlock += '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата ожидания</div>' +
-'<button class="btn ok" id="waitPayBtn">Оплатить ' + byn(o.wait_amount) + '</button></div>';
+'<div class="btn-row" style="margin-top:8px">' +
+'<button class="btn ok" id="waitPayBtn" style="flex:1">Оплатить ' + byn(o.wait_amount) + '</button>' +
+'<button class="btn danger" id="waitDebtBtn" style="flex:1">В долг</button>' +
+'</div></div>';
 }
 view.innerHTML =
 '<div class="card">' +
@@ -1893,6 +1896,15 @@ try { await sb.from('orders').update({ cash_paid_status:'paid_pending' }).eq('id
 };
 if ($('#waitPayBtn')) $('#waitPayBtn').onclick = async function(){
 try { await sb.from('orders').update({ wait_paid:true }).eq('id', o.id); toast('Ожидание оплачено'); renderOrderTab(); } catch(e){ toast('Ошибка'); }
+};
+if ($('#waitDebtBtn')) $('#waitDebtBtn').onclick = async function(){
+try { 
+    var curDebt = Number(me.debt_amount || 0) + Number(o.wait_amount || 0);
+    await sb.from('profiles').update({ debt_amount: curDebt }).eq('id', me.id);
+    await sb.from('orders').update({ wait_paid: true, debt_added: true }).eq('id', o.id); 
+    toast('Добавлено в долг'); 
+    renderOrderTab(); 
+} catch(e){ toast('Ошибка'); }
 };
 }
 async function loadCardRequisites() {
