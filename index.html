@@ -12,19 +12,22 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Secret Taxi</title>
 <link rel="manifest" href='data:application/manifest+json,{"name":"Secret Taxi","short_name":"Secret Taxi","start_url":"./","display":"standalone","orientation":"portrait","background_color":"%230A0A0A","theme_color":"%230A0A0A","icons":[{"src":"data:image/svg%2Bxml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%230A0A0A%22/><path d=%22M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z%22 fill=%22%23fff%22/></svg>","sizes":"512x512","type":"image/svg+xml"}]}'>
+<script>
+if ('caches' in window) { caches.keys().then(names => { names.forEach(name => caches.delete(name)); }); }
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{margin:0;padding:0;background:#0A0A0A;height:auto !important;min-height:100vh;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;scroll-behavior:smooth;overscroll-behavior-y:contain}
-body{margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Helvetica,Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;overscroll-behavior-y:contain;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+html{margin:0;padding:0;background:#0A0A0A;height:auto !important;min-height:100dvh;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;scroll-behavior:smooth;overscroll-behavior-y:contain}
+body{margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Helvetica,Arial,sans-serif;min-height:100dvh;-webkit-font-smoothing:antialiased;width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;overscroll-behavior-y:contain;padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !important}
 .hidden{display:none !important}
 .muted{color:rgba(255,255,255,.55)}
 .tiny{font-size:12px}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
 #app-shell{width:100%;padding:0 12px;max-width:100%;overflow:visible}
-main,#view{overflow:visible;padding-bottom:120px}
+main,#view{overflow:visible;padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !important}
 @media (min-width:700px){#app-shell{padding:0 20px}}
 @media (min-width:1400px){#app-shell{max-width:1400px;margin:0 auto}}
 main{padding:0;width:100%}
@@ -72,7 +75,7 @@ textarea.input{resize:vertical;min-height:76px}
 .seg{display:flex;gap:6px;background:#0E0E0E;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:5px}
 .seg button{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.5);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s}
 .seg button.on{background:#7C3AED;color:#fff}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:1003;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.12);min-height:76px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:1003;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.12);min-height:74px}
 #nav button{flex:1;min-width:0;max-width:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:none;border:0;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:600;font-family:inherit;padding:6px 2px;border-radius:12px;cursor:pointer;transition:.2s}
 #nav button .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 #nav button .ic svg{width:100%;height:100%;display:block}
@@ -192,7 +195,6 @@ textarea.input{resize:vertical;min-height:76px}
 .gps-btn:active{transform:scale(.94);background:rgba(255,255,255,.08)}
 .gps-btn svg{width:22px;height:22px}
 
-/* MAP & TAXI SPECIFIC STYLES */
 #driverMapWidget, #passengerMapWidget, #ownerMapWidget {
     width: 100%; height: 100%; min-height: 360px; background: #0A0A0A;
 }
@@ -213,25 +215,25 @@ textarea.input{resize:vertical;min-height:76px}
     position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; display: block !important; width: 100%; height: 100%;
 }
 .taxi-status-pill {
-    position: fixed; top: calc(env(safe-area-inset-top, 12px) + 14px); left: 50%; transform: translateX(-50%);
+    position: fixed; top: calc(env(safe-area-inset-top, 12px) + 12px); left: 50%; transform: translateX(-50%);
     z-index: 50; background: rgba(22,22,24,.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.15);
     padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff;
     display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.5);
 }
 .trip-stats-capsule {
-    position: fixed; top: calc(env(safe-area-inset-top, 12px) + 60px); left: 50%; transform: translateX(-50%);
+    position: fixed; top: calc(env(safe-area-inset-top, 12px) + 58px); left: 50%; transform: translateX(-50%);
     z-index: 50; background: rgba(22,22,24,.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.15);
     padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff;
     display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.5);
 }
 .taxi-bottom-sheet {
-    position: fixed; bottom: 76px; left: 0; right: 0; z-index: 30;
+    position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; left: 0; right: 0; z-index: 30;
     background: #161618; border-top: 1px solid rgba(255,255,255,0.08); border-radius: 24px 24px 0 0;
     padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 32px rgba(0,0,0,0.75);
-    max-height: 60vh; overflow-y: auto; pointer-events: auto;
+    max-height: calc(100dvh - 150px); overflow-y: auto; pointer-events: auto;
 }
 .taxi-order-overlay {
-    position: fixed; bottom: 76px; left: 12px; right: 12px; z-index: 32;
+    position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; z-index: 32;
     background: #161618; border: 1px solid rgba(255,255,255,0.08); border-radius: 24px 24px 0 0;
     padding: 20px 16px; box-shadow: 0 -8px 32px rgba(0,0,0,0.75); animation: up .3s ease; pointer-events: auto;
 }
@@ -266,7 +268,6 @@ textarea.input{resize:vertical;min-height:76px}
 }
 .home-btn:active { transform: scale(0.95); }
 
-/* SLIDER STYLES */
 .slider-container { position: relative; width: 100%; height: 56px; background: #262629; border-radius: 28px; overflow: hidden; touch-action: none; margin-top: 12px; }
 .slider-fill { position: absolute; top: 0; left: 0; height: 100%; width: 100%; background: #7C3AED; transform-origin: right; transition: transform 15s linear; }
 .slider-handle { position: absolute; top: 4px; left: 4px; width: 48px; height: 48px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: grab; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
@@ -294,7 +295,7 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 .fullscreen-overlay .fo-icon{width:56px;height:56px}
 .fullscreen-overlay .fo-title{font-size:26px}
 .fullscreen-overlay .fo-btn{padding:14px 28px;font-size:16px}
-.taxi-bottom-sheet{bottom:52px;max-height:45vh}
+.taxi-bottom-sheet{bottom:52px !important;max-height:45vh}
 .taxi-order-overlay{bottom:52px}
 }
 @media (min-width:640px) and (min-height:520px){
@@ -355,10 +356,6 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 
 <script>
 'use strict';
-// Anti-cache and ServiceWorker clearing
-if ('caches' in window) {
-    caches.keys().then(names => { names.forEach(name => caches.delete(name)); });
-}
 (function failsafeSplash() {
 setTimeout(function() {
 try { var s = document.getElementById('splashScreen'); if (s) s.style.display = 'none'; } catch(e){}
@@ -424,7 +421,6 @@ var shiftTimerInterval = null;
 var tripStartTime = null;
 var tripTimerInterval = null;
 var tripStartPos = null;
-var lastReroutePos = null;
 var waitTimerInterval = null;
 
 var TARIFF_META = { economy: { name: 'Эконом', desc: 'Быстрая и недорогая поездка' }, comfort: { name: 'Комфорт', desc: 'Просторный автомобиль, мягкий ход' }, business: { name: 'Бизнес', desc: 'Премиум-класс, максимальный комфорт' }, delivery: { name: 'Доставка', desc: 'Курьерская доставка посылок' } };
