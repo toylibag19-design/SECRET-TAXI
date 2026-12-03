@@ -23,12 +23,12 @@ body{margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:-apple-system,
 .muted{color:rgba(255,255,255,.55)}
 .tiny{font-size:12px}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
-#app-shell{width:100%;padding:0 12px;max-width:100%;overflow:visible;position:relative;z-index:10}
+#app-shell{width:100%;padding:0 12px;max-width:100%;overflow:visible}
 main,#view{overflow:visible;padding-bottom:120px}
 @media (min-width:700px){#app-shell{padding:0 20px}}
 @media (min-width:1400px){#app-shell{max-width:1400px;margin:0 auto}}
 main{padding:0;width:100%}
-header{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 0 12px;position:sticky;top:0;z-index:40;background:linear-gradient(#0A0A0A 70%,rgba(10,10,10,0));pointer-events:auto}
+header{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 0 12px;position:sticky;top:0;z-index:40;background:linear-gradient(#0A0A0A 70%,rgba(10,10,10,0))}
 header h1{font-size:20px}
 header .sub{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.08em;text-transform:uppercase}
 header .brand-block{flex:1;min-width:0}
@@ -40,7 +40,7 @@ header .brand-block{flex:1;min-width:0}
 .ghost{width:36px;height:36px;display:block;filter:drop-shadow(0 0 10px rgba(255,255,255,.25));animation:float 3s ease-in-out infinite;flex:0 0 auto}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #bannerBar{margin:0 0 4px}
-.card{background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px;margin-bottom:12px;pointer-events:auto}
+.card{background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:12px}
 .row.between{justify-content:space-between}
 .col{display:flex;flex-direction:column;gap:10px}
@@ -50,10 +50,12 @@ header .brand-block{flex:1;min-width:0}
 .input:focus{border-color:rgba(255,255,255,.7);background:#141414}
 .input::placeholder{color:rgba(255,255,255,.3)}
 textarea.input{resize:vertical;min-height:76px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:14px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .14s ease,background .2s ease,border-color .2s ease,opacity .2s;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:14px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .14s ease,background .2s ease,border-color .2s ease,opacity .2s}
 .btn:active{transform:scale(.975);background:rgba(255,255,255,.07)}
 .btn.primary{background:#FCE000;color:#0A0A0A;border-color:#FCE000}
 .btn.primary:active{background:#e6cc00}
+.btn.purple{background:#7C3AED;color:#fff;border-color:#7C3AED}
+.btn.purple:active{background:#6d28d9}
 .btn.danger{border-color:rgba(255,90,90,.45);color:#ff8080}
 .btn.danger:active{background:rgba(255,90,90,.1)}
 .btn.ok{border-color:rgba(90,255,160,.45);color:#6dffb0;background:rgba(90,255,160,.08)}
@@ -69,7 +71,7 @@ textarea.input{resize:vertical;min-height:76px}
 .seg{display:flex;gap:6px;background:#0E0E0E;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:5px}
 .seg button{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.5);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s}
 .seg button.on{background:#7C3AED;color:#fff}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.12);min-height:64px;pointer-events:auto}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.12);min-height:64px}
 #nav button{flex:1;min-width:0;max-width:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:none;border:0;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:600;font-family:inherit;padding:6px 2px;border-radius:12px;cursor:pointer;transition:.2s}
 #nav button .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 #nav button .ic svg{width:100%;height:100%;display:block}
@@ -87,14 +89,14 @@ textarea.input{resize:vertical;min-height:76px}
 .badge.warn{border-color:rgba(255,190,80,.5);color:#ffc85c}
 .badge.err{border-color:rgba(255,90,90,.5);color:#ff8080}
 .badge.ok{border-color:rgba(90,255,160,.45);color:#6dffb0;background:rgba(90,255,160,.1)}
-.list-card{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.2s;pointer-events:auto}
+.list-card{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.2s}
 .list-card:active{background:rgba(255,255,255,.05)}
 .avatar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:16px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0A;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:1400;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0A;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:1400;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.gold{background:#FFD700;color:#0A0A0A}
-.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fade .2s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;pointer-events:auto}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fade .2s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal{width:100%;max-width:520px;margin:auto;animation:up .25s ease;max-height:90vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
 .modal.full{max-width:100%;height:100%;max-height:100vh;border-radius:0;padding:0;display:flex;flex-direction:column}
@@ -108,13 +110,13 @@ textarea.input{resize:vertical;min-height:76px}
 .kv .k{font-size:13px;color:rgba(255,255,255,.55)}
 .kv .v{font-size:14px;font-weight:600;text-align:right;margin-left:12px}
 .divider{height:1px;background:rgba(255,255,255,.1);margin:14px 0}
-.auth-wrap{max-width:440px;margin:0 auto;padding:20px 16px 40px;pointer-events:auto}
+.auth-wrap{max-width:440px;margin:0 auto;padding:20px 16px 40px}
 .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin:30px 0 26px}
 .brand h1{font-size:26px}
 .err{color:#ff8080;font-size:13px;margin-top:12px;text-align:center}
 .panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
 @media (min-width:700px){.panel-grid{grid-template-columns:repeat(4,1fr)}}
-.panel-square{aspect-ratio:1/1;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:pointer;transition:.2s;text-align:center;font-family:inherit;color:#fff;pointer-events:auto}
+.panel-square{aspect-ratio:1/1;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:pointer;transition:.2s;text-align:center;font-family:inherit;color:#fff}
 .panel-square:active{transform:scale(.97);background:rgba(255,255,255,.05)}
 .panel-square .ps-icon{width:48px;height:48px;color:#fff;display:flex;align-items:center;justify-content:center}
 .panel-square .ps-icon svg{width:100%;height:100%;display:block}
@@ -122,12 +124,12 @@ textarea.input{resize:vertical;min-height:76px}
 .sub-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .sub-panel-title{font-size:18px;font-weight:700;flex:1;min-width:0}
 .order-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.order-tile{background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:6px;font-family:inherit;color:#fff;text-align:left;min-height:120px;pointer-events:auto}
+.order-tile{background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:6px;font-family:inherit;color:#fff;text-align:left;min-height:120px}
 .order-tile:active{transform:scale(.97);background:rgba(255,255,255,.05)}
 .order-tile .ot-price{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .order-tile .ot-route{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.35;word-break:break-word}
 .order-tile .ot-meta{font-size:10.5px;color:rgba(255,255,255,.45);margin-top:auto}
-.tariff-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.25);background:#121212;border-radius:14px;margin-bottom:8px;width:100%;color:#fff;font-family:inherit;cursor:pointer;transition:.2s;text-align:left;pointer-events:auto}
+.tariff-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.25);background:#121212;border-radius:14px;margin-bottom:8px;width:100%;color:#fff;font-family:inherit;cursor:pointer;transition:.2s;text-align:left}
 .tariff-card.selected{background:#fff;color:#0A0A0A;border-color:#fff}
 .tariff-card .tc-left{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 .tariff-card .tc-name{font-size:15px;font-weight:700}
@@ -135,34 +137,34 @@ textarea.input{resize:vertical;min-height:76px}
 .tariff-card .tc-price{font-size:20px;font-weight:800;letter-spacing:-.02em;flex:0 0 auto;white-space:nowrap;color:#FFD700}
 .tariff-card.selected .tc-price{color:#0A0A0A}
 .ac-wrap{position:relative}
-.ac-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:80;background:#161616;border:1px solid rgba(255,255,255,.25);border-radius:12px;max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-shadow:0 12px 28px rgba(0,0,0,.55);pointer-events:auto}
+.ac-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:80;background:#161616;border:1px solid rgba(255,255,255,.25);border-radius:12px;max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-shadow:0 12px 28px rgba(0,0,0,.55)}
 .ac-item{padding:12px 14px;font-size:13.5px;line-height:1.35;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06)}
 .ac-item:last-child{border-bottom:0}
 .ac-item:active,.ac-item:hover{background:rgba(255,255,255,.07)}
 .ac-empty{padding:12px 14px;font-size:12px;color:rgba(255,255,255,.45)}
 .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;pointer-events:auto}
+.chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
 .chip:active{background:rgba(255,255,255,.1)}
 .receipt-preview{width:100%;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.2);margin-top:10px;background:#000}
 .pay-card{border:1px solid #FFD700;border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(255,215,0,.10),rgba(255,215,0,.02))}
 .pay-card .pc-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:800;letter-spacing:.04em;color:#FFD700;word-break:break-all}
 .pay-card .pc-bank{font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
-.file-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.04);color:#fff;font-size:14px;font-weight:600;cursor:pointer;position:relative;overflow:hidden;margin-top:10px;pointer-events:auto}
+.file-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.04);color:#fff;font-size:14px;font-weight:600;cursor:pointer;position:relative;overflow:hidden;margin-top:10px}
 .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.total-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;margin-bottom:110px;padding:14px 16px;background:rgba(15,15,15,.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:16px;pointer-events:auto}
+.total-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;margin-bottom:110px;padding:14px 16px;background:rgba(15,15,15,.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:16px}
 .total-bar .tb-sum{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .total-bar .tb-label{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:2px}
 .total-bar .tb-btn{width:auto;padding:12px 22px}
 .period-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;margin-bottom:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .period-tabs::-webkit-scrollbar{display:none}
-.period-tabs button{flex-shrink:0;padding:8px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.55);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s;font-family:inherit;pointer-events:auto}
+.period-tabs button{flex-shrink:0;padding:8px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.55);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s;font-family:inherit}
 .period-tabs button.active{background:#fff;color:#0A0A0A;border-color:#fff}
 .summary-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
 .summary-row:last-child{border-bottom:0;padding-bottom:0}
 .summary-row .sr-label{color:rgba(255,255,255,.6)}
 .summary-row .sr-value{font-weight:700;font-size:16px}
 .garage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.garage-slot{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;padding:12px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:inherit;color:#fff;text-align:left;transition:.2s;pointer-events:auto}
+.garage-slot{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;padding:12px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:inherit;color:#fff;text-align:left;transition:.2s}
 .garage-slot.empty{border-style:dashed;align-items:center;justify-content:center;color:rgba(255,255,255,.45);gap:8px}
 .garage-slot.empty .gs-plus{font-size:32px;font-weight:300;line-height:1}
 .garage-slot.empty .gs-label{font-size:11px;font-weight:600;text-align:center}
@@ -196,7 +198,7 @@ textarea.input{resize:vertical;min-height:76px}
 .debt-banner .db-text{flex:1;min-width:0}
 .debt-banner .db-title{font-size:13px;font-weight:700;color:#ff8080}
 .debt-banner .db-sub{font-size:11.5px;opacity:.8;margin-top:2px;color:rgba(255,255,255,.7)}
-.fullscreen-overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;animation:fade .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;pointer-events:auto}
+.fullscreen-overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;animation:fade .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .fullscreen-overlay .fo-icon{width:80px;height:80px;line-height:1;animation:bounce-emoji .8s ease-in-out infinite alternate;color:#FFD700;display:flex;align-items:center;justify-content:center}
 .fullscreen-overlay .fo-icon svg{width:100%;height:100%;display:block}
 @keyframes bounce-emoji{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.05)}}
@@ -204,7 +206,7 @@ textarea.input{resize:vertical;min-height:76px}
 @keyframes glow{from{text-shadow:0 0 15px rgba(255,215,0,.4)}to{text-shadow:0 0 35px rgba(255,215,0,.9)}}
 .fullscreen-overlay .fo-sub{font-size:16px;color:rgba(255,255,255,.9);max-width:340px;line-height:1.4}
 .fullscreen-overlay .fo-phone{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.4);color:#6dffb0;font-size:16px;font-weight:700;text-decoration:none;margin-top:6px}
-.fullscreen-overlay .fo-btn{padding:18px 36px;border-radius:16px;color:#0A0A0A;border:0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;pointer-events:auto}
+.fullscreen-overlay .fo-btn{padding:18px 36px;border-radius:16px;color:#0A0A0A;border:0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit}
 .fullscreen-overlay .fo-btn:active{transform:scale(.96)}
 .arrival-popup{background:rgba(0,0,0,.96);border:4px solid #FFD700;box-sizing:border-box}
 .arrival-popup .fo-title{color:#FFD700}
@@ -220,35 +222,42 @@ textarea.input{resize:vertical;min-height:76px}
 .review-popup .fo-title{color:#FFD700;font-size:26px}
 .review-popup textarea{width:100%;max-width:340px;padding:12px 14px;border-radius:12px;background:#1a1a1a;border:1px solid rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:14px;min-height:80px;resize:none;outline:none}
 .review-popup .fo-btn{background:#FFD700;color:#0A0A0A;padding:16px 40px;border-radius:16px;border:0;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(255,215,0,.4)}
-.gps-btn{width:46px;height:46px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;cursor:pointer;color:#fff;padding:0;pointer-events:auto}
+.gps-btn{width:46px;height:46px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;cursor:pointer;color:#fff;padding:0}
 .gps-btn:active{transform:scale(.94);background:rgba(255,255,255,.08)}
 .gps-btn svg{width:22px;height:22px}
-
-/* ЖЕСТКАЯ ФИКСАЦИЯ КАРТЫ */
-#global-driver-map {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    z-index: 1 !important;
-    display: block !important;
-    background: #0A0A0A !important;
-    pointer-events: auto !important;
-}
-.leaflet-container{background:#0A0A0A !important;font-family:inherit}
-.leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(94%) contrast(98%) !important; }
+#mapPicker, #driverMapWidget{flex:1;min-height:0;background:#0A0A0A}
+.leaflet-container{background:#120E1D !important;font-family:inherit}
+.leaflet-tile-pane { filter: invert(100%) hue-rotate(225deg) brightness(86%) contrast(108%) saturate(175%) !important; }
 .leaflet-control-attribution, .leaflet-bottom.leaflet-right { display: none !important; }
-
-.map-search-bar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:1000;display:flex;gap:6px;background:rgba(18,18,18,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:auto}
+.map-search-bar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:1000;display:flex;gap:6px;background:rgba(18,18,18,.96);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .map-search-bar input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#0E0E0E;border:1px solid rgba(255,255,255,.2);color:#fff;font-family:inherit;font-size:14px;outline:none}
 .map-search-bar button{padding:10px 14px;border-radius:10px;background:#fff;color:#0A0A0A;border:0;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;white-space:nowrap}
-.map-confirm-bar{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:1000;display:flex;gap:8px;pointer-events:auto}
+.map-confirm-bar{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:1000;display:flex;gap:8px}
 .map-confirm-bar button{flex:1;padding:14px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .map-confirm-bar .mc-cancel{background:rgba(18,18,18,.96);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .map-confirm-bar .mc-ok{background:#5fff95;color:#0A0A0A}
+.store-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.store-card{aspect-ratio:1/1;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s;font-family:inherit;color:#fff;text-align:left}
+.store-card:active{transform:scale(.97);background:rgba(255,255,255,.05)}
+.store-card .sc-icon{width:42px;height:42px;color:#FFD700}
+.store-card .sc-icon svg{width:100%;height:100%}
+.store-card .sc-name{font-size:14px;font-weight:700;margin-top:8px}
+.store-card .sc-count{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
+.cart-list{margin-top:10px}
+.cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.cart-item:last-child{border-bottom:0}
+.cart-item .ci-name{flex:1;min-width:0}
+.cart-item .ci-price{font-weight:700;color:#FFD700;flex:0 0 auto}
+.cart-item .ci-rm{width:26px;height:26px;border-radius:8px;background:rgba(255,90,90,.15);border:1px solid rgba(255,90,90,.4);color:#ff8080;cursor:pointer;padding:0;font-size:14px;font-family:inherit}
+.prod-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.prod-row:last-child{border-bottom:0}
+.prod-row .pr-name{flex:1;min-width:0;font-size:14px}
+.prod-row .pr-price{font-weight:700;color:#FFD700;font-size:14px}
+.prod-row .pr-add{width:36px;height:36px;border-radius:10px;background:#fff;color:#0A0A0A;border:0;font-size:22px;cursor:pointer;font-family:inherit;font-weight:700;padding:0}
+.opt-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.opt-toggle-row:last-child{border-bottom:0}
+.opt-toggle-row .otr-label{font-size:14px;font-weight:500;flex:1;min-width:0}
+.opt-toggle-row .otr-price{font-size:12px;color:rgba(255,255,255,.5);margin-left:6px}
 
 /* КНОПКА ДОМОЙ */
 .home-btn {
@@ -267,9 +276,49 @@ textarea.input{resize:vertical;min-height:76px}
     justify-content: center;
     box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
     cursor: pointer;
-    pointer-events: auto !important;
 }
 .home-btn:active { transform: scale(0.95); }
+
+/* НИЖНИЕ ПАНЕЛИ */
+.taxi-bottom-sheet, .taxi-order-overlay {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 40 !important;
+}
+
+/* 15-СЕКУНДНЫЙ ПОЛЗУНОК */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 56px;
+    background: #262629;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+.slider-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: #7C3AED;
+    transform-origin: right;
+    transition: transform 15s linear;
+}
+.slider-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    z-index: 2;
+}
 
 @media (orientation:landscape) and (max-height:540px){
 header{padding:calc(6px + env(safe-area-inset-top)) 0 4px;gap:8px}
@@ -288,8 +337,8 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 .panel-square{aspect-ratio:auto;min-height:70px;padding:7px;gap:4px;border-radius:10px}
 .panel-square .ps-icon{width:24px;height:24px}
 .panel-square .ps-label{font-size:10px;line-height:1.15}
-.order-grid{grid-template-columns:repeat(3,1fr);gap:7px}
-.order-tile{min-height:76px;padding:8px;border-radius:10px;gap:3px}
+.order-grid,.store-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+.order-tile,.store-card{min-height:76px;padding:8px;border-radius:10px;gap:3px}
 .btn{padding:9px 12px;font-size:12.5px;border-radius:10px}
 #nav{min-height:52px;padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
 #nav button.center{width:46px;height:46px;min-width:46px;max-width:46px;transform:translateY(-8px)}
@@ -297,6 +346,7 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 .fullscreen-overlay .fo-title{font-size:26px}
 .fullscreen-overlay .fo-btn{padding:14px 28px;font-size:16px}
 .home-btn { bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important; }
+.taxi-bottom-sheet, .taxi-order-overlay { bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 @media (min-width:640px) and (min-height:520px){
 .panel-grid{grid-template-columns:repeat(4,1fr);gap:14px}
@@ -306,13 +356,11 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 @media (min-width:1000px){
 .panel-grid{grid-template-columns:repeat(4,1fr)}
 .order-grid{grid-template-columns:repeat(4,1fr)}
+.store-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 <body>
-<!-- ГЛОБАЛЬНАЯ КАРТА (НИКОГДА НЕ УДАЛЯЕТСЯ) -->
-<div id="global-driver-map"></div>
-
 <div id="splashScreen" style="position:fixed;inset:0;background:#0A0A0A;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
 <svg class="ghost" style="width:96px;height:96px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z"/>
@@ -322,7 +370,6 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 </svg>
 <div class="muted tiny">Secret Taxi</div>
 </div>
-
 <div id="app-shell">
 <div id="bannerBar" class="hidden"></div>
 <header>
@@ -349,6 +396,7 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 
 <script>
 'use strict';
+window.watchId = null;
 let touchStartY = 0;
 let touchEndY = 0;
 
@@ -357,7 +405,9 @@ document.addEventListener('touchstart', e => { touchStartY = e.changedTouches[0]
 document.addEventListener('touchend', e => {
     touchEndY = e.changedTouches[0].screenY;
     if (touchEndY - touchStartY > 150 && window.scrollY === 0) {
-        caches.keys().then(names => { names.forEach(name => caches.delete(name)); });
+        if ('caches' in window) {
+            caches.keys().then(names => { names.forEach(name => caches.delete(name)); });
+        }
         window.location.reload(true);
     }
 }, {passive: true});
@@ -370,7 +420,6 @@ if (s) s.style.display = 'none';
 } catch(e) { console.error('[failsafe splash]', e); }
 }, 2000);
 })();
-
 var SUPABASE_URL      = "https://bbhuthatymwazauuywtk.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_Jcjts0tT18zDcldGBMhIng_KZyFqLId";
 var OWNER_EMAIL     = 'toy1bag19@gmail.com';
@@ -384,23 +433,16 @@ var roleBadge = document.getElementById('roleBadge');
 var lineDot   = document.getElementById('lineDot');
 var splashScreen = document.getElementById('splashScreen');
 var homeBtn = document.getElementById('homeBtn');
-
 function hideSplash() {
 try { if (splashScreen) splashScreen.style.display = 'none'; } catch(e){}
 }
-
 try {
 if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
 sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-auth: { 
-persistSession: true, 
-autoRefreshToken: true, 
-storage: window.localStorage 
-}
+auth: { persistSession: true, autoRefreshToken: true, storage: window.localStorage, detectSessionInUrl: false }
 });
 }
 } catch(e) { console.error('[supabase init]', e); }
-
 var session = null;
 var me = null;
 var currentTab = 'panel';
@@ -415,6 +457,7 @@ var TARIFF_PRICES = { economy: 6, economy_km: 2.1, comfort: 9, comfort_km: 2.5, 
 var OPTION_PRICES = { child: 2, luggage: 1.5, pet: 1.5, help: 2 };
 var currentFuelType = 'АИ-95';
 var realtimeChannel = null;
+var NOTIFY_SOUNDS = {};
 var WAIT_PRICE_PER_MIN = 0.40;
 var passengerPollInterval = null;
 var driverPollInterval = null;
@@ -429,10 +472,8 @@ var activeDriverOrder = null;
 var knownOrderIds = new Set();
 var declinedOrderIds = new Set();
 var newOrderRingtoneInterval = null;
-var globalMap = null;
+var driverMap = null;
 var driverMarker = null;
-var watchId = null;
-
 var TARIFF_META = {
 economy:  { name: 'Эконом',   desc: 'Быстрая и недорогая поездка' },
 comfort:  { name: 'Комфорт',  desc: 'Просторный автомобиль, мягкий ход' },
@@ -452,7 +493,7 @@ in_progress:'Поездка началась', done:'Завершён', complete
 };
 var ROLE_LABEL = { passenger:'Пассажир', driver:'Водитель', owner:'Владелец' };
 var PAYMENT_LABEL = { card:'На карту', cash:'Наличные' };
-
+var FUEL_TYPES = ['АИ-92','АИ-95','АИ-98','АИ-100','ДТ (Дизель)','Газ (ПБА / Метан)'];
 var SVG = {
 panel:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
 stats:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="6" y="13" width="3" height="6" rx="1"/><rect x="11" y="9" width="3" height="10" rx="1"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg>',
@@ -462,7 +503,8 @@ profile:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 order:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
 phone:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>',
 car:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
-star:     '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>',
+star1:    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>',
+star3:    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/><path d="M4 2l1.5 3 3.5.5-2.5 2.5.5 3.5L4 9.5 1.5 11l.5-3.5L1 5l3.5-.5L4 2z" transform="scale(0.5) translate(4,4)"/><path d="M4 2l1.5 3 3.5.5-2.5 2.5.5 3.5L4 9.5 1.5 11l.5-3.5L1 5l3.5-.5L4 2z" transform="scale(0.5) translate(28,4)"/></svg>',
 crown:    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2 4l3 12h14l3-12-6 4-4-8-4 8-6-4zm3 16h14v2H5v-2z"/></svg>',
 camera:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
 check:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
@@ -484,7 +526,6 @@ tariffs:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 card:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
 notify:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>'
 };
-
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -586,7 +627,7 @@ wrap.innerHTML = '<div class="modal full" style="position:relative;display:flex;
 '</div>';
 document.body.appendChild(wrap);
 var map = L.map(wrap.querySelector('#mapPicker'), { zoomControl: true }).setView([53.9, 30.33], 8);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attributionControl: false }).addTo(map);
 var marker = null;
 if (target === 'from' && newOrder.from_lat != null) {
 map.setView([newOrder.from_lat, newOrder.from_lng], 14);
@@ -732,7 +773,6 @@ arrivalSoundTimerLocal = setInterval(playOnMyWaySound, 2500);
 }
 function stopArrivalSound() { if (arrivalSoundTimerLocal) { clearInterval(arrivalSoundTimerLocal); arrivalSoundTimerLocal = null; } }
 document.addEventListener('click', function(){ stopArrivalSound(); }, true);
-
 async function ensureOwnerAccount() {
 try {
 var before = await sb.auth.getSession();
@@ -761,7 +801,6 @@ await sb.auth.signOut();
 localStorage.setItem(OWNER_SETUP_KEY, 'ok');
 } catch(e){ console.warn('[ensureOwner]', e); }
 }
-
 async function boot() {
 hideSplash();
 if (!sb) {
@@ -781,7 +820,6 @@ console.error('[boot profile]', e);
 renderAuth('login');
 }
 }
-
 async function loadProfile() {
 var u = session.user;
 var isOwnerEmail = (u.email || '').toLowerCase() === OWNER_EMAIL.toLowerCase();
@@ -807,8 +845,10 @@ if (me.active_car && typeof me.active_car === 'string') {
 for (var i = 0; i < me.cars.length; i++) { if (me.cars[i].id === me.active_car) { me.active_car = me.cars[i]; break; } }
 }
 if (typeof me.debt_amount !== 'number') me.debt_amount = Number(me.debt_amount || 0);
+if (me.declined_order_ids && Array.isArray(me.declined_order_ids)) {
+me.declined_order_ids.forEach(id => declinedOrderIds.add(id));
 }
-
+}
 async function refreshProfile() {
 try {
 var r = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
@@ -816,11 +856,14 @@ if (r.data) {
 me = r.data;
 if (!Array.isArray(me.cars)) me.cars = [];
 if (typeof me.debt_amount !== 'number') me.debt_amount = Number(me.debt_amount || 0);
+if (me.declined_order_ids && Array.isArray(me.declined_order_ids)) {
+declinedOrderIds.clear();
+me.declined_order_ids.forEach(id => declinedOrderIds.add(id));
+}
 }
 } catch(e){ console.warn(e); }
 return me;
 }
-
 async function enterApplication() {
 if (!me) { renderAuth('login'); return; }
 updateHeaderRole();
@@ -833,7 +876,6 @@ try { subscribeAll(); } catch(e){ console.warn('[sub]', e); }
 try { startPolling(); } catch(e){ console.warn('[poll]', e); }
 hideSplash();
 }
-
 function renderAuth(mode) {
 mode = mode || 'login';
 nav.classList.add('hidden');
@@ -919,7 +961,6 @@ submitBtn.disabled = false; submitBtn.textContent = orig;
 }
 });
 }
-
 function navItems() {
 if (me.role === 'passenger') return [
 { id:'order', ic:'order', label:'Заказ' },
@@ -934,7 +975,6 @@ return [
 { id:'profile', ic:'profile', label:'Профиль' }
 ];
 }
-
 function renderShell() {
 nav.innerHTML = navItems().map(function(it){
 var isActive = currentTab === it.id;
@@ -949,7 +989,6 @@ if (tab === 'work') b.onclick = handleCenterClick;
 else b.onclick = function(){ switchTab(tab); };
 });
 }
-
 async function handleCenterClick() {
 if (currentTab !== 'work') {
 if (!me.is_online && me.role !== 'passenger') {
@@ -961,7 +1000,7 @@ try { await sb.from('profiles').update({ is_online:true }).eq('id', me.id); } ca
 me.is_online = true; updateLineDot();
 beepShort();
 await preloadKnownOrders();
-toast('Вы на линии');
+toast('Вы вышли на линию — поиск заказов активен');
 }
 switchTab('work');
 } else {
@@ -973,27 +1012,24 @@ if (!newVal) {
 stopArrivalSound();
 stopNewOrderRingtone();
 knownOrderIds = new Set();
-if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+if (window.watchId !== null) { navigator.geolocation.clearWatch(window.watchId); window.watchId = null; }
 }
 renderWorkTab();
 }
 renderShell();
 }
-
 async function preloadKnownOrders() {
 try {
 var res = await sb.from('orders').select('id').in('status', ['pending','new','searching']);
 (res.data || []).forEach(function(o){ knownOrderIds.add(o.id); });
 } catch(e){ console.warn('[preloadKnownOrders]', e); }
 }
-
 async function switchTab(tab) {
 if (tab !== 'panel') ownerSubPanel = null;
 currentTab = tab;
 stopArrivalSound();
 renderShell();
 
-// Show home button only for driver/owner in work tab
 if (currentTab === 'work' && (me.role === 'driver' || me.role === 'owner')) {
 homeBtn.classList.remove('hidden');
 } else {
@@ -1014,7 +1050,6 @@ view.innerHTML = '<div class="card"><div class="err">Ошибка: ' + esc(e.mes
 }
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 async function renderPanelTab() {
 if (me.role === 'owner') {
 if (ownerSubPanel) return renderOwnerSubPanel(ownerSubPanel);
@@ -1022,7 +1057,6 @@ return renderOwnerHome();
 }
 return renderDriverPanel();
 }
-
 async function renderOwnerHome() {
 view.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
 var requestsCount = 0, driversCount = 0;
@@ -1045,11 +1079,9 @@ view.innerHTML =
 '</div>';
 $$('.panel-square[data-sub]').forEach(function(b){ b.onclick = function(){ ownerSubPanel = b.dataset.sub; renderOwnerSubPanel(ownerSubPanel); }; });
 }
-
 async function renderOwnerSubPanel(panel) {
 ownerSubPanel = panel;
 var head = function(title){ return '<div class="sub-panel-head"><button class="btn sm" id="backPanel">Назад</button><div class="sub-panel-title">' + esc(title) + '</div></div>'; };
-
 if (panel === 'tariffs') {
 view.innerHTML = head('Тарифы и маршруты') +
 '<div class="card">' +
@@ -1169,11 +1201,9 @@ view.innerHTML = head('Финансы и касса') + '<div class="card muted"
 } else if (panel === 'settings') {
 view.innerHTML = head('Настройки сервиса') + '<div class="card muted">Глобальные настройки сервиса.</div>';
 }
-
 var back = $('#backPanel');
 if (back) back.onclick = function(){ ownerSubPanel = null; renderPanelTab(); };
 }
-
 async function loadFixedRoutes() {
 var res = await sb.from('fixed_routes').select('*').order('created_at', {ascending:false});
 var list = $('#frList');
@@ -1191,7 +1221,6 @@ loadFixedRoutes();
 };
 });
 }
-
 async function renderDriverPanel() {
 var activeCar = getActiveCar();
 var debt = Number(me.debt_amount||0);
@@ -1204,7 +1233,6 @@ view.innerHTML =
 : '<div class="muted tiny">Добавьте авто в профиле</div>') +
 '</div>';
 }
-
 async function renderStatsTab() {
 view.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
 var stats = { earnings:0, orders:0, today_earnings:0, today_orders:0, card_total:0, cash_total:0 };
@@ -1224,17 +1252,18 @@ if ($('#resetStats')) $('#resetStats').onclick = async function(){
 try { await sb.from('profiles').update({ shift_earnings: 0, shift_orders: 0, shift_distance: 0 }).eq('id', me.id); await refreshProfile(); toast('Статистика сброшена'); renderStatsTab(); } catch(e){ toast('Ошибка'); }
 };
 }
-
 async function renderWorkTab() {
 if (!me.is_online) {
 view.innerHTML =
-'<div class="card">' +
+'<div id="driverMapWidget" style="height:calc(100dvh - 72px);width:100%;position:relative;"></div>' +
+'<div class="card" style="position:absolute;bottom:calc(74px + env(safe-area-inset-bottom, 0px));left:12px;right:12px;z-index:40;">' +
 '<h3 style="font-size:18px">Вы не на линии</h3>' +
-'<p class="muted tiny" style="margin-top:8px">Нажмите центральную кнопку, чтобы выйти на линию и принимать заказы.</p>' +
-'<button class="btn primary" style="margin-top:14px" id="goOnlineBtn">Выйти на линию</button>' +
+'<p class="muted tiny" style="margin-top:8px">Нажмите кнопку ниже, чтобы выйти на линию и принимать заказы.</p>' +
+'<button class="btn primary" style="margin-top:14px;height:56px;border-radius:18px" id="goOnlineBtn"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Выйти на линию</span></button>' +
 '</div>';
 var go = $('#goOnlineBtn');
 if (go) go.onclick = handleCenterClick;
+initDriverMap();
 return;
 }
 var activeRes = await sb.from('orders').select('*').eq('driver_id', me.id).in('status', ['accepted','on_way','arrived','in_transit','in_progress','waiting']).maybeSingle();
@@ -1243,13 +1272,40 @@ if (activeDriverOrder) {
 stopNewOrderRingtone();
 return renderActiveDriverOrder(activeDriverOrder);
 }
-view.innerHTML =
-'<div class="row between" style="margin-bottom:12px"><div style="font-weight:700;font-size:18px">Доступные заказы</div><div class="badge ok" id="ordersCount">0</div></div>' +
-'<div id="ordersList" class="order-grid"></div>';
-
+view.innerHTML = 
+'<div id="driverMapWidget" style="height:calc(100dvh - 72px);width:100%;position:relative;"></div>' +
+'<div class="row between" style="margin-bottom:12px;margin-top:12px;padding:0 12px"><div style="font-weight:700;font-size:18px">Доступные заказы</div><div class="badge ok" id="ordersCount">0</div></div>' +
+'<div id="ordersList" class="order-grid" style="padding:0 12px;"></div>';
+initDriverMap();
 await refreshDriverOrders();
 }
-
+function initDriverMap() {
+if (window.L && !driverMap) {
+driverMap = L.map('driverMapWidget', { attributionControl: false, zoomControl: false }).setView([54.2131, 30.2878], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(driverMap);
+window.watchId = navigator.geolocation.watchPosition(function(pos){
+var lat = pos.coords.latitude;
+var lng = pos.coords.longitude;
+var heading = pos.coords.heading || 0;
+if (driverMarker) {
+driverMarker.setLatLng([lat, lng]);
+driverMarker.getElement().querySelector('svg').style.transform = 'rotate(' + heading + 'deg)';
+} else {
+var icon = L.divIcon({ className: 'custom-taxi-marker', html: '<svg width="32" height="32" viewBox="0 0 24 24" style="transform: rotate(' + heading + 'deg); transition: transform 0.5s ease;"><path d="M12 2L2 22l10-3 10 3L12 2z" fill="#FCE000" stroke="#0A0A0A" stroke-width="2"/></svg>', iconSize: [32, 32], iconAnchor: [16, 16] });
+driverMarker = L.marker([lat, lng], { icon: icon }).addTo(driverMap);
+}
+driverMap.setView([lat, lng], 14);
+var now = Date.now();
+if (now - (window.lastGpsUpdate || 0) > 5000) {
+window.lastGpsUpdate = now;
+sb.from('profiles').update({ driver_lat: lat, driver_lng: lng, driver_heading: heading }).eq('id', me.id).then(function(){}).catch(function(){});
+}
+}, function(){
+if (driverMap) driverMap.setView([54.2131, 30.2878], 13);
+}, { enableHighAccuracy: true });
+}
+setTimeout(function(){ if(driverMap) driverMap.invalidateSize(true); }, 150);
+}
 async function refreshDriverOrders() {
 var ordersRes = await sb.from('orders').select('*').in('status', ['pending','new','searching']).order('created_at', { ascending: true }).limit(30);
 var orders = ordersRes.data || [];
@@ -1279,7 +1335,6 @@ renderWorkTab();
 list.appendChild(el);
 });
 }
-
 async function renderActiveDriverOrder(o) {
 var passengerName = 'Пассажир';
 var passengerPhone = '';
@@ -1295,25 +1350,26 @@ var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var status = o.status;
 var actions = '';
 if (status === 'accepted') {
-actions = '<button class="btn primary" id="drvOnWay">Я выехал</button>';
+actions = '<button class="btn primary" style="height:56px;border-radius:18px" id="drvOnWay"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Я выехал</span></button>';
 } else if (status === 'on_way') {
-actions = '<button class="btn primary" id="drvArrived">Я на месте</button>';
+actions = '<button class="btn primary" style="height:56px;border-radius:18px" id="drvArrived"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> На месте</span></button>';
 } else if (status === 'arrived') {
 if (o.payment_method === 'card') {
-actions = (o.receipt_url ? '<div class="card"><div class="tiny muted">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек"><div class="btn-row" style="margin-top:12px"><button class="btn ok" id="rcpOk">Подтвердить</button><button class="btn danger" id="rcpNo">Отклонить</button></div></div>' : '<div class="card muted">Ожидаем загрузку чека от пассажира…</div>') + '<button class="btn primary" id="drvStart" style="margin-top:8px">Начать поездку</button>';
+actions = (o.receipt_url ? '<div class="card"><div class="row"><div class="grow"><div class="tiny muted">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек" style="cursor:pointer" onclick="window.open(this.src)"></div><div class="col" style="flex:0 0 auto;align-items:flex-end"><div class="big-num" style="color:#FCE000">' + byn(price) + '</div><div class="btn-row" style="margin-top:8px"><button class="btn sm ok" id="rcpOk">Подтвердить</button><button class="btn sm danger" id="rcpNo">Отклонить</button></div></div></div>' : '<div class="card muted">Ожидаем загрузку чека от пассажира…</div>') + '<button class="btn primary" style="margin-top:8px;height:56px;border-radius:18px" id="drvStart"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>';
 } else {
 if (o.cash_paid_status === 'paid_pending') {
 actions = '<div class="card"><div class="tiny muted">Пассажир сообщил об оплате наличными</div><div class="btn-row" style="margin-top:12px"><button class="btn ok" id="cashOk">Подтвердить получение</button><button class="btn danger" id="cashDebt">В долг</button></div></div>';
 } else {
 actions = '<div class="card muted">Ожидаем оплату наличными от пассажира…</div>';
 }
-actions += '<button class="btn primary" id="drvStart" style="margin-top:8px">Начать поездку</button>';
+actions += '<button class="btn primary" style="margin-top:8px;height:56px;border-radius:18px" id="drvStart"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>';
 }
 } else if (status === 'in_transit' || status === 'in_progress') {
-actions = '<button class="btn primary" id="drvDone">Завершить поездку</button>';
+actions = '<button class="btn primary" style="height:56px;border-radius:18px" id="drvDone"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Завершить</span></button>';
 }
 view.innerHTML =
-'<div class="card">' +
+'<div id="driverMapWidget" style="height:calc(100dvh - 72px);width:100%;position:relative;"></div>' +
+'<div class="card" style="position:absolute;bottom:calc(74px + env(safe-area-inset-bottom, 0px));left:12px;right:12px;z-index:40;">' +
 '<div class="row between"><div style="font-weight:700;font-size:18px">Активный заказ</div><div class="badge ok">' + esc(STATUS_LABEL[status]||status) + '</div></div>' +
 '<div class="divider"></div>' +
 '<div class="kv"><span class="k">Откуда</span><span class="v">' + esc(from) + '</span></div>' +
@@ -1324,7 +1380,10 @@ view.innerHTML =
 '<div class="row"><div class="grow"><div style="font-weight:700">' + esc(passengerName) + '</div>' + (passengerPhone ? '<div class="tiny muted">' + esc(passengerPhone) + '</div>' : '') + '</div>' +
 (passengerPhone ? '<a href="tel:' + esc(passengerPhone) + '" class="btn sm primary" style="text-decoration:none">Позвонить</a>' : '') +
 '</div>' +
-'</div>' + actions;
+'<div class="divider"></div>' +
+actions +
+'</div>';
+initDriverMap();
 if ($('#drvOnWay')) $('#drvOnWay').onclick = async function(){
 try { await sb.from('orders').update({ status:'on_way' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); }
 };
@@ -1364,7 +1423,6 @@ renderWorkTab();
 } catch(e){ toast('Ошибка'); }
 };
 }
-
 async function renderOrderTab() {
 try {
 var activeRes = await sb.from('orders').select('*').eq('passenger_id', me.id).in('status', ['pending','new','searching','accepted','on_way','arrived','in_transit','in_progress','waiting']).order('created_at',{ ascending:false }).limit(1).maybeSingle();
@@ -1373,6 +1431,12 @@ activePassengerOrder = activeRes.data || null;
 if (activePassengerOrder) {
 return renderActivePassengerOrder(activePassengerOrder);
 }
+var tariffIcon = '';
+if (newOrder.tariff === 'economy') tariffIcon = SVG.star1;
+else if (newOrder.tariff === 'comfort') tariffIcon = SVG.star3;
+else if (newOrder.tariff === 'business') tariffIcon = SVG.crown;
+else tariffIcon = SVG.car;
+
 view.innerHTML =
 '<div class="card">' +
 '<div class="row between" style="margin-bottom:12px"><div style="font-weight:700;font-size:18px">Новый заказ</div></div>' +
@@ -1380,13 +1444,9 @@ view.innerHTML =
 Object.keys(TARIFF_META).map(function(k){
 var sel = newOrder.tariff===k;
 var price = TARIFF_PRICES[k] || 0;
-var icon = '';
-if (k === 'economy') icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-right:6px"><path d="M5 17h14M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:4px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>';
-else if (k === 'comfort') icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-right:6px"><path d="M5 17h14M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:4px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>';
-else if (k === 'business') icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-right:6px"><path d="M5 17h14M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left:4px"><path d="M2 4l3 12h14l3-12-6 4-4-8-4 8-6-4zm3 16h14v2H5v-2z"/></svg>';
-else icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-right:6px"><path d="M5 17h14M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>';
+var icon = k === 'economy' ? SVG.star1 : (k === 'comfort' ? SVG.star3 : (k === 'business' ? SVG.crown : SVG.car));
 return '<button class="tariff-card' + (sel?' selected':'') + '" data-tariff="' + k + '">' +
-'<div class="tc-left"><div class="tc-name" style="display:flex;align-items:center">' + icon + TARIFF_META[k].name + '</div><div class="tc-desc">' + TARIFF_META[k].desc + '</div></div>' +
+'<div class="tc-left"><div class="tc-name" style="display:flex;align-items:center;gap:8px">' + icon + ' ' + TARIFF_META[k].name + '</div><div class="tc-desc">' + TARIFF_META[k].desc + '</div></div>' +
 '<div class="tc-price">' + price + ' BYN</div>' +
 '</button>';
 }).join('') +
@@ -1442,7 +1502,6 @@ var cob = $('#createOrderBtn');
 if (cob) cob.onclick = createOrder;
 updateOrderTotal();
 }
-
 async function updateOrderTotal() {
 var base = TARIFF_PRICES[newOrder.tariff] || 0;
 var perKm = TARIFF_PRICES[newOrder.tariff + '_km'] || 0;
@@ -1454,7 +1513,6 @@ var el = document.getElementById('orderTotal');
 if (el) el.textContent = byn(total);
 return total;
 }
-
 async function createOrder() {
 if (newOrderSubmitting) return;
 if (!newOrder.from_address || !newOrder.to_address) { toast('Укажите адреса'); return; }
@@ -1493,7 +1551,6 @@ newOrderSubmitting = false;
 if (btn) { btn.disabled = false; btn.textContent = 'Заказать'; }
 }
 }
-
 async function renderActivePassengerOrder(o) {
 var driverName = 'Водитель';
 var driverPhone = '';
@@ -1547,7 +1604,15 @@ view.innerHTML =
 '<div class="kv"><span class="k">Оплата</span><span class="v">' + esc(PAYMENT_LABEL[o.payment_method]||'') + '</span></div>' +
 '</div>' +
 (o.driver_id ? ('<div class="card"><div class="row">' + avatarHTML(null, driverName) + '<div class="grow"><div style="font-weight:700">' + esc(driverName) + '</div>' + (carInfo ? '<div class="tiny muted">' + esc(carInfo) + '</div>' : '') + '</div>' + (driverPhone ? '<a href="tel:' + esc(driverPhone) + '" class="btn sm primary" style="text-decoration:none">Позвонить</a>' : '') + '</div></div>') : '') +
+'<div id="passengerMapWidget" style="height:40vh;width:100%;border-radius:18px;margin-bottom:12px;border:1px solid rgba(255,255,255,.25)"></div>' +
 paymentBlock;
+
+if (window.L) {
+var pMap = L.map('passengerMapWidget', { attributionControl: false }).setView([54.2131, 30.2878], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(pMap);
+setTimeout(function(){ if(pMap) pMap.invalidateSize(true); }, 150);
+}
+
 var rf = $('#receiptFile');
 var sendBtn = $('#receiptSendBtn');
 if (rf && sendBtn) {
@@ -1590,7 +1655,6 @@ renderOrderTab();
 } catch(e){ toast('Ошибка'); }
 };
 }
-
 async function renderHistoryTab() {
 var q = sb.from('orders').select('*').in('status', ['done','completed','cancelled']).order('created_at', { ascending:false }).limit(50);
 if (me.role === 'driver') q = q.eq('driver_id', me.id);
@@ -1625,7 +1689,6 @@ view.appendChild(el);
 });
 }
 }
-
 async function renderProfileTab() {
 var activeCar = getActiveCar();
 var cars = Array.isArray(me.cars) ? me.cars : [];
@@ -1681,7 +1744,7 @@ try {
 if (driverPollInterval) { clearInterval(driverPollInterval); driverPollInterval = null; }
 if (passengerPollInterval) { clearInterval(passengerPollInterval); passengerPollInterval = null; }
 stopNewOrderRingtone();
-if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+if (window.watchId !== null) { navigator.geolocation.clearWatch(window.watchId); window.watchId = null; }
 await sb.auth.signOut();
 session = null; me = null;
 renderAuth('login');
@@ -1704,7 +1767,6 @@ renderProfileTab();
 };
 });
 }
-
 function showCarModal(existing) {
 var c = existing || { id: uid(), brand:'', model:'', color:'', plate:'', year:'' };
 var m = showModal(
@@ -1735,7 +1797,6 @@ renderProfileTab();
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
 }
-
 function subscribeAll() {
 try {
 if (realtimeChannel) { try { sb.removeChannel(realtimeChannel); } catch(e){} realtimeChannel = null; }
@@ -1753,7 +1814,6 @@ if (currentTab === 'order') renderOrderTab();
 .subscribe();
 } catch(e){ console.warn('[subscribeAll]', e); }
 }
-
 function startPolling() {
 if (driverPollInterval) { clearInterval(driverPollInterval); driverPollInterval = null; }
 if (passengerPollInterval) { clearInterval(passengerPollInterval); passengerPollInterval = null; }
@@ -1766,7 +1826,6 @@ passengerPollInterval = setInterval(pollPassengerState, 4000);
 setTimeout(pollPassengerState, 500);
 }
 }
-
 async function pollDriverState() {
 if (!me || !me.is_online) return;
 try {
@@ -1783,7 +1842,6 @@ if (hasNew) startNewOrderRingtone();
 if (currentTab === 'work' && !activeDriverOrder) refreshDriverOrders();
 } catch(e){ console.warn('[pollDriverState]', e); }
 }
-
 async function pollPassengerState() {
 if (!me) return;
 try {
@@ -1833,7 +1891,6 @@ if (hasActive) renderOrderTab();
 }
 } catch(e){ console.warn('[pollPassengerState]', e); }
 }
-
 function showArrivalOverlay(order) {
 if (activeOverlay) { try { activeOverlay.remove(); } catch(e){} activeOverlay = null; }
 var div = document.createElement('div');
@@ -1854,7 +1911,6 @@ if (activeOverlay === div) activeOverlay = null;
 } catch(e){ toast('Ошибка'); }
 };
 }
-
 function showReviewOverlay(order) {
 if (document.getElementById('reviewOverlay')) return;
 var selected = 0;
@@ -1872,7 +1928,7 @@ var stars = div.querySelector('#reviewStars');
 function renderStars() {
 var h = '';
 for (var i = 1; i <= 5; i++) {
-h += '<button type="button" data-star="' + i + '" class="' + (i<=selected?'on':'') + '" style="width:44px;height:44px">' + SVG.star + '</button>';
+h += '<button type="button" data-star="' + i + '" class="' + (i<=selected?'on':'') + '" style="width:44px;height:44px">' + SVG.star1 + '</button>';
 }
 stars.innerHTML = h;
 stars.querySelectorAll('button').forEach(function(b){
@@ -1891,16 +1947,7 @@ if (currentTab === 'history') renderHistoryTab();
 };
 div.querySelector('#reviewSkip').onclick = function(){ div.remove(); };
 }
-
-function initGlobalMap() {
-if (!globalMap && window.L) {
-globalMap = L.map('global-driver-map', { attributionControl: false, zoomControl: false }).setView([54.2131, 30.2878], 13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(globalMap);
-}
-}
-
 document.addEventListener('DOMContentLoaded', function(){
-initGlobalMap();
 try { boot().catch(function(e){ console.error('[boot promise]', e); hideSplash(); }); }
 catch(e){ console.error('[boot]', e); hideSplash(); }
 });
