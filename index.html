@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Secret Taxi</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"Secret Taxi","short_name":"Secret Taxi","start_url":"./","display":"standalone","orientation":"portrait","background_color":"%230A0A0A","theme_color":"%230A0A0A","icons":[{"src":"data:image/svg%2Bxml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%230A0A0A%22/><path d=%22M14 50V28a18 18 0 0 1 36 0v22l-6-4.5-6 4.5-6-4.5-6 4.5-6-4.5-6 4.5z%22 fill=%22%23fff%22/></svg>","sizes":"512x512","type":"image/svg+xml"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Secret Taxi","short_name":"Secret Taxi","start_url":"./","display":"standalone","orientation":"portrait","background_color":"%230A0A0A","theme_color":"%230A0A0A"}'>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -35,7 +35,8 @@ header .brand-block{flex:1;min-width:0}
 .role-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);flex:0 0 auto}
 .role-badge.driver{border-color:rgba(252,224,0,.5);color:#FCE000;background:rgba(252,224,0,.08)}
 .role-badge.owner{background:#fff;color:#0A0A0A;border-color:#fff}
-.line-dot{width:10px;height:10px;border-radius:50%;background:#5fff95;box-shadow:0 0 10px #5fff95;animation:pulse-dot 1.5s ease-in-out infinite;flex:0 0 auto}
+.role-badge.passenger{border-color:rgba(124,58,237,.5);color:#a78bfa;background:rgba(124,58,237,.08)}
+.line-dot{width:10px;height:10px;border-radius:50%;background:#5fff95;boxbox-shadow:0 0 10px #5fff95;animation:pulse-dot 1.5s ease-in-out infinite;flex:0 0 auto}
 @keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
 .ghost{width:36px;height:36px;display:block;filter:drop-shadow(0 0 10px rgba(255,255,255,.25));animation:float 3s ease-in-out infinite;flex:0 0 auto}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -71,7 +72,7 @@ textarea.input{resize:vertical;min-height:76px}
 .seg{display:flex;gap:6px;background:#0E0E0E;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:5px}
 .seg button{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.5);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s}
 .seg button.on{background:#7C3AED;color:#fff}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.12);min-height:64px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.12);min-height:64px}
 #nav button{flex:1;min-width:0;max-width:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:none;border:0;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:600;font-family:inherit;padding:6px 2px;border-radius:12px;cursor:pointer;transition:.2s}
 #nav button .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 #nav button .ic svg{width:100%;height:100%;display:block}
@@ -86,17 +87,14 @@ textarea.input{resize:vertical;min-height:76px}
 @keyframes work-pulse-strong{0%,100%{box-shadow:0 0 0 0 rgba(252,224,0,.55),0 0 18px rgba(252,224,0,.3)}50%{box-shadow:0 0 0 12px rgba(252,224,0,0),0 0 32px rgba(252,224,0,.5)}}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8)}
 .badge.on{background:#fff;color:#0A0A0A;border-color:#fff}
-.badge.warn{border-color:rgba(255,190,80,.5);color:#ffc85c}
-.badge.err{border-color:rgba(255,90,90,.5);color:#ff8080}
 .badge.ok{border-color:rgba(90,255,160,.45);color:#6dffb0;background:rgba(90,255,160,.1)}
 .list-card{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.2s}
 .list-card:active{background:rgba(255,255,255,.05)}
-.avatar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:16px;overflow:hidden}
+.avatar{width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, #7C3AED, #FCE000);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:16px;overflow:hidden;color:#0A0A0A}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0A;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:1400;opacity:0;transition:.3s;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.toast.gold{background:#FFD700;color:#0A0A0A}
-.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fade .2s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:400;display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fade .2s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal{width:100%;max-width:520px;margin:auto;animation:up .25s ease;max-height:90vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain}
 .modal.full{max-width:100%;height:100%;max-height:100vh;border-radius:0;padding:0;display:flex;flex-direction:column}
@@ -129,13 +127,19 @@ textarea.input{resize:vertical;min-height:76px}
 .order-tile .ot-price{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .order-tile .ot-route{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.35;word-break:break-word}
 .order-tile .ot-meta{font-size:10.5px;color:rgba(255,255,255,.45);margin-top:auto}
-.tariff-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.25);background:#121212;border-radius:14px;margin-bottom:8px;width:100%;color:#fff;font-family:inherit;cursor:pointer;transition:.2s;text-align:left}
-.tariff-card.selected{background:#fff;color:#0A0A0A;border-color:#fff}
-.tariff-card .tc-left{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
-.tariff-card .tc-name{font-size:15px;font-weight:700}
-.tariff-card .tc-desc{font-size:11.5px;opacity:.65;line-height:1.3}
-.tariff-card .tc-price{font-size:20px;font-weight:800;letter-spacing:-.02em;flex:0 0 auto;white-space:nowrap;color:#FFD700}
-.tariff-card.selected .tc-price{color:#0A0A0A}
+
+/* Компактные тарифы */
+.tariff-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.tariff-scroll::-webkit-scrollbar{display:none}
+.tariff-card-mini{flex:0 0 105px;height:96px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#161618;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:.2s;scroll-snap-align:start}
+.tariff-card-mini.selected{background:#7C3AED;border-color:#7C3AED;box-shadow:0 0 16px rgba(124,58,237,0.45)}
+.tariff-card-mini svg{width:44px;height:44px}
+.tariff-card-mini .tc-name{font-size:12px;font-weight:700}
+.tariff-card-mini .tc-price{font-size:14px;font-weight:800;color:#FCE000}
+.tariff-card-mini.selected .tc-price{color:#fff}
+.stars{display:flex;gap:2px}
+.stars svg{width:12px;height:12px;color:#FCE000}
+
 .ac-wrap{position:relative}
 .ac-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:80;background:#161616;border:1px solid rgba(255,255,255,.25);border-radius:12px;max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-shadow:0 12px 28px rgba(0,0,0,.55)}
 .ac-item{padding:12px 14px;font-size:13.5px;line-height:1.35;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -146,8 +150,8 @@ textarea.input{resize:vertical;min-height:76px}
 .chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
 .chip:active{background:rgba(255,255,255,.1)}
 .receipt-preview{width:100%;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.2);margin-top:10px;background:#000}
-.pay-card{border:1px solid #FFD700;border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(255,215,0,.10),rgba(255,215,0,.02))}
-.pay-card .pc-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:800;letter-spacing:.04em;color:#FFD700;word-break:break-all}
+.pay-card{border:1px solid #FCE000;border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(255,215,0,.10),rgba(255,215,0,.02))}
+.pay-card .pc-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:800;letter-spacing:.04em;color:#FCE000;word-break:break-all}
 .pay-card .pc-bank{font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
 .file-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.04);color:#fff;font-size:14px;font-weight:600;cursor:pointer;position:relative;overflow:hidden;margin-top:10px}
 .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
@@ -164,25 +168,19 @@ textarea.input{resize:vertical;min-height:76px}
 .summary-row .sr-label{color:rgba(255,255,255,.6)}
 .summary-row .sr-value{font-weight:700;font-size:16px}
 .garage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.garage-slot{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;padding:12px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:inherit;color:#fff;text-align:left;transition:.2s}
+.garage-slot{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;padding:12px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:inherit;color:#fff;text-align:left;transition:.2s;overflow:hidden}
+.garage-slot img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.3}
 .garage-slot.empty{border-style:dashed;align-items:center;justify-content:center;color:rgba(255,255,255,.45);gap:8px}
 .garage-slot.empty .gs-plus{font-size:32px;font-weight:300;line-height:1}
 .garage-slot.empty .gs-label{font-size:11px;font-weight:600;text-align:center}
-.garage-slot.active{border-color:#5fff95;box-shadow:0 0 0 2px rgba(90,255,160,.3),0 0 20px rgba(90,255,160,.15);background:rgba(90,255,160,.04)}
-.garage-slot .gs-brand{font-size:13px;font-weight:700;line-height:1.2;word-break:break-word;padding-right:28px}
-.garage-slot .gs-color{font-size:11px;color:rgba(255,255,255,.6);margin-top:4px}
-.garage-slot .gs-plate{font-size:11px;font-family:ui-monospace,monospace;color:#FFD700;margin-top:4px}
-.garage-slot .gs-actions{position:absolute;top:6px;right:6px;display:flex;gap:3px}
-.garage-slot .gs-btn{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.garage-slot .gs-active-badge{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:6px;background:#5fff95;color:#0A0A0A;font-size:9px;font-weight:800;letter-spacing:.03em}
+.garage-slot.active{border-color:#FCE000;box-shadow:0 0 0 2px rgba(252,224,0,.3),0 0 20px rgba(252,224,0,.15)}
+.garage-slot .gs-content{position:relative;z-index:1;width:100%}
+.garage-slot .gs-brand{font-size:13px;font-weight:700;line-height:1.2;word-break:break-word}
+.garage-slot .gs-plate{font-size:11px;font-family:ui-monospace,monospace;color:#FCE000;margin-top:4px}
+.garage-slot .gs-active-badge{position:absolute;top:6px;left:6px;z-index:2;padding:2px 7px;border-radius:6px;background:#FCE000;color:#0A0A0A;font-size:9px;font-weight:800;letter-spacing:.03em}
 .fuel-row{display:flex;gap:8px;align-items:center;margin-top:10px}
 .fuel-input{flex:1;min-width:0;padding:12px;border-radius:12px;background:#0E0E0E;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;outline:none;font-family:inherit;-webkit-appearance:none;appearance:none}
 .fuel-input:focus{border-color:rgba(255,255,255,.7);background:#141414}
-.fuel-type-wrap{position:relative;width:48px;height:48px;flex:0 0 48px}
-.fuel-type-btn{width:100%;height:100%;display:inline-flex;align-items:center;justify-content:center;background:#FF6B00;border:1px solid #FF6B00;border-radius:10px;cursor:pointer;padding:0;pointer-events:none}
-.fuel-type-btn svg{width:22px;height:22px;display:block}
-.fuel-type-select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;font-size:16px;-webkit-appearance:none;appearance:none}
-.fuel-type-label{font-size:12px;color:#FF6B00;margin-top:8px;text-align:center;font-weight:700}
 .fuel-calc{margin-top:12px;padding:12px 14px;background:#161616;border:1px solid rgba(255,255,255,.15);border-radius:12px}
 .fc-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px}
 .fc-row span{color:rgba(255,255,255,.6)}
@@ -205,7 +203,6 @@ textarea.input{resize:vertical;min-height:76px}
 .fullscreen-overlay .fo-title{font-size:34px;font-weight:800;line-height:1.1;animation:glow 1s ease-in-out infinite alternate}
 @keyframes glow{from{text-shadow:0 0 15px rgba(255,215,0,.4)}to{text-shadow:0 0 35px rgba(255,215,0,.9)}}
 .fullscreen-overlay .fo-sub{font-size:16px;color:rgba(255,255,255,.9);max-width:340px;line-height:1.4}
-.fullscreen-overlay .fo-phone{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;background:rgba(90,255,160,.1);border:1px solid rgba(90,255,160,.4);color:#6dffb0;font-size:16px;font-weight:700;text-decoration:none;margin-top:6px}
 .fullscreen-overlay .fo-btn{padding:18px 36px;border-radius:16px;color:#0A0A0A;border:0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit}
 .fullscreen-overlay .fo-btn:active{transform:scale(.96)}
 .arrival-popup{background:rgba(0,0,0,.96);border:4px solid #FFD700;box-sizing:border-box}
@@ -225,7 +222,7 @@ textarea.input{resize:vertical;min-height:76px}
 .gps-btn{width:46px;height:46px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#0E0E0E;cursor:pointer;color:#fff;padding:0}
 .gps-btn:active{transform:scale(.94);background:rgba(255,255,255,.08)}
 .gps-btn svg{width:22px;height:22px}
-#mapPicker, #driverMapWidget{flex:1;min-height:0;background:#0A0A0A}
+#mapPicker, #driverMapWidget, #passengerMapWidget, #ownerMapWidget{flex:1;min-height:0;background:#0A0A0A}
 .leaflet-container{background:#120E1D !important;font-family:inherit}
 .leaflet-tile-pane { filter: invert(100%) hue-rotate(225deg) brightness(86%) contrast(108%) saturate(175%) !important; }
 .leaflet-control-attribution, .leaflet-bottom.leaflet-right { display: none !important; }
@@ -236,89 +233,18 @@ textarea.input{resize:vertical;min-height:76px}
 .map-confirm-bar button{flex:1;padding:14px;border-radius:14px;border:0;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .map-confirm-bar .mc-cancel{background:rgba(18,18,18,.96);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .map-confirm-bar .mc-ok{background:#5fff95;color:#0A0A0A}
-.store-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-.store-card{aspect-ratio:1/1;background:#121212;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s;font-family:inherit;color:#fff;text-align:left}
-.store-card:active{transform:scale(.97);background:rgba(255,255,255,.05)}
-.store-card .sc-icon{width:42px;height:42px;color:#FFD700}
-.store-card .sc-icon svg{width:100%;height:100%}
-.store-card .sc-name{font-size:14px;font-weight:700;margin-top:8px}
-.store-card .sc-count{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
-.cart-list{margin-top:10px}
-.cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
-.cart-item:last-child{border-bottom:0}
-.cart-item .ci-name{flex:1;min-width:0}
-.cart-item .ci-price{font-weight:700;color:#FFD700;flex:0 0 auto}
-.cart-item .ci-rm{width:26px;height:26px;border-radius:8px;background:rgba(255,90,90,.15);border:1px solid rgba(255,90,90,.4);color:#ff8080;cursor:pointer;padding:0;font-size:14px;font-family:inherit}
-.prod-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.prod-row:last-child{border-bottom:0}
-.prod-row .pr-name{flex:1;min-width:0;font-size:14px}
-.prod-row .pr-price{font-weight:700;color:#FFD700;font-size:14px}
-.prod-row .pr-add{width:36px;height:36px;border-radius:10px;background:#fff;color:#0A0A0A;border:0;font-size:22px;cursor:pointer;font-family:inherit;font-weight:700;padding:0}
-.opt-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.opt-toggle-row:last-child{border-bottom:0}
-.opt-toggle-row .otr-label{font-size:14px;font-weight:500;flex:1;min-width:0}
-.opt-toggle-row .otr-price{font-size:12px;color:rgba(255,255,255,.5);margin-left:6px}
 
-/* КНОПКА ДОМОЙ */
-.home-btn {
-    position: fixed;
-    bottom: calc(165px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 16px;
-    z-index: 50;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #7C3AED;
-    border: none;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
-    cursor: pointer;
-}
-.home-btn:active { transform: scale(0.95); }
+/* 15-секундный ползунок */
+.slider-container{position:relative;width:100%;height:56px;background:#262629;border-radius:18px;overflow:hidden;margin-top:12px}
+.slider-fill{position:absolute;top:0;left:0;height:100%;width:100%;background:#7C3AED;transform-origin:right;transition:transform 15s linear}
+.slider-text{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;z-index:2}
 
-/* НИЖНИЕ ПАНЕЛИ */
-.taxi-bottom-sheet, .taxi-order-overlay {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 40 !important;
-}
+/* Кнопка домой */
+.home-btn{position:fixed;bottom:calc(165px + env(safe-area-inset-bottom, 0px));right:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:#7C3AED;border:none;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(124,58,237,0.4);cursor:pointer}
+.home-btn:active{transform:scale(.95)}
 
-/* 15-СЕКУНДНЫЙ ПОЛЗУНОК */
-.slider-container {
-    position: relative;
-    width: 100%;
-    height: 56px;
-    background: #262629;
-    border-radius: 18px;
-    overflow: hidden;
-    margin-top: 12px;
-}
-.slider-fill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background: #7C3AED;
-    transform-origin: right;
-    transition: transform 15s linear;
-}
-.slider-text {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-weight: 700;
-    font-size: 16px;
-    z-index: 2;
-}
+/* Нижние панели */
+.taxi-bottom-sheet, .taxi-order-overlay{bottom:calc(74px + env(safe-area-inset-bottom, 0px)) !important;z-index:40 !important}
 
 @media (orientation:landscape) and (max-height:540px){
 header{padding:calc(6px + env(safe-area-inset-top)) 0 4px;gap:8px}
@@ -337,16 +263,16 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 .panel-square{aspect-ratio:auto;min-height:70px;padding:7px;gap:4px;border-radius:10px}
 .panel-square .ps-icon{width:24px;height:24px}
 .panel-square .ps-label{font-size:10px;line-height:1.15}
-.order-grid,.store-grid{grid-template-columns:repeat(3,1fr);gap:7px}
-.order-tile,.store-card{min-height:76px;padding:8px;border-radius:10px;gap:3px}
+.order-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+.order-tile{min-height:76px;padding:8px;border-radius:10px;gap:3px}
 .btn{padding:9px 12px;font-size:12.5px;border-radius:10px}
 #nav{min-height:52px;padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
 #nav button.center{width:46px;height:46px;min-width:46px;max-width:46px;transform:translateY(-8px)}
 .fullscreen-overlay .fo-icon{width:56px;height:56px}
 .fullscreen-overlay .fo-title{font-size:26px}
 .fullscreen-overlay .fo-btn{padding:14px 28px;font-size:16px}
-.home-btn { bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important; }
-.taxi-bottom-sheet, .taxi-order-overlay { bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important; }
+.home-btn{bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
+.taxi-bottom-sheet, .taxi-order-overlay{bottom:calc(60px + env(safe-area-inset-bottom, 0px)) !important}
 }
 @media (min-width:640px) and (min-height:520px){
 .panel-grid{grid-template-columns:repeat(4,1fr);gap:14px}
@@ -356,7 +282,6 @@ body{padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important}
 @media (min-width:1000px){
 .panel-grid{grid-template-columns:repeat(4,1fr)}
 .order-grid{grid-template-columns:repeat(4,1fr)}
-.store-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -400,7 +325,6 @@ window.watchId = null;
 let touchStartY = 0;
 let touchEndY = 0;
 
-// Pull-to-refresh logic
 document.addEventListener('touchstart', e => { touchStartY = e.changedTouches[0].screenY; }, {passive: true});
 document.addEventListener('touchend', e => {
     touchEndY = e.changedTouches[0].screenY;
@@ -447,17 +371,16 @@ var session = null;
 var me = null;
 var currentTab = 'panel';
 var newOrder = {
-tariff: 'economy', options: {}, payment: 'card',
+tariff: 'economy', options: {}, payment: 'card', promo: '',
 from_address: '', to_address: '', from_lat: null, from_lng: null, to_lat: null, to_lng: null,
 distance: 0, items: [], storeName: '', storeAddress: ''
 };
-var statsPeriod = 'today';
+var statsPeriod = 'shift';
 var ownerSubPanel = null;
 var TARIFF_PRICES = { economy: 6, economy_km: 2.1, comfort: 9, comfort_km: 2.5, business: 14, business_km: 3.5, delivery: 5, delivery_km: 1.5 };
 var OPTION_PRICES = { child: 2, luggage: 1.5, pet: 1.5, help: 2 };
 var currentFuelType = 'АИ-95';
 var realtimeChannel = null;
-var NOTIFY_SOUNDS = {};
 var WAIT_PRICE_PER_MIN = 0.40;
 var passengerPollInterval = null;
 var driverPollInterval = null;
@@ -477,7 +400,7 @@ var driverMarker = null;
 var TARIFF_META = {
 economy:  { name: 'Эконом',   desc: 'Быстрая и недорогая поездка' },
 comfort:  { name: 'Комфорт',  desc: 'Просторный автомобиль, мягкий ход' },
-business: { name: 'Бизнес',   desc: 'Премиум-класс, максимальный комфорт' },
+business: { name: 'Бизнес',   desc: 'Премиум-класс, максимальный comfort' },
 delivery: { name: 'Доставка', desc: 'Курьерская доставка посылок' }
 };
 var OPTION_META = {
@@ -493,7 +416,7 @@ in_progress:'Поездка началась', done:'Завершён', complete
 };
 var ROLE_LABEL = { passenger:'Пассажир', driver:'Водитель', owner:'Владелец' };
 var PAYMENT_LABEL = { card:'На карту', cash:'Наличные' };
-var FUEL_TYPES = ['АИ-92','АИ-95','АИ-98','АИ-100','ДТ (Дизель)','Газ (ПБА / Метан)'];
+
 var SVG = {
 panel:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
 stats:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="6" y="13" width="3" height="6" rx="1"/><rect x="11" y="9" width="3" height="10" rx="1"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg>',
@@ -503,29 +426,26 @@ profile:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 order:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
 phone:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>',
 car:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17v-4l2-5h10l2 5v4"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
-star1:    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>',
-star3:    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/><path d="M4 2l1.5 3 3.5.5-2.5 2.5.5 3.5L4 9.5 1.5 11l.5-3.5L1 5l3.5-.5L4 2z" transform="scale(0.5) translate(4,4)"/><path d="M4 2l1.5 3 3.5.5-2.5 2.5.5 3.5L4 9.5 1.5 11l.5-3.5L1 5l3.5-.5L4 2z" transform="scale(0.5) translate(28,4)"/></svg>',
+sedan:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17l2-8h10l2 8"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M7 9l1-3h8l1 3"/></svg>',
+van:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M3 14h18"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/></svg>',
+star:     '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>',
 crown:    '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2 4l3 12h14l3-12-6 4-4-8-4 8-6-4zm3 16h14v2H5v-2z"/></svg>',
-camera:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
 check:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
 x:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
 warning:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-clock:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
-store:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"/><path d="M9 21v-6h6v6"/></svg>',
+clock:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
+};
+var PANEL_SVG = {
+tariffs:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12l-9 9-9-9V3h9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+drivers:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="17" cy="7" r="3"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+requests: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>',
+card:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+garage:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"/><path d="M9 21v-6h6v6"/></svg>',
 promo:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
 finance:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
 settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
-var PANEL_SVG = {
-welcome:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>',
-raffles:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
-drivers:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="17" cy="7" r="3"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>',
-requests: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>',
-routes:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V4l5 2 6-2 5 2v14l-5-2-6 2z"/><path d="M9 6v14M15 4v14"/></svg>',
-tariffs:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12l-9 9-9-9V3h9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
-card:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
-notify:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>'
-};
+
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -616,7 +536,7 @@ var wrap = document.createElement('div');
 wrap.className = 'modal-back';
 wrap.innerHTML = '<div class="modal full" style="position:relative;display:flex;flex-direction:column;background:#0A0A0A;padding:0">' +
 '<div class="map-search-bar" style="position:relative;top:auto;left:auto;right:auto;margin:calc(8px + env(safe-area-inset-top)) 8px 8px">' +
-'<input id="mapSearchInput" placeholder="Город или деревня (Шклов, Говяды, Черноручье, Могилёв...)" autocomplete="off">' +
+'<input id="mapSearchInput" placeholder="Город или деревня" autocomplete="off">' +
 '<button id="mapSearchBtn" type="button">Найти</button>' +
 '</div>' +
 '<div id="mapPicker" style="flex:1;min-height:0"></div>' +
@@ -677,7 +597,7 @@ var d = await osrmDistance(newOrder.from_lat, newOrder.from_lng, newOrder.to_lat
 newOrder.distance = d || 0;
 } else newOrder.distance = 0;
 var el = document.getElementById('distanceView');
-if (el) el.textContent = newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '—';
+if (el) el.textContent = newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '---';
 updateOrderTotal();
 }
 function ensureAudio() {
@@ -921,7 +841,7 @@ e.preventDefault();
 var err = $('#authErr'); err.classList.add('hidden');
 var submitBtn = e.target.querySelector('button[type="submit"]');
 var orig = submitBtn.textContent;
-submitBtn.disabled = true; submitBtn.textContent = 'Подождите…';
+submitBtn.disabled = true; submitBtn.textContent = 'Подождите...';
 var f = new FormData(e.target);
 var pass = f.get('password');
 try {
@@ -1000,7 +920,7 @@ try { await sb.from('profiles').update({ is_online:true }).eq('id', me.id); } ca
 me.is_online = true; updateLineDot();
 beepShort();
 await preloadKnownOrders();
-toast('Вы вышли на линию — поиск заказов активен');
+toast('Вы вышли на линию - поиск заказов активен');
 }
 switchTab('work');
 } else {
@@ -1072,16 +992,17 @@ view.innerHTML =
 '<button class="panel-square" data-sub="drivers"><div class="ps-icon">' + PANEL_SVG.drivers + '</div><div class="ps-label">Водители на карте</div></button>' +
 '<button class="panel-square" data-sub="requests"><div class="ps-icon">' + PANEL_SVG.requests + '</div><div class="ps-label">Заявки и чеки</div></button>' +
 '<button class="panel-square" data-sub="card"><div class="ps-icon">' + PANEL_SVG.card + '</div><div class="ps-label">Реквизиты карты</div></button>' +
-'<button class="panel-square" data-sub="garage"><div class="ps-icon">' + SVG.car + '</div><div class="ps-label">Гараж и топливо</div></button>' +
-'<button class="panel-square" data-sub="promo"><div class="ps-icon">' + SVG.promo + '</div><div class="ps-label">Промокоды и бонусы</div></button>' +
-'<button class="panel-square" data-sub="finance"><div class="ps-icon">' + SVG.finance + '</div><div class="ps-label">Финансы и касса</div></button>' +
-'<button class="panel-square" data-sub="settings"><div class="ps-icon">' + SVG.settings + '</div><div class="ps-label">Настройки сервиса</div></button>' +
+'<button class="panel-square" data-sub="garage"><div class="ps-icon">' + PANEL_SVG.garage + '</div><div class="ps-label">Гараж и топливо</div></button>' +
+'<button class="panel-square" data-sub="promo"><div class="ps-icon">' + PANEL_SVG.promo + '</div><div class="ps-label">Промокоды и бонусы</div></button>' +
+'<button class="panel-square" data-sub="finance"><div class="ps-icon">' + PANEL_SVG.finance + '</div><div class="ps-label">Финансы и касса</div></button>' +
+'<button class="panel-square" data-sub="settings"><div class="ps-icon">' + PANEL_SVG.settings + '</div><div class="ps-label">Настройки сервиса</div></button>' +
 '</div>';
 $$('.panel-square[data-sub]').forEach(function(b){ b.onclick = function(){ ownerSubPanel = b.dataset.sub; renderOwnerSubPanel(ownerSubPanel); }; });
 }
 async function renderOwnerSubPanel(panel) {
 ownerSubPanel = panel;
 var head = function(title){ return '<div class="sub-panel-head"><button class="btn sm" id="backPanel">Назад</button><div class="sub-panel-title">' + esc(title) + '</div></div>'; };
+
 if (panel === 'tariffs') {
 view.innerHTML = head('Тарифы и маршруты') +
 '<div class="card">' +
@@ -1139,9 +1060,9 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 
 var res = await sb.from('profiles').select('id, name, active_car, is_online, driver_lat, driver_lng').eq('role', 'driver');
 res.data.forEach(function(d) {
 if (d.driver_lat && d.driver_lng) {
-var status = d.is_online ? 'На линии' : 'Не на линии';
+var status = d.is_online ? 'На линии' : 'Оффлайн';
 var carInfo = (d.active_car && typeof d.active_car === 'object') ? (d.active_car.brand + ' ' + d.active_car.plate) : 'Авто не указано';
-var icon = L.divIcon({ className: 'custom-driver-marker', html: '<div style="background:#7C3AED;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.5)">' + esc(d.name || 'Водитель') + '<br><span style="font-weight:400;opacity:0.8">' + esc(carInfo) + ' • ' + status + '</span></div>', iconSize: [100, 40], iconAnchor: [50, 20] });
+var icon = L.divIcon({ className: 'custom-driver-marker', html: '<div style="background:#7C3AED;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.5)">' + esc(d.name || 'Водитель') + '<br><span style="font-weight:400;opacity:0.8">' + esc(carInfo) + ' * ' + status + '</span></div>', iconSize: [100, 40], iconAnchor: [50, 20] });
 L.marker([d.driver_lat, d.driver_lng], { icon: icon }).addTo(oMap);
 }
 });
@@ -1193,13 +1114,75 @@ try { await sb.from('settings').upsert({ key:'card_requisites', value:{ number:n
 catch(e){ toast('Ошибка'); }
 };
 } else if (panel === 'garage') {
-view.innerHTML = head('Гараж и топливо') + '<div class="card muted">Управление автопарком и заправками доступно в профиле водителя.</div>';
+var cars = Array.isArray(me.cars) ? me.cars : [];
+view.innerHTML = head('Гараж и топливо') +
+'<div class="fuel-calc" style="margin-bottom:12px">' +
+'<div class="fc-row"><span>Всего заправок</span><b id="totalRefuels">0</b></div>' +
+'<div class="fc-row"><span>Общий расход (л)</span><b id="totalLiters">0</b></div>' +
+'<div class="fc-row"><span>Расходы на топливо</span><b id="totalFuelCost">0 BYN</b></div>' +
+'</div>' +
+'<div class="garage-grid">' +
+(cars.length ? cars.map(function(c, idx){
+var isActive = me.active_car && typeof me.active_car === 'object' && me.active_car.id === c.id;
+return '<div class="garage-slot ' + (isActive?'active':'') + '">' +
+(c.photo ? '<img src="' + c.photo + '" alt="auto">' : '') +
+'<div class="gs-content">' +
+(isActive ? '<div class="gs-active-badge">АКТИВ</div>' : '') +
+'<div class="gs-brand">' + esc((c.brand||'') + ' ' + (c.model||'')) + '</div>' +
+'<div class="gs-plate">' + esc(c.plate||'') + '</div>' +
+'<div class="btn-row" style="margin-top:8px">' +
+'<label class="switch" style="transform:scale(0.8);transform-origin:left"><input type="checkbox" ' + (isActive?'checked':'') + ' onchange="setActiveCar(' + idx + ')"><span class="sl"></span></label>' +
+'<button class="btn sm danger" onclick="removeCar(' + idx + ')">X</button>' +
+'</div></div></div>';
+}).join('') : '') +
+'<button class="garage-slot empty" onclick="addCar()"><div class="gs-plus">+</div><div class="gs-label">Добавить авто</div></button>' +
+'</div>' +
+'<div class="card" style="margin-top:12px">' +
+'<h3 style="margin-bottom:10px">Добавить заправку</h3>' +
+'<select class="input" id="fuelCarSelect" style="margin-bottom:8px">' + cars.map((c,i) => '<option value="'+i+'">' + esc(c.brand + ' ' + c.model) + '</option>').join('') + '</select>' +
+'<div class="row" style="margin-bottom:8px"><input class="input" id="fuelLiters" placeholder="Литры" type="number"><input class="input" id="fuelAmount" placeholder="Сумма BYN" type="number"></div>' +
+'<input class="input" id="fuelMileage" placeholder="Текущий пробег (км)" type="number" style="margin-bottom:8px">' +
+'<button class="btn primary" onclick="addFuelLog()">Добавить заправку</button>' +
+'</div>';
+loadFuelStats();
 } else if (panel === 'promo') {
-view.innerHTML = head('Промокоды и бонусы') + '<div class="card muted">Раздел в разработке.</div>';
+view.innerHTML = head('Промокоды и бонусы') +
+'<div class="card">' +
+'<h3 style="margin-bottom:10px">Создать промокод</h3>' +
+'<input class="input" id="promoCode" placeholder="Код (напр. SHKLOV2026)" style="margin-bottom:8px">' +
+'<div class="row" style="margin-bottom:8px">' +
+'<select class="input" id="promoType"><option value="percent">%</option><option value="fixed">BYN</option></select>' +
+'<input class="input" id="promoValue" placeholder="Размер" type="number">' +
+'</div>' +
+'<input class="input" id="promoLimit" placeholder="Лимит использований (0 = безлим)" type="number" style="margin-bottom:8px">' +
+'<button class="btn primary" onclick="createPromo()">Выпустить промокод</button>' +
+'</div>' +
+'<div id="promoList"></div>';
+loadPromos();
 } else if (panel === 'finance') {
-view.innerHTML = head('Финансы и касса') + '<div class="card muted">Глобальные настройки сервиса.</div>';
+view.innerHTML = head('Финансы и касса') +
+'<div class="fuel-calc" style="margin-bottom:12px">' +
+'<div class="fc-row"><span>Общая выручка</span><b id="finRevenue">0 BYN</b></div>' +
+'<div class="fc-row"><span>Расходы на топливо</span><b id="finFuel">0 BYN</b></div>' +
+'<div class="fc-row"><span>Чистая прибыль</span><b id="finProfit" style="color:#5fff95">0 BYN</b></div>' +
+'<div class="fc-row"><span>Активные долги</span><b id="finDebt" style="color:#ff8080">0 BYN</b></div>' +
+'</div>' +
+'<div class="card"><h3 style="margin-bottom:10px">Должники</h3><div id="debtorsList"></div></div>';
+loadFinance();
 } else if (panel === 'settings') {
-view.innerHTML = head('Настройки сервиса') + '<div class="card muted">Глобальные настройки сервиса.</div>';
+var s = await sb.from('service_settings').select('value').eq('key','app_settings').maybeSingle();
+var settings = (s.data && s.data.value) || { free_wait: 3, night_coeff: 1.0, commission: 10, accept_orders: true, card_by_receipt: true, sound_notify: true };
+view.innerHTML = head('Настройки сервиса') +
+'<div class="card">' +
+'<div class="kv"><span class="k">Бесплатное ожидание (мин)</span><input class="input" style="max-width:80px;padding:8px" id="setWait" type="number" value="' + settings.free_wait + '"></div>' +
+'<div class="kv"><span class="k">Ночной коэффициент</span><input class="input" style="max-width:80px;padding:8px" id="setNight" type="number" step="0.1" value="' + settings.night_coeff + '"></div>' +
+'<div class="kv"><span class="k">Комиссия сервиса (%)</span><input class="input" style="max-width:80px;padding:8px" id="setComm" type="number" value="' + settings.commission + '"></div>' +
+'<div class="divider"></div>' +
+'<div class="opt-toggle-row"><div class="otr-label">Приём заказов открыт</div><label class="switch"><input type="checkbox" id="setOrders" ' + (settings.accept_orders?'checked':'') + '><span class="sl"></span></label></div>' +
+'<div class="opt-toggle-row"><div class="otr-label">Оплата картой по чеку</div><label class="switch"><input type="checkbox" id="setReceipt" ' + (settings.card_by_receipt?'checked':'') + '><span class="sl"></span></label></div>' +
+'<div class="opt-toggle-row"><div class="otr-label">Звуковые уведомления</div><label class="switch"><input type="checkbox" id="setSound" ' + (settings.sound_notify?'checked':'') + '><span class="sl"></span></label></div>' +
+'<button class="btn primary" style="margin-top:14px" onclick="saveSettings()">Сохранить настройки</button>' +
+'</div>';
 }
 var back = $('#backPanel');
 if (back) back.onclick = function(){ ownerSubPanel = null; renderPanelTab(); };
@@ -1211,14 +1194,8 @@ list.innerHTML = '';
 (res.data||[]).forEach(function(r){
 var el = document.createElement('div');
 el.className = 'kv';
-el.innerHTML = '<span class="k">' + esc(r.from_point) + ' -> ' + esc(r.to_point) + '</span><span class="v">' + byn(r.price) + ' <button class="btn sm danger" style="margin-left:8px;padding:4px 8px" data-del="' + r.id + '">X</button></span>';
+el.innerHTML = '<span class="k">' + esc(r.from_point) + ' -> ' + esc(r.to_point) + '</span><span class="v">' + byn(r.price) + ' <button class="btn sm danger" style="margin-left:8px;padding:4px 8px" onclick="delRoute(\'' + r.id + '\')">X</button></span>';
 list.appendChild(el);
-});
-$$('[data-del]').forEach(function(b){
-b.onclick = async function(){
-await sb.from('fixed_routes').delete().eq('id', b.dataset.del);
-loadFixedRoutes();
-};
 });
 }
 async function renderDriverPanel() {
@@ -1229,28 +1206,44 @@ view.innerHTML =
 '<div class="card">' +
 '<div class="row between" style="margin-bottom:8px"><div style="font-weight:700">Автомобиль</div></div>' +
 (activeCar
-? '<div class="list-card" style="margin-bottom:0"><div class="grow"><div style="font-weight:700">' + esc((activeCar.brand||'') + ' ' + (activeCar.model||'')) + '</div><div class="tiny muted">' + esc(activeCar.color||'') + ' · ' + esc(activeCar.plate||'') + '</div></div></div>'
+? '<div class="list-card" style="margin-bottom:0"><div class="grow"><div style="font-weight:700">' + esc((activeCar.brand||'') + ' ' + (activeCar.model||'')) + '</div><div class="tiny muted">' + esc(activeCar.color||'') + ' * ' + esc(activeCar.plate||'') + '</div></div></div>'
 : '<div class="muted tiny">Добавьте авто в профиле</div>') +
 '</div>';
 }
 async function renderStatsTab() {
 view.innerHTML = '<div class="center-pad"><div class="spinner"></div></div>';
-var stats = { earnings:0, orders:0, today_earnings:0, today_orders:0, card_total:0, cash_total:0 };
+var stats = { earnings:0, orders:0, today_earnings:0, today_orders:0, card_total:0, cash_total:0, fuel_cost:0 };
+try {
+var res = await sb.from('orders').select('total_price, payment_method, status').eq('driver_id', me.id);
+var fuelRes = await sb.from('fuel_logs').select('amount');
+stats.fuel_cost = fuelRes.data.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+res.data.forEach(function(o){
+if (o.status === 'completed' || o.status === 'done') {
+stats.earnings += Number(o.total_price || 0);
+stats.orders++;
+if (o.payment_method === 'card') stats.card_total += Number(o.total_price || 0);
+else stats.cash_total += Number(o.total_price || 0);
+}
+});
+} catch(e){}
+var netProfit = stats.earnings - stats.fuel_cost;
 view.innerHTML =
-'<div class="card earnings-card">' +
-'<div class="tiny muted">Заработок за всё время</div>' +
-'<div class="earn-value">' + byn(stats.earnings) + '</div>' +
+'<div class="period-tabs">' +
+'<button class="active">За смену</button><button>За сегодня</button><button>За месяц</button><button>За всё время</button>' +
 '</div>' +
-'<div class="card">' +
-'<div class="summary-row"><div class="sr-label">Заказов</div><div class="sr-value">' + (stats.orders||0) + '</div></div>' +
-'<div class="summary-row"><div class="sr-label">Карта</div><div class="sr-value">' + byn(stats.card_total) + '</div></div>' +
-'<div class="summary-row"><div class="sr-label">Наличные</div><div class="sr-value">' + byn(stats.cash_total) + '</div></div>' +
-'<div class="summary-row"><div class="sr-label">Сегодня</div><div class="sr-value">' + byn(stats.today_earnings) + '</div></div>' +
-'<button class="btn secondary" style="margin-top:12px;width:100%" id="resetStats">Сбросить статистику смены</button>' +
-'</div>';
-if ($('#resetStats')) $('#resetStats').onclick = async function(){
-try { await sb.from('profiles').update({ shift_earnings: 0, shift_orders: 0, shift_distance: 0 }).eq('id', me.id); await refreshProfile(); toast('Статистика сброшена'); renderStatsTab(); } catch(e){ toast('Ошибка'); }
-};
+'<div class="card earnings-card">' +
+'<div class="tiny muted">Чистая прибыль (выручка минус топливо)</div>' +
+'<div class="earn-value">' + byn(netProfit) + '</div>' +
+'</div>' +
+'<div class="panel-grid" style="grid-template-columns:repeat(2,1fr)">' +
+'<div class="card"><div class="tiny muted">Выполнено заказов</div><div class="big-num">' + stats.orders + '</div></div>' +
+'<div class="card"><div class="tiny muted">Средний чек</div><div class="big-num">' + (stats.orders ? byn(stats.earnings / stats.orders) : '0.00 BYN') + '</div></div>' +
+'<div class="card"><div class="tiny muted">Оплата картой</div><div class="big-num">' + byn(stats.card_total) + '</div></div>' +
+'<div class="card"><div class="tiny muted">Оплата наличными</div><div class="big-num">' + byn(stats.cash_total) + '</div></div>' +
+'<div class="card"><div class="tiny muted">Расходы на топливо</div><div class="big-num" style="color:#ff8080">' + byn(stats.fuel_cost) + '</div></div>' +
+'<div class="card"><div class="tiny muted">Средний рейтинг</div><div class="big-num">' + (me.rating || '5.0') + ' ★</div></div>' +
+'</div>' +
+'<button class="btn secondary" style="margin-top:12px;width:100%;margin-bottom:120px" onclick="resetStats()">Сбросить статистику смены</button>';
 }
 async function renderWorkTab() {
 if (!me.is_online) {
@@ -1259,10 +1252,8 @@ view.innerHTML =
 '<div class="card" style="position:absolute;bottom:calc(74px + env(safe-area-inset-bottom, 0px));left:12px;right:12px;z-index:40;">' +
 '<h3 style="font-size:18px">Вы не на линии</h3>' +
 '<p class="muted tiny" style="margin-top:8px">Нажмите кнопку ниже, чтобы выйти на линию и принимать заказы.</p>' +
-'<button class="btn primary" style="margin-top:14px;height:56px;border-radius:18px" id="goOnlineBtn"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Выйти на линию</span></button>' +
+'<button class="btn primary" style="margin-top:14px;height:56px;border-radius:18px" onclick="goOnline()"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Выйти на линию</span></button>' +
 '</div>';
-var go = $('#goOnlineBtn');
-if (go) go.onclick = handleCenterClick;
 initDriverMap();
 return;
 }
@@ -1317,11 +1308,11 @@ if (declinedOrderIds.has(o.id)) return;
 var from = o.from_address || '';
 var to = o.to_address || '';
 var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
-var pay = PAYMENT_LABEL[o.payment_method] || '—';
+var pay = PAYMENT_LABEL[o.payment_method] || '---';
 var el = document.createElement('button');
 el.className = 'order-tile';
 el.dataset.acc = o.id;
-el.innerHTML = '<div class="ot-price">' + byn(price) + '</div><div class="ot-route">' + esc(from) + ' -> ' + esc(to) + '</div><div class="ot-meta">' + esc(o.tariff||'') + ' · ' + esc(pay) + '</div>';
+el.innerHTML = '<div class="ot-price">' + byn(price) + '</div><div class="ot-route">' + esc(from) + ' -> ' + esc(to) + '</div><div class="ot-meta">' + esc(o.tariff||'') + ' * ' + esc(pay) + '</div>';
 el.onclick = async function(){
 try {
 var r = await sb.from('orders').update({ status:'accepted', driver_id: me.id }).eq('id', o.id).in('status', ['pending','new','searching']).select().maybeSingle();
@@ -1350,22 +1341,22 @@ var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var status = o.status;
 var actions = '';
 if (status === 'accepted') {
-actions = '<button class="btn primary" style="height:56px;border-radius:18px" id="drvOnWay"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Я выехал</span></button>';
+actions = '<button class="btn primary" style="height:56px;border-radius:18px" onclick="updateOrderStatus(\'' + o.id + '\', \'on_way\')"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Я выехал</span></button>';
 } else if (status === 'on_way') {
-actions = '<button class="btn primary" style="height:56px;border-radius:18px" id="drvArrived"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> На месте</span></button>';
+actions = '<button class="btn primary" style="height:56px;border-radius:18px" onclick="updateOrderStatus(\'' + o.id + '\', \'arrived\')"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> На месте</span></button>';
 } else if (status === 'arrived') {
 if (o.payment_method === 'card') {
-actions = (o.receipt_url ? '<div class="card"><div class="row"><div class="grow"><div class="tiny muted">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек" style="cursor:pointer" onclick="window.open(this.src)"></div><div class="col" style="flex:0 0 auto;align-items:flex-end"><div class="big-num" style="color:#FCE000">' + byn(price) + '</div><div class="btn-row" style="margin-top:8px"><button class="btn sm ok" id="rcpOk">Подтвердить</button><button class="btn sm danger" id="rcpNo">Отклонить</button></div></div></div>' : '<div class="card muted">Ожидаем загрузку чека от пассажира…</div>') + '<button class="btn primary" style="margin-top:8px;height:56px;border-radius:18px" id="drvStart"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>';
+actions = (o.receipt_url ? '<div class="card"><div class="row"><div class="grow"><div class="tiny muted">Чек от пассажира</div><img class="receipt-preview" src="' + esc(o.receipt_url) + '" alt="чек" style="cursor:pointer" onclick="window.open(this.src)"></div><div class="col" style="flex:0 0 auto;align-items:flex-end"><div class="big-num" style="color:#FCE000">' + byn(price) + '</div><div class="btn-row" style="margin-top:8px"><button class="btn sm ok" onclick="updateOrderReceipt(\'' + o.id + '\', \'approved\')">Подтвердить</button><button class="btn sm danger" onclick="updateOrderReceipt(\'' + o.id + '\', \'rejected\')">Отклонить</button></div></div></div>' : '<div class="card muted">Ожидаем загрузку чека от пассажира...</div>') + '<button class="btn primary" style="margin-top:8px;height:56px;border-radius:18px" onclick="updateOrderStatus(\'' + o.id + '\', \'in_transit\')"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>';
 } else {
 if (o.cash_paid_status === 'paid_pending') {
-actions = '<div class="card"><div class="tiny muted">Пассажир сообщил об оплате наличными</div><div class="btn-row" style="margin-top:12px"><button class="btn ok" id="cashOk">Подтвердить получение</button><button class="btn danger" id="cashDebt">В долг</button></div></div>';
+actions = '<div class="card"><div class="tiny muted">Пассажир сообщил об оплате наличными</div><div class="btn-row" style="margin-top:12px"><button class="btn ok" onclick="updateOrderCash(\'' + o.id + '\', \'confirmed\')">Подтвердить получение</button><button class="btn danger" onclick="updateOrderCash(\'' + o.id + '\', \'debt\')">В долг</button></div></div>';
 } else {
-actions = '<div class="card muted">Ожидаем оплату наличными от пассажира…</div>';
+actions = '<div class="card muted">Ожидаем оплату наличными от пассажира...</div>';
 }
-actions += '<button class="btn primary" style="margin-top:8px;height:56px;border-radius:18px" id="drvStart"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>';
+actions += '<button class="btn primary" style="margin-top:8px;height:56px;border-radius:18px" onclick="updateOrderStatus(\'' + o.id + '\', \'in_transit\')"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Поехали</span></button>';
 }
 } else if (status === 'in_transit' || status === 'in_progress') {
-actions = '<button class="btn primary" style="height:56px;border-radius:18px" id="drvDone"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Завершить</span></button>';
+actions = '<button class="btn primary" style="height:56px;border-radius:18px" onclick="completeOrder(\'' + o.id + '\')"><span style="display:inline-flex;align-items:center;gap:12px"><span style="width:32px;height:32px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Завершить</span></button>';
 }
 view.innerHTML =
 '<div id="driverMapWidget" style="height:calc(100dvh - 72px);width:100%;position:relative;"></div>' +
@@ -1384,44 +1375,6 @@ view.innerHTML =
 actions +
 '</div>';
 initDriverMap();
-if ($('#drvOnWay')) $('#drvOnWay').onclick = async function(){
-try { await sb.from('orders').update({ status:'on_way' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#drvArrived')) $('#drvArrived').onclick = async function(){
-try { await sb.from('orders').update({ status:'arrived' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#drvStart')) $('#drvStart').onclick = async function(){
-try { await sb.from('orders').update({ status:'in_transit' }).eq('id', o.id); renderWorkTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#drvDone')) $('#drvDone').onclick = async function(){
-var waitAmount = Number(o.wait_amount || 0);
-try {
-await sb.from('orders').update({ status:'completed', completed_at: new Date().toISOString(), wait_paid: waitAmount > 0 ? true : !!o.wait_paid }).eq('id', o.id);
-playAcceptSound();
-toast('Поездка завершена');
-activeDriverOrder = null;
-renderWorkTab();
-} catch(e){ toast('Ошибка: ' + e.message); }
-};
-if ($('#rcpOk')) $('#rcpOk').onclick = async function(){
-try { await sb.from('orders').update({ receipt_status:'approved' }).eq('id', o.id); playAcceptSound(); toast('Чек подтверждён'); renderWorkTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#rcpNo')) $('#rcpNo').onclick = async function(){
-try { await sb.from('orders').update({ receipt_status:'rejected' }).eq('id', o.id); playErrorSound(); toast('Чек отклонён'); renderWorkTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#cashOk')) $('#cashOk').onclick = async function(){
-try { await sb.from('orders').update({ cash_paid_status:'confirmed' }).eq('id', o.id); playAcceptSound(); toast('Оплата подтверждена'); renderWorkTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#cashDebt')) $('#cashDebt').onclick = async function(){
-try {
-var pr = await sb.from('profiles').select('debt_amount').eq('id', o.passenger_id).maybeSingle();
-var cur = Number((pr.data && pr.data.debt_amount) || 0);
-await sb.from('profiles').update({ debt_amount: cur + price }).eq('id', o.passenger_id);
-await sb.from('orders').update({ cash_paid_status:'debt' }).eq('id', o.id);
-playErrorSound(); toast('Записано в долг');
-renderWorkTab();
-} catch(e){ toast('Ошибка'); }
-};
 }
 async function renderOrderTab() {
 try {
@@ -1432,24 +1385,28 @@ if (activePassengerOrder) {
 return renderActivePassengerOrder(activePassengerOrder);
 }
 var tariffIcon = '';
-if (newOrder.tariff === 'economy') tariffIcon = SVG.star1;
-else if (newOrder.tariff === 'comfort') tariffIcon = SVG.star3;
+if (newOrder.tariff === 'economy') tariffIcon = SVG.star;
+else if (newOrder.tariff === 'comfort') tariffIcon = '<div class="stars">' + SVG.star + SVG.star + SVG.star + '</div>';
 else if (newOrder.tariff === 'business') tariffIcon = SVG.crown;
-else tariffIcon = SVG.car;
+else tariffIcon = SVG.van;
 
 view.innerHTML =
 '<div class="card">' +
 '<div class="row between" style="margin-bottom:12px"><div style="font-weight:700;font-size:18px">Новый заказ</div></div>' +
 '<div style="font-weight:700;margin-bottom:8px">Тариф</div>' +
+'<div class="tariff-scroll">' +
 Object.keys(TARIFF_META).map(function(k){
 var sel = newOrder.tariff===k;
 var price = TARIFF_PRICES[k] || 0;
-var icon = k === 'economy' ? SVG.star1 : (k === 'comfort' ? SVG.star3 : (k === 'business' ? SVG.crown : SVG.car));
-return '<button class="tariff-card' + (sel?' selected':'') + '" data-tariff="' + k + '">' +
-'<div class="tc-left"><div class="tc-name" style="display:flex;align-items:center;gap:8px">' + icon + ' ' + TARIFF_META[k].name + '</div><div class="tc-desc">' + TARIFF_META[k].desc + '</div></div>' +
+var icon = k === 'economy' ? SVG.car : (k === 'comfort' ? SVG.sedan : (k === 'business' ? '<div style="position:relative">' + SVG.car + SVG.crown + '</div>' : SVG.van));
+var stars = k === 'economy' ? '<div class="stars">' + SVG.star + '</div>' : (k === 'comfort' ? '<div class="stars">' + SVG.star + SVG.star + SVG.star + '</div>' : '');
+return '<div class="tariff-card-mini ' + (sel?' selected':'') + '" onclick="selectTariff(\'' + k + '\')">' +
+'<div style="position:relative">' + icon + (stars ? '<div style="position:absolute;bottom:0;right:0">' + stars + '</div>' : '') + '</div>' +
+'<div class="tc-name">' + TARIFF_META[k].name + '</div>' +
 '<div class="tc-price">' + price + ' BYN</div>' +
-'</button>';
+'</div>';
 }).join('') +
+'</div>' +
 '</div>' +
 '<div class="card">' +
 '<label class="lbl">Откуда</label>' +
@@ -1460,7 +1417,7 @@ return '<button class="tariff-card' + (sel?' selected':'') + '" data-tariff="' +
 '<div class="row"><input class="input grow" id="toInput" placeholder="Адрес назначения" value="' + esc(newOrder.to_address||'') + '"><button class="gps-btn" id="toMap" type="button">' +
 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
 '</button></div>' +
-'<div class="kv" style="margin-top:10px"><span class="k">Расстояние</span><span class="v" id="distanceView">' + (newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '—') + '</span></div>' +
+'<div class="kv" style="margin-top:10px"><span class="k">Расстояние</span><span class="v" id="distanceView">' + (newOrder.distance ? newOrder.distance.toFixed(2) + ' км' : '---') + '</span></div>' +
 '</div>' +
 '<div class="card">' +
 '<div style="font-weight:700;margin-bottom:8px">Опции</div>' +
@@ -1473,15 +1430,19 @@ return '<div class="opt-toggle-row">' +
 }).join('') +
 '</div>' +
 '<div class="card">' +
+'<label class="lbl">Промокод</label>' +
+'<div class="row"><input class="input grow" id="promoInput" placeholder="Введите код" value="' + esc(newOrder.promo||'') + '"><button class="btn sm secondary" onclick="applyPromo()">Применить</button></div>' +
+'</div>' +
+'<div class="card">' +
 '<div style="font-weight:700;margin-bottom:8px">Оплата</div>' +
 '<div class="seg">' +
-'<button data-pay="card" class="' + (newOrder.payment==='card'?'on':'') + '">На карту</button>' +
-'<button data-pay="cash" class="' + (newOrder.payment==='cash'?'on':'') + '">Наличные</button>' +
+'<button data-pay="card" class="' + (newOrder.payment==='card'?'on':'') + '" onclick="selectPay(\'card\')">На карту</button>' +
+'<button data-pay="cash" class="' + (newOrder.payment==='cash'?'on':'') + '" onclick="selectPay(\'cash\')">Наличные</button>' +
 '</div>' +
 '</div>' +
 '<div class="total-bar">' +
 '<div><div class="tb-label">Итого</div><div class="tb-sum" id="orderTotal">0.00 BYN</div></div>' +
-'<button class="btn primary tb-btn" id="createOrderBtn">Заказать</button>' +
+'<button class="btn primary tb-btn" onclick="createOrder()">Заказать</button>' +
 '</div>';
 var fromMap = $('#fromMap'); if (fromMap) fromMap.onclick = function(){ openMapPicker('from'); };
 var toMap = $('#toMap'); if (toMap) toMap.onclick = function(){ openMapPicker('to'); };
@@ -1489,17 +1450,6 @@ var fromInput = $('#fromInput');
 var toInput = $('#toInput');
 if (fromInput) fromInput.addEventListener('input', function(){ newOrder.from_address = fromInput.value; });
 if (toInput) toInput.addEventListener('input', function(){ newOrder.to_address = toInput.value; });
-$$('[data-tariff]').forEach(function(b){
-b.onclick = function(){ newOrder.tariff = b.dataset.tariff; renderOrderTab(); };
-});
-$$('[data-pay]').forEach(function(b){
-b.onclick = function(){ newOrder.payment = b.dataset.pay; renderOrderTab(); };
-});
-$$('[data-opt]').forEach(function(cb){
-cb.onchange = function(){ newOrder.options[cb.dataset.opt] = cb.checked; updateOrderTotal(); };
-});
-var cob = $('#createOrderBtn');
-if (cob) cob.onclick = createOrder;
 updateOrderTotal();
 }
 async function updateOrderTotal() {
@@ -1509,6 +1459,14 @@ var dist = Number(newOrder.distance||0);
 var opts = 0;
 Object.keys(newOrder.options).forEach(function(k){ if (newOrder.options[k]) opts += (OPTION_PRICES[k]||0); });
 var total = base + (dist * perKm) + opts;
+if (newOrder.promoDiscount) {
+if (newOrder.promoType === 'percent') {
+total = total - (total * (newOrder.promoDiscount / 100));
+} else {
+total = total - newOrder.promoDiscount;
+}
+if (total < 0) total = 0;
+}
 var el = document.getElementById('orderTotal');
 if (el) el.textContent = byn(total);
 return total;
@@ -1517,7 +1475,7 @@ async function createOrder() {
 if (newOrderSubmitting) return;
 if (!newOrder.from_address || !newOrder.to_address) { toast('Укажите адреса'); return; }
 newOrderSubmitting = true;
-var btn = $('#createOrderBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Отправка…'; }
+var btn = $('.tb-btn'); if (btn) { btn.disabled = true; btn.textContent = 'Отправка...'; }
 try {
 var total = await updateOrderTotal();
 var payload = {
@@ -1535,12 +1493,14 @@ price: total,
 payment_method: newOrder.payment,
 tariff: newOrder.tariff,
 options: newOrder.options || {},
+promo_code_used: newOrder.promo || null,
+discount_amount: newOrder.promoDiscount || 0,
 created_at: new Date().toISOString()
 };
 var r = await sb.from('orders').insert(payload).select().maybeSingle();
 if (r.error) throw r.error;
 toast('Заказ создан');
-newOrder = { tariff:'economy', options:{}, payment:'card', from_address:'', to_address:'', from_lat:null, from_lng:null, to_lat:null, to_lng:null, distance:0, items:[], storeName:'', storeAddress:'' };
+newOrder = { tariff:'economy', options:{}, payment:'card', promo:'', from_address:'', to_address:'', from_lat:null, from_lng:null, to_lat:null, to_lng:null, distance:0, items:[], storeName:'', storeAddress:'' };
 currentTab = 'order';
 renderShell();
 renderOrderTab();
@@ -1562,10 +1522,10 @@ if (pr.data) {
 driverName = pr.data.name || driverName;
 driverPhone = pr.data.driver_phone || pr.data.phone || '';
 var ac = pr.data.active_car;
-if (ac && typeof ac === 'object') carInfo = (ac.brand||'') + ' ' + (ac.model||'') + ' · ' + (ac.plate||'');
+if (ac && typeof ac === 'object') carInfo = (ac.brand||'') + ' ' + (ac.model||'') + ' * ' + (ac.plate||'');
 else if (Array.isArray(pr.data.cars)) {
 for (var i = 0; i < pr.data.cars.length; i++) {
-if (pr.data.cars[i].id === ac) { carInfo = (pr.data.cars[i].brand||'') + ' ' + (pr.data.cars[i].model||'') + ' · ' + (pr.data.cars[i].plate||''); break; }
+if (pr.data.cars[i].id === ac) { carInfo = (pr.data.cars[i].brand||'') + ' ' + (pr.data.cars[i].model||'') + ' * ' + (pr.data.cars[i].plate||''); break; }
 }
 }
 }
@@ -1577,7 +1537,9 @@ var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var status = o.status;
 var paymentBlock = '';
 if ((status === 'accepted' || status === 'on_way') && o.payment_method === 'card') {
-paymentBlock = '<div class="card pay-card"><div style="font-weight:700;margin-bottom:8px">Оплата на карту</div><div class="pc-num">0000 0000 0000 0000</div><div class="pc-bank">Secret Bank</div><div class="kv" style="margin-top:10px;border:0;padding:4px 0"><span class="k">Сумма</span><span class="v" style="color:#FFD700">' + byn(price) + '</span></div></div>' +
+var cardReq = await sb.from('settings').select('value').eq('key','card_requisites').maybeSingle();
+var req = (cardReq.data && cardReq.data.value) || { number:'0000 0000 0000 0000', bank:'Secret Bank', recipient:'Получатель' };
+paymentBlock = '<div class="card pay-card"><div style="font-weight:700;margin-bottom:8px">Оплата на карту</div><div class="pc-num">' + esc(req.number) + '</div><div class="pc-bank">' + esc(req.bank) + ' * ' + esc(req.recipient) + '</div><div class="kv" style="margin-top:10px;border:0;padding:4px 0"><span class="k">Сумма</span><span class="v" style="color:#FFD700">' + byn(price) + '</span></div></div>' +
 '<div class="card" style="padding-bottom:120px"><div style="font-weight:700;margin-bottom:8px">Загрузить чек об оплате</div>' +
 '<label class="file-btn">Выбрать фото чека<input type="file" accept="image/*" id="receiptFile"></label>' +
 '<div id="receiptPreviewWrap"></div>' +
@@ -1589,10 +1551,10 @@ paymentBlock += '<div class="card" style="border-color:rgba(255,90,90,.5);backgr
 }
 }
 if (status === 'arrived' && o.payment_method === 'cash' && o.cash_paid_status !== 'confirmed' && o.cash_paid_status !== 'debt') {
-paymentBlock = '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата наличными</div><div class="muted tiny" style="margin-bottom:10px">Передайте оплату водителю</div><button class="btn primary" id="cashPaidBtn">Я оплатил наличными</button></div>';
+paymentBlock = '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата наличными</div><div class="muted tiny" style="margin-bottom:10px">Передайте оплату водителю</div><button class="btn primary" onclick="updatePassengerCash(\'' + o.id + '\', \'paid_pending\')">Я оплатил наличными</button></div>';
 }
 if (status === 'arrived' && o.wait_amount > 0 && !o.wait_paid) {
-paymentBlock += '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата ожидания</div><div class="btn-row" style="margin-top:8px"><button class="btn ok" id="waitPayBtn" style="flex:1">Оплатить ' + byn(o.wait_amount) + '</button><button class="btn danger" id="waitDebtBtn" style="flex:1">В долг</button></div></div>';
+paymentBlock += '<div class="card"><div style="font-weight:700;margin-bottom:8px">Оплата ожидания</div><div class="btn-row" style="margin-top:8px"><button class="btn ok" style="flex:1" onclick="payWait(\'' + o.id + '\')">Оплатить ' + byn(o.wait_amount) + '</button><button class="btn danger" style="flex:1" onclick="debtWait(\'' + o.id + '\')">В долг</button></div></div>';
 }
 view.innerHTML =
 '<div class="card">' +
@@ -1631,7 +1593,7 @@ reader.readAsDataURL(file);
 };
 sendBtn.onclick = async function(){
 if (!pendingDataUrl) return;
-sendBtn.disabled = true; sendBtn.textContent = 'Отправка…';
+sendBtn.disabled = true; sendBtn.textContent = 'Отправка...';
 try {
 await sb.from('orders').update({ receipt_url: pendingDataUrl, receipt_status: 'pending' }).eq('id', o.id);
 toast('Чек отправлен водителю');
@@ -1639,21 +1601,6 @@ renderOrderTab();
 } catch(e){ toast('Ошибка: ' + (e.message||'')); sendBtn.disabled = false; sendBtn.textContent = 'Отправить чек'; }
 };
 }
-if ($('#cashPaidBtn')) $('#cashPaidBtn').onclick = async function(){
-try { await sb.from('orders').update({ cash_paid_status:'paid_pending' }).eq('id', o.id); toast('Ожидайте подтверждения'); renderOrderTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#waitPayBtn')) $('#waitPayBtn').onclick = async function(){
-try { await sb.from('orders').update({ wait_paid:true }).eq('id', o.id); toast('Ожидание оплачено'); renderOrderTab(); } catch(e){ toast('Ошибка'); }
-};
-if ($('#waitDebtBtn')) $('#waitDebtBtn').onclick = async function(){
-try {
-var curDebt = Number(me.debt_amount || 0) + Number(o.wait_amount || 0);
-await sb.from('profiles').update({ debt_amount: curDebt }).eq('id', me.id);
-await sb.from('orders').update({ wait_paid: true, debt_added: true }).eq('id', o.id);
-toast('Добавлено в долг');
-renderOrderTab();
-} catch(e){ toast('Ошибка'); }
-};
 }
 async function renderHistoryTab() {
 var q = sb.from('orders').select('*').in('status', ['done','completed','cancelled']).order('created_at', { ascending:false }).limit(50);
@@ -1672,7 +1619,7 @@ var price = Number(o.total_price != null ? o.total_price : (o.price || 0)) || 0;
 var el = document.createElement('div');
 el.className = 'list-card';
 el.style.borderLeft = '4px solid ' + (o.status === 'completed' ? '#5fff95' : '#ff8080');
-el.innerHTML = '<div class="grow"><div style="font-weight:700">' + byn(price) + '</div><div class="tiny muted" style="margin-top:4px">' + esc(from) + ' -> ' + esc(to) + '</div><div class="tiny muted" style="margin-top:2px">' + esc(STATUS_LABEL[o.status]||o.status) + ' · ' + esc(o.created_at ? new Date(o.created_at).toLocaleString('ru-RU') : '') + '</div></div>';
+el.innerHTML = '<div class="grow"><div style="font-weight:700">' + byn(price) + '</div><div class="tiny muted" style="margin-top:4px">' + esc(from) + ' -> ' + esc(to) + '</div><div class="tiny muted" style="margin-top:2px">' + esc(STATUS_LABEL[o.status]||o.status) + ' * ' + esc(o.created_at ? new Date(o.created_at).toLocaleString('ru-RU') : '') + '</div></div>';
 if (me.role === 'passenger' && (o.status === 'done' || o.status === 'completed') && !o.rating) {
 var starBtn = document.createElement('button');
 starBtn.className = 'btn sm primary';
@@ -1695,43 +1642,118 @@ var cars = Array.isArray(me.cars) ? me.cars : [];
 var debt = Number(me.debt_amount||0);
 view.innerHTML =
 '<div class="card">' +
-'<div class="row">' + avatarHTML(me.avatar_url, me.name, 56) + '<div class="grow"><div style="font-weight:700;font-size:16px">' + esc(me.name||'') + '</div><div class="tiny muted">' + esc(me.email||'') + '</div></div></div>' +
+'<div class="row">' + avatarHTML(me.avatar_url, me.name, 56) + '<div class="grow"><div style="font-weight:700;font-size:16px">' + esc(me.name||'') + '</div><div class="tiny muted">' + esc(me.email||'') + '</div><div class="badge ' + (me.role==='owner'?'owner':(me.role==='driver'?'driver':'passenger')) + '" style="margin-top:4px">' + ROLE_LABEL[me.role] + '</div></div></div>' +
 '</div>' +
 (debt > 0 ? '<div class="debt-banner"><div class="db-icon">' + SVG.warning + '</div><div class="db-text"><div class="db-title">Долг: ' + byn(debt) + '</div></div></div>' : '') +
 '<div class="card">' +
 '<label class="lbl">Имя</label><input class="input" id="pfName" value="' + esc(me.name||'') + '">' +
 '<label class="lbl">Телефон</label><input class="input" id="pfPhone" type="tel" value="' + esc(me.phone||'') + '">' +
 '<label class="lbl">Телефон для водителя</label><input class="input" id="pfDriverPhone" type="tel" value="' + esc(me.driver_phone||'') + '">' +
-'<button class="btn primary" style="margin-top:14px" id="pfSave">Сохранить</button>' +
+'<button class="btn primary" style="margin-top:14px" onclick="saveProfile()">Сохранить</button>' +
 '</div>' +
 ((me.role === 'driver' || me.role === 'owner') ?
 '<div class="card">' +
-'<div class="row between" style="margin-bottom:12px"><div style="font-weight:700">Гараж</div><button class="btn sm" id="addCarBtn">Добавить</button></div>' +
+'<div class="row between" style="margin-bottom:12px"><div style="font-weight:700">Гараж</div><button class="btn sm" onclick="addCar()">Добавить</button></div>' +
 '<div class="garage-grid">' +
-(cars.length ? cars.map(function(c){
+(cars.length ? cars.map(function(c, idx){
 var isActive = activeCar && activeCar.id === c.id;
-return '<button class="garage-slot ' + (isActive?'active':'') + '" data-car="' + c.id + '">' +
+return '<div class="garage-slot ' + (isActive?'active':'') + '">' +
+(c.photo ? '<img src="' + c.photo + '" alt="auto">' : '') +
+'<div class="gs-content">' +
 (isActive ? '<div class="gs-active-badge">АКТИВ</div>' : '') +
 '<div class="gs-brand">' + esc((c.brand||'') + ' ' + (c.model||'')) + '</div>' +
-'<div class="gs-color">' + esc(c.color||'') + '</div>' +
 '<div class="gs-plate">' + esc(c.plate||'') + '</div>' +
-'</button>';
+'<div class="btn-row" style="margin-top:8px">' +
+'<label class="switch" style="transform:scale(0.8);transform-origin:left"><input type="checkbox" ' + (isActive?'checked':'') + ' onchange="setActiveCar(' + idx + ')"><span class="sl"></span></label>' +
+'<button class="btn sm danger" onclick="removeCar(' + idx + ')">X</button>' +
+'</div></div></div>';
 }).join('') : '') +
-'<button class="garage-slot empty" id="addCarSlot"><div class="gs-plus">+</div><div class="gs-label">Добавить авто</div></button>' +
+'<button class="garage-slot empty" onclick="addCar()"><div class="gs-plus">+</div><div class="gs-label">Добавить авто</div></button>' +
 '</div>' +
 '</div>' : '') +
 '<div class="card" style="padding-bottom:130px">' +
-'<button class="btn secondary" id="clearHistoryBtn" style="margin-bottom:12px;width:100%">Очистить историю заказов</button>' +
-'<button class="btn danger" id="logoutBtn" style="width:100%">Выйти из аккаунта</button>' +
+'<button class="btn secondary" style="margin-bottom:12px;width:100%" onclick="clearHistory()">Очистить историю заказов</button>' +
+'<button class="btn danger" style="width:100%" onclick="logout()">Выйти из аккаунта</button>' +
 '</div>';
-$('#pfSave').onclick = async function(){
+}
+
+// --- Helper Functions for Owner/Driver ---
+window.goOnline = async function() {
+await sb.from('profiles').update({ is_online:true }).eq('id', me.id);
+me.is_online = true; updateLineDot();
+beepShort();
+await preloadKnownOrders();
+toast('Вы вышли на линию - поиск заказов активен');
+renderWorkTab();
+renderShell();
+};
+window.updateOrderStatus = async function(id, status) {
+try { await sb.from('orders').update({ status: status }).eq('id', id); renderWorkTab(); } catch(e){ toast('Ошибка'); }
+};
+window.updateOrderReceipt = async function(id, status) {
+try { await sb.from('orders').update({ receipt_status: status }).eq('id', id); playAcceptSound(); toast('Чек ' + (status==='approved'?'подтверждён':'отклонён')); renderWorkTab(); } catch(e){ toast('Ошибка'); }
+};
+window.updateOrderCash = async function(id, status) {
+try { 
+if (status === 'debt') {
+var pr = await sb.from('profiles').select('debt_amount').eq('id', activeDriverOrder.passenger_id).maybeSingle();
+var cur = Number((pr.data && pr.data.debt_amount) || 0);
+await sb.from('profiles').update({ debt_amount: cur + Number(activeDriverOrder.total_price || 0) }).eq('id', activeDriverOrder.passenger_id);
+}
+await sb.from('orders').update({ cash_paid_status: status }).eq('id', id); 
+playAcceptSound(); toast('Статус обновлён'); renderWorkTab(); 
+} catch(e){ toast('Ошибка'); }
+};
+window.completeOrder = async function(id) {
+try {
+var o = activeDriverOrder;
+var waitAmount = Number(o.wait_amount || 0);
+await sb.from('orders').update({ status:'completed', completed_at: new Date().toISOString(), wait_paid: waitAmount > 0 ? true : !!o.wait_paid }).eq('id', o.id);
+playAcceptSound();
+toast('Поездка завершена');
+activeDriverOrder = null;
+renderWorkTab();
+} catch(e){ toast('Ошибка: ' + e.message); }
+};
+window.selectTariff = function(k) { newOrder.tariff = k; renderOrderTab(); };
+window.selectPay = function(p) { newOrder.payment = p; renderOrderTab(); };
+window.applyPromo = async function() {
+var code = $('#promoInput').value.trim().toUpperCase();
+if (!code) return;
+var res = await sb.from('promo_codes').select('*').eq('code', code).maybeSingle();
+if (res.data && res.data.is_active && (res.data.limit_uses === 0 || res.data.used_count < res.data.limit_uses)) {
+newOrder.promo = code;
+newOrder.promoType = res.data.discount_type;
+newOrder.promoDiscount = Number(res.data.discount_value);
+toast('Промокод применён');
+updateOrderTotal();
+} else {
+toast('Недействительный промокод');
+}
+};
+window.updatePassengerCash = async function(id, status) {
+try { await sb.from('orders').update({ cash_paid_status: status }).eq('id', id); toast('Ожидайте подтверждения'); renderOrderTab(); } catch(e){ toast('Ошибка'); }
+};
+window.payWait = async function(id) {
+try { await sb.from('orders').update({ wait_paid: true }).eq('id', id); toast('Ожидание оплачено'); renderOrderTab(); } catch(e){ toast('Ошибка'); }
+};
+window.debtWait = async function(id) {
+try {
+var o = await sb.from('orders').select('wait_amount, passenger_id').eq('id', id).maybeSingle();
+var curDebt = Number(me.debt_amount || 0) + Number(o.data.wait_amount || 0);
+await sb.from('profiles').update({ debt_amount: curDebt }).eq('id', me.id);
+await sb.from('orders').update({ wait_paid: true, debt_added: true }).eq('id', id);
+toast('Добавлено в долг'); renderOrderTab();
+} catch(e){ toast('Ошибка'); }
+};
+window.saveProfile = async function() {
 try {
 await sb.from('profiles').update({ name: $('#pfName').value.trim(), phone: $('#pfPhone').value.trim(), driver_phone: $('#pfDriverPhone').value.trim() }).eq('id', me.id);
 await refreshProfile();
 toast('Сохранено');
 } catch(e){ toast('Ошибка: ' + e.message); }
 };
-$('#clearHistoryBtn').onclick = async function(){
+window.clearHistory = async function() {
 if(!confirm('Удалить всю историю заказов?')) return;
 try {
 var q = sb.from('orders').delete();
@@ -1739,7 +1761,7 @@ if (me.role === 'driver') q = q.eq('driver_id', me.id); else if (me.role === 'pa
 await q; toast('История очищена');
 } catch(e){ toast('Ошибка'); }
 };
-$('#logoutBtn').onclick = async function(){
+window.logout = async function() {
 try {
 if (driverPollInterval) { clearInterval(driverPollInterval); driverPollInterval = null; }
 if (passengerPollInterval) { clearInterval(passengerPollInterval); passengerPollInterval = null; }
@@ -1750,52 +1772,178 @@ session = null; me = null;
 renderAuth('login');
 } catch(e){ toast('Ошибка'); }
 };
-var addCar = function(){ showCarModal(null); };
-if ($('#addCarBtn')) $('#addCarBtn').onclick = addCar;
-if ($('#addCarSlot')) $('#addCarSlot').onclick = addCar;
-$$('[data-car]').forEach(function(b){
-b.onclick = async function(){
-try {
-var car = null;
-for (var i = 0; i < cars.length; i++) { if (cars[i].id === b.dataset.car) { car = cars[i]; break; } }
-if (!car) return;
-await sb.from('profiles').update({ active_car: car }).eq('id', me.id);
-await refreshProfile();
-toast('Авто активно');
+window.addCar = function() {
+var input = document.createElement('input');
+input.type = 'file';
+input.accept = 'image/*';
+input.onchange = function(e) {
+var file = e.target.files[0];
+if (!file) return;
+var reader = new FileReader();
+reader.onload = function(ev) {
+var brand = prompt('Марка авто:');
+var model = prompt('Модель авто:');
+var plate = prompt('Гос. номер:');
+if (brand && model) {
+var cars = Array.isArray(me.cars) ? me.cars : [];
+cars.push({ id: uid(), brand: brand, model: model, plate: plate || '', color: '', photo: ev.target.result });
+sb.from('profiles').update({ cars: cars }).eq('id', me.id).then(function(){
+refreshProfile();
 renderProfileTab();
-} catch(e){ toast('Ошибка'); }
-};
+toast('Авто добавлено');
 });
 }
-function showCarModal(existing) {
-var c = existing || { id: uid(), brand:'', model:'', color:'', plate:'', year:'' };
-var m = showModal(
-'<h3 style="font-size:17px">' + (existing?'Изменить авто':'Новое авто') + '</h3>' +
-'<label class="lbl">Марка</label><input class="input" id="carBrand" value="' + esc(c.brand||'') + '">' +
-'<label class="lbl">Модель</label><input class="input" id="carModel" value="' + esc(c.model||'') + '">' +
-'<label class="lbl">Цвет</label><input class="input" id="carColor" value="' + esc(c.color||'') + '">' +
-'<label class="lbl">Гос. номер</label><input class="input" id="carPlate" value="' + esc(c.plate||'') + '">' +
-'<label class="lbl">Год</label><input class="input" id="carYear" type="number" value="' + esc(c.year||'') + '">' +
-'<div class="btn-row" style="margin-top:16px"><button class="btn" id="carCancel">Отмена</button><button class="btn primary" id="carSave">Сохранить</button></div>'
-);
-m.querySelector('#carCancel').onclick = function(){ m.remove(); };
-m.querySelector('#carSave').onclick = async function(){
-var car = { id: c.id, brand: m.querySelector('#carBrand').value.trim(), model: m.querySelector('#carModel').value.trim(), color: m.querySelector('#carColor').value.trim(), plate: m.querySelector('#carPlate').value.trim(), year: m.querySelector('#carYear').value.trim() };
-if (!car.brand || !car.model) { toast('Заполните марку и модель'); return; }
-try {
-var cars = Array.isArray(me.cars) ? me.cars.slice() : [];
-var found = false;
-for (var i = 0; i < cars.length; i++) { if (cars[i].id === car.id) { cars[i] = car; found = true; break; } }
-if (!found) cars.push(car);
-var active = me.active_car && typeof me.active_car === 'object' ? me.active_car : null;
-if (!active) active = car;
-await sb.from('profiles').update({ cars: cars, active_car: active }).eq('id', me.id);
-await refreshProfile();
-m.remove();
-toast('Сохранено');
-renderProfileTab();
-} catch(e){ toast('Ошибка: ' + e.message); }
 };
+reader.readAsDataURL(file);
+};
+input.click();
+};
+window.removeCar = async function(idx) {
+if(!confirm('Удалить это авто?')) return;
+var cars = Array.isArray(me.cars) ? me.cars : [];
+cars.splice(idx, 1);
+await sb.from('profiles').update({ cars: cars }).eq('id', me.id);
+await refreshProfile();
+renderProfileTab();
+};
+window.setActiveCar = async function(idx) {
+var cars = Array.isArray(me.cars) ? me.cars : [];
+await sb.from('profiles').update({ active_car: cars[idx] }).eq('id', me.id);
+await refreshProfile();
+renderProfileTab();
+};
+window.addFuelLog = async function() {
+var idx = $('#fuelCarSelect').value;
+var cars = Array.isArray(me.cars) ? me.cars : [];
+var car = cars[idx] || {};
+var liters = Number($('#fuelLiters').value) || 0;
+var amount = Number($('#fuelAmount').value) || 0;
+var mileage = Number($('#fuelMileage').value) || 0;
+if (!liters || !amount) return toast('Заполните данные');
+try {
+await sb.from('fuel_logs').insert({ driver_id: me.id, car_brand: car.brand + ' ' + car.model, liters: liters, amount: amount, mileage: mileage });
+toast('Заправка добавлена');
+loadFuelStats();
+} catch(e){ toast('Ошибка'); }
+};
+async function loadFuelStats() {
+try {
+var res = await sb.from('fuel_logs').select('liters, amount').eq('driver_id', me.id);
+var totalL = 0, totalA = 0;
+res.data.forEach(function(r){ totalL += Number(r.liters||0); totalA += Number(r.amount||0); });
+$('#totalRefuels').textContent = res.data.length;
+$('#totalLiters').textContent = totalL.toFixed(1);
+$('#totalFuelCost').textContent = byn(totalA);
+} catch(e){}
+}
+window.createPromo = async function() {
+var code = $('#promoCode').value.trim().toUpperCase();
+var type = $('#promoType').value;
+var val = Number($('#promoValue').value) || 0;
+var lim = Number($('#promoLimit').value) || 0;
+if (!code || !val) return toast('Заполните данные');
+try {
+await sb.from('promo_codes').insert({ code: code, discount_type: type, discount_value: val, limit_uses: lim, is_active: true });
+toast('Промокод создан');
+loadPromos();
+} catch(e){ toast('Ошибка'); }
+};
+async function loadPromos() {
+try {
+var res = await sb.from('promo_codes').select('*').order('created_at', {ascending:false});
+var list = $('#promoList');
+list.innerHTML = '<div class="card" style="margin-top:12px">' + (res.data||[]).map(function(p){
+return '<div class="kv"><span class="k">' + esc(p.code) + ' (' + (p.discount_type==='percent'?p.discount_value+'%':byn(p.discount_value)) + ')</span><span class="v">' + p.used_count + '/' + (p.limit_uses||'∞') + ' <label class="switch" style="transform:scale(0.8)"><input type="checkbox" ' + (p.is_active?'checked':'') + ' onchange="togglePromo(\'' + p.code + '\', this.checked)"><span class="sl"></span></label> <button class="btn sm secondary" onclick="copyPromo(\'' + p.code + '\')">Копировать</button></span></div>';
+}).join('') + '</div>';
+} catch(e){}
+}
+window.togglePromo = async function(code, val) {
+await sb.from('promo_codes').update({ is_active: val }).eq('code', code);
+};
+window.copyPromo = function(code) {
+navigator.clipboard.writeText(code);
+toast('Скопировано');
+};
+async function loadFinance() {
+try {
+var ordRes = await sb.from('orders').select('total_price, status').eq('driver_id', me.id);
+var fuelRes = await sb.from('fuel_logs').select('amount').eq('driver_id', me.id);
+var debtRes = await sb.from('profiles').select('debt_amount').eq('role', 'passenger');
+var revenue = 0;
+ordRes.data.forEach(function(o){ if (o.status === 'completed' || o.status === 'done') revenue += Number(o.total_price||0); });
+var fuelCost = fuelRes.data.reduce((sum, r) => sum + Number(r.amount||0), 0);
+var totalDebt = debtRes.data.reduce((sum, r) => sum + Number(r.debt_amount||0), 0);
+var profit = revenue - fuelCost;
+$('#finRevenue').textContent = byn(revenue);
+$('#finFuel').textContent = byn(fuelCost);
+$('#finProfit').textContent = byn(profit);
+$('#finDebt').textContent = byn(totalDebt);
+
+var debtors = debtRes.data.filter(d => Number(d.debt_amount||0) > 0);
+$('#debtorsList').innerHTML = debtors.length ? debtors.map(function(d){
+return '<div class="kv"><span class="k">' + esc(d.name || 'Пассажир') + '</span><span class="v" style="color:#ff8080">' + byn(d.debt_amount) + ' <button class="btn sm ok" onclick="repayDebt(\'' + d.id + '\')">Погасить</button></span></div>';
+}).join('') : '<div class="muted tiny">Нет должников</div>';
+} catch(e){}
+}
+window.repayDebt = async function(id) {
+try {
+await sb.from('profiles').update({ debt_amount: 0 }).eq('id', id);
+toast('Долг погашен');
+loadFinance();
+} catch(e){ toast('Ошибка'); }
+};
+window.saveSettings = async function() {
+try {
+var settings = {
+free_wait: Number($('#setWait').value) || 3,
+night_coeff: Number($('#setNight').value) || 1.0,
+commission: Number($('#setComm').value) || 10,
+accept_orders: $('#setOrders').checked,
+card_by_receipt: $('#setReceipt').checked,
+sound_notify: $('#setSound').checked
+};
+await sb.from('service_settings').upsert({ key: 'app_settings', value: settings }, { onConflict: 'key' });
+toast('Настройки сохранены');
+} catch(e){ toast('Ошибка'); }
+};
+window.resetStats = async function() {
+try { await sb.from('profiles').update({ shift_earnings: 0, shift_orders: 0, shift_distance: 0 }).eq('id', me.id); await refreshProfile(); toast('Статистика сброшена'); renderStatsTab(); } catch(e){ toast('Ошибка'); }
+};
+function showReviewOverlay(order) {
+if (document.getElementById('reviewOverlay')) return;
+var selected = 0;
+var div = document.createElement('div');
+div.className = 'fullscreen-overlay review-popup';
+div.id = 'reviewOverlay';
+div.innerHTML =
+'<div class="fo-title">Оцените поездку</div>' +
+'<div class="star-rating" id="reviewStars"></div>' +
+'<textarea id="reviewText" placeholder="Комментарий (необязательно)"></textarea>' +
+'<button class="fo-btn" id="reviewSend">Отправить</button>' +
+'<button class="fo-btn" id="reviewSkip" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none">Пропустить</button>';
+document.body.appendChild(div);
+var stars = div.querySelector('#reviewStars');
+function renderStars() {
+var h = '';
+for (var i = 1; i <= 5; i++) {
+h += '<button type="button" data-star="' + i + '" class="' + (i<=selected?'on':'') + '" style="width:44px;height:44px">' + SVG.star + '</button>';
+}
+stars.innerHTML = h;
+stars.querySelectorAll('button').forEach(function(b){
+b.onclick = function(){ selected = Number(b.dataset.star); renderStars(); };
+});
+}
+renderStars();
+div.querySelector('#reviewSend').onclick = async function(){
+if (!selected) { toast('Поставьте оценку'); return; }
+try {
+await sb.from('orders').update({ rating: selected }).eq('id', order.id);
+div.remove();
+toast('Спасибо за отзыв');
+if (currentTab === 'history') renderHistoryTab();
+} catch(e){ toast('Ошибка'); }
+};
+div.querySelector('#reviewSkip').onclick = function(){ div.remove(); };
 }
 function subscribeAll() {
 try {
@@ -1861,7 +2009,7 @@ toast('Чек подтверждён');
 }
 if (ord.receipt_status === 'rejected' && passengerLastState.receipt_status !== 'rejected') {
 playErrorSound();
-toast('Чек отклонён — загрузите повторно');
+toast('Чек отклонён - загрузите повторно');
 }
 if (ord.cash_paid_status === 'confirmed' && !passengerLastState.cash_confirmed_shown) {
 passengerLastState.cash_confirmed_shown = true;
@@ -1910,42 +2058,6 @@ try { div.remove(); } catch(e){}
 if (activeOverlay === div) activeOverlay = null;
 } catch(e){ toast('Ошибка'); }
 };
-}
-function showReviewOverlay(order) {
-if (document.getElementById('reviewOverlay')) return;
-var selected = 0;
-var div = document.createElement('div');
-div.className = 'fullscreen-overlay review-popup';
-div.id = 'reviewOverlay';
-div.innerHTML =
-'<div class="fo-title">Оцените поездку</div>' +
-'<div class="star-rating" id="reviewStars"></div>' +
-'<textarea id="reviewText" placeholder="Комментарий (необязательно)"></textarea>' +
-'<button class="fo-btn" id="reviewSend">Отправить</button>' +
-'<button class="fo-btn" id="reviewSkip" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none">Пропустить</button>';
-document.body.appendChild(div);
-var stars = div.querySelector('#reviewStars');
-function renderStars() {
-var h = '';
-for (var i = 1; i <= 5; i++) {
-h += '<button type="button" data-star="' + i + '" class="' + (i<=selected?'on':'') + '" style="width:44px;height:44px">' + SVG.star1 + '</button>';
-}
-stars.innerHTML = h;
-stars.querySelectorAll('button').forEach(function(b){
-b.onclick = function(){ selected = Number(b.dataset.star); renderStars(); };
-});
-}
-renderStars();
-div.querySelector('#reviewSend').onclick = async function(){
-if (!selected) { toast('Поставьте оценку'); return; }
-try {
-await sb.from('orders').update({ rating: selected }).eq('id', order.id);
-div.remove();
-toast('Спасибо за отзыв');
-if (currentTab === 'history') renderHistoryTab();
-} catch(e){ toast('Ошибка'); }
-};
-div.querySelector('#reviewSkip').onclick = function(){ div.remove(); };
 }
 document.addEventListener('DOMContentLoaded', function(){
 try { boot().catch(function(e){ console.error('[boot promise]', e); hideSplash(); }); }
